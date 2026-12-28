@@ -3,8 +3,7 @@ name: 스팀 데이터 수집
 on:
   schedule:
     # 시간은 UTC 기준. 한국 시간 = UTC + 9
-    - cron: '20 6,18 * * *'                 # 전부: 한국 15:20, 03:20 (스팀 할인 교체 직후)
-    - cron: '40 1,4,9,12,15,21 * * *'       # 순위만: 몇 시간마다
+    - cron: '20 18 * * *' # 한국 03:20 (스팀 할인이 바뀐 직후)
   workflow_dispatch: # Actions 화면의 Run workflow 버튼
 
 permissions:
@@ -24,9 +23,7 @@ jobs:
       - name: 수집
         id: collect
         continue-on-error: true # 일부만 실패해도 받은 데이터는 저장한다
-        env:
-          MODE: ${{ github.event.schedule == '40 1,4,9,12,15,21 * * *' && 'ranking' || 'all' }}
-        run: node scripts/collect.mjs "$MODE"
+        run: node scripts/collect.mjs
 
       - name: 저장
         run: |

@@ -1,0 +1,53 @@
+// 홈과 상세 화면이 함께 쓰는 계산과 표시
+export const GOOD = 78;     // 이 점수부터 "지금 사기 좋아요"
+export const OKAY = 70;     // 이 점수부터 "살 만해요"
+export const DAY = 864e5;
+export const KST = 9 * 3600e3;
+
+export const $ = (id) => document.getElementById(id);
+export const esc = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const num = (n) => n.toLocaleString('ko-KR');
+export const now = Date.now();
+
+// 날짜는 보는 사람의 시간대와 상관없이 한국 시간으로 계산한다
+export const korea = (time) => new Date(new Date(time).getTime() + KST);
+export const dayNumber = (time) => Math.floor((new Date(time).getTime() + KST) / DAY);
+export const daysLeft = (time) => dayNumber(time) - dayNumber(now);
+export const date = (time) => `${korea(time).getUTCMonth() + 1}월 ${korea(time).getUTCDate()}일`;
+export const hour = (time) => {
+  const h = korea(time).getUTCHours();
+  return h < 6 ? `새벽 ${h || 12}시` : h < 12 ? `오전 ${h}시` : `오후 ${h - 12 || 12}시`;
+};
+export const won = (game) => (game.free ? '무료' : `${num(game.price)}원`);
+export const dday = (time) => (daysLeft(time) > 0 ? `D-${daysLeft(time)}` : 'D-DAY');
+export const steam = (appid) => `https://store.steampowered.com/app/${Number(appid)}/`;
+export const image = (game) => `<img src="${esc(game.image ?? '')}" alt="" loading="lazy">`;
+export const page = (game) => `game.html?id=${Number(game.appid)}`;
+export const link = (game, inner, attrs = '') => `<a ${attrs} href="${steam(game.appid)}" target="_blank" rel="noopener">${inner}</a>`;
+
+export function prepare(raw) {
+  // 마감이 지났는데 아직 새로 수집하기 전이면 할인이 끝난 것으로 본다
+  const over = raw.discount > 0 && raw.ends && Date.parse(raw.ends) <= now;
+  const game = over ? { ...raw, discount: 0, price: raw.base, ends: null } : raw;
+  const few = game.reviews < 10; // 평가를 믿기 어려울 만큼 리뷰가 적다
+  const positive = few ? 0 : game.positive ?? 0;
+  const score = Math.round(game.discount * 0.35 + positive * 0.5 + Math.min(100, Math.log10(Math.max(1, game.reviews)) * 20) * 0.15);
+  const bad = !few && positive < 50;
+  const sale = game.discount > 0;
+  return {
+    ...game, few, positive, score,
+    // 평점순에 쓰는 값. 리뷰가 적을수록 70%에 가깝게 당겨서, 몇 명만 평가한 100%가 맨 위에 오지 않게 한다
+    rated: (positive * game.reviews + 70 * 50) / (game.reviews + 50),
+    rating: !game.reviews ? '평가 없음' : few ? `평가 적음, 리뷰 ${game.reviews}개` : `긍정 ${positive}%, 리뷰 ${num(game.reviews)}개`,
+    bad, sale, good: sale && !bad && !few && score >= GOOD,
+    verdict: few ? '평가가 아직 적어요' : bad ? '할인만 커요, 평가를 확인하세요' : score >= GOOD ? '지금 사기 좋아요' : score >= OKAY ? '살 만해요' : '취향에 맞으면 추천',
+    endText: game.free ? '무료 게임이에요' : !sale ? '지금은 할인하지 않아요' : game.ends ? `${date(game.ends)}까지 (${dday(game.ends)})` : '마감일 미정',
+    urgent: Boolean(game.ends) && daysLeft(game.ends) <= 2,
+  };
+}
+
+export async function load(name) {
+  const res = await fetch(`data/${name}.json`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${name}: ${res.status}`);
+  return res.json();
+}

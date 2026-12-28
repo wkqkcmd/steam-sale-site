@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 정보 | 살만한가</title>
+<meta name="description" content="스팀 게임의 평점, 장르, 원화 가격과 할인 기록을 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" type="module"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./">살만한가</a><nav aria-label="주 메뉴"><a href="./#deals">게임 목록으로</a></nav></div></header>
+<main class="wrap detail">
+  <noscript><p>이 사이트는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+  <p id="message" aria-live="polite">불러오는 중이에요</p>
+  <section id="summary" class="summary" hidden></section>
+  <section id="graph" hidden>
+    <div class="row between"><h2 id="graph-title"></h2><div id="modes" class="prices" role="group" aria-label="그래프 종류"></div></div>
+    <p id="since" class="sub"></p>
+    <p id="read" class="picked" hidden></p>
+    <div id="line" class="line" role="img" aria-label="가격과 할인율 변화. 자세한 값은 아래 표에 있습니다." hidden></div>
+  </section>
+  <section id="records" hidden>
+    <h2>할인 기록</h2>
+    <table><thead><tr><th scope="col">할인 행사</th><th scope="col">확인한 날</th><th scope="col">할인</th><th scope="col">가격</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="updated"></p>
+    <p>가격은 바뀔 수 있어요. 사기 전에 스팀에서 꼭 확인하세요.</p>
+    <p>밸브(Valve) 및 스팀(Steam)과 제휴하지 않은 비공식 사이트입니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
