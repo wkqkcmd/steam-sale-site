@@ -6,14 +6,14 @@ import { setupSearch } from './search.js';
 
 const PAGE = 20; // 한 번에 보여 줄 게임 수
 /* ---------- 정렬과 필터 ---------- */
-const PRICES = { all: ['모든 가격', Infinity], free: ['무료', 0], w1: ['1만원 이하', 10000], w2: ['2만원 이하', 20000] };
+const PRICES = { all: ['전체', Infinity], free: ['무료', 0], w1: ['1만원 이하', 10000], w2: ['2만원 이하', 20000] };
 // 할인 중인 게임이 항상 먼저
 const byScore = (a, b) => b.sale - a.sale || b.score - a.score || b.reviews - a.reviews;
 const endTime = (game) => (game.ends ? Date.parse(game.ends) : Infinity);
 const SORTS = {
+  popular: ['인기순', (a, b) => (a.popular || Infinity) - (b.popular || Infinity) || b.reviews - a.reviews],
   discount: ['할인율순', (a, b) => b.discount - a.discount || byScore(a, b)],
   players: ['접속자순', (a, b) => (a.place ?? Infinity) - (b.place ?? Infinity) || (a.popular || Infinity) - (b.popular || Infinity) || b.reviews - a.reviews],
-  popular: ['인기순', (a, b) => (a.popular || Infinity) - (b.popular || Infinity) || b.reviews - a.reviews],
   rated: ['평점순', (a, b) => b.rated - a.rated],
   score: ['살 만한 순', byScore],
   ends: ['마감 임박순', (a, b) => (endTime(a) === endTime(b) ? byScore(a, b) : endTime(a) - endTime(b))],
@@ -29,7 +29,7 @@ const BOXES = [
 const fresh = () => ({ price: 'all', who: [], genre: [], online: [], korean: [], fav: false, text: '' });
 const plain = (text) => text.toLowerCase().replace(/[\s:'’™®©_-]/g, '');
 let state = fresh();
-let sort = 'discount';
+let sort = 'popular';
 let limit = PAGE;
 let games = [];
 let seasons = [];
@@ -146,7 +146,7 @@ function setup() {
   document.querySelector('nav').addEventListener('click', ({ target }) => {
     const view = target.closest('[data-view]')?.dataset.view;
     if (!view) return;
-    change(() => { clear(); state.fav = view === 'fav'; sort = view === 'players' ? 'players' : 'discount'; });
+    change(() => { clear(); state.fav = view === 'fav'; sort = { players: 'players', discount: 'discount' }[view] ?? 'popular'; });
     for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.view === view);
     if (view === 'home') window.scrollTo({ top: 0 }); else $('board').scrollIntoView();
   });
