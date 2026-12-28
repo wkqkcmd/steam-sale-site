@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>게임 상세와 가격 그래프</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#161616}a:hover{color:#B80D28}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #161616; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; line-height: 1.5; word-break: keep-all">
+<header style="background: #FFD90F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px clamp(16px, 3vw, 40px); display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" style="font-family: 'Black Han Sans', sans-serif; font-size: 28px; line-height: 44px; text-decoration: none">살만한가</a>
+<a href="Main.dc.html" style="font-weight: 700; line-height: 44px">세일 목록으로</a>
+</div>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) 64px; display: flex; flex-direction: column; gap: 48px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center">
+<svg viewBox="0 0 460 215" aria-hidden="true" style="flex: 1 1 320px; min-width: 0; display: block; background: #1E2A5A; border-radius: 6px"><path d="M230 30a78 78 0 1 0 74 102a62 62 0 0 1-74-102zM60 180h340v12H60z" fill="#F4E9B8"></path></svg>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(36px, 4vw, 48px); line-height: 1.15">달빛 세탁소</h1>
+<p style="margin: 0; color: #4A4A4A">83점, 긍정 96%, 리뷰 48,210개, 한국어 지원</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<span style="background: #B80D28; color: #FFFFFF; font-family: 'Black Han Sans', sans-serif; font-size: 28px; line-height: 1; padding: 8px 10px; border-radius: 4px">-60%</span>
+<span style="font-family: 'Black Han Sans', sans-serif; font-size: 40px; line-height: 1">8,800원</span>
+<s style="color: #5C5C5C">22,000원</s>
+</div>
+<p style="margin: 0; font-weight: 700">최근 1년 중 가장 싸요. 1월 5일 새벽 3시까지 (D-8)</p>
+<a href="https://store.steampowered.com/" style="text-align: center; background: #161616; color: #FFFFFF; font-weight: 700; line-height: 48px; border-radius: 4px; text-decoration: none">스팀에서 보기</a>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">최근 1년 {{label}} 변화</h2>
+<div role="group" aria-label="그래프 종류" style="display: flex; gap: 8px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 44px; padding: 0 20px; border: 2px solid #161616; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer; background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+<p aria-live="polite" style="margin: 0; padding: 12px 16px; background: #F1F1F1; border-radius: 4px"><strong>{{read.value}}</strong> {{read.date}}, {{read.event}}</p>
+<div onPointerMove="{{move}}" onPointerDown="{{move}}" onPointerLeave="{{leave}}" style="position: relative; height: 300px; margin: 16px 8px 32px 52px; border-bottom: 1px solid #8A8A8A; touch-action: pan-y; cursor: crosshair">
+<sc-for list="{{yTicks}}" as="t" hint-placeholder-count="3">
+<div style="position: absolute; left: 0; right: 0; top: {{t.top}}; border-top: 1px solid #E3E3E3"><span style="position: absolute; right: 100%; top: -11px; padding-right: 8px; font-size: 13px; color: #4A4A4A; white-space: nowrap">{{t.label}}</span></div>
+</sc-for>
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="최근 1년 가격과 할인율 변화. 자세한 값은 아래 표에 있습니다." style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><path d="{{line}}" fill="none" stroke="#1F4FA8" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></sc-if>
+</svg>
+<sc-for list="{{xTicks}}" as="t" hint-placeholder-count="4">
+<span style="position: absolute; top: 100%; left: {{t.left}}; padding-top: 6px; font-size: 13px; color: #4A4A4A; white-space: nowrap">{{t.label}}</span>
+</sc-for>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{cursorX}}; border-left: 1px solid #161616; opacity: {{cursorOn}}; pointer-events: none"></div>
+<span aria-hidden="true" style="position: absolute; left: {{cursorX}}; top: {{cursorY}}; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #1F4FA8; box-shadow: 0 0 0 2px #FFFFFF; pointer-events: none"></span>
+<span style="position: absolute; right: 5%; top: {{endY}}; transform: translateY(-50%); font-size: 14px; font-weight: 700; pointer-events: none">{{endLabel}}</span>
+</div>
+</section>
+
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">지난 할인 기록</h2>
+<table style="width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; border-top: 3px solid #161616">
+<thead><tr>
+<th scope="col" style="width: 40%; text-align: left; padding: 12px 8px 12px 0; border-bottom: 1px solid #161616">할인 행사</th>
+<th scope="col" style="width: 24%; text-align: left; padding: 12px 8px; border-bottom: 1px solid #161616">시작일</th>
+<th scope="col" style="width: 14%; text-align: right; padding: 12px 8px; border-bottom: 1px solid #161616">할인</th>
+<th scope="col" style="width: 22%; text-align: right; padding: 12px 0 12px 8px; border-bottom: 1px solid #161616">가격</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 500; padding: 12px 8px 12px 0; border-bottom: 1px solid #D4D4D4">겨울 할인 (진행 중)</th><td style="padding: 12px 8px; border-bottom: 1px solid #D4D4D4">2026.12.18</td><td style="text-align: right; padding: 12px 8px; border-bottom: 1px solid #D4D4D4">60%</td><td style="text-align: right; font-weight: 700; padding: 12px 0 12px 8px; border-bottom: 1px solid #D4D4D4">8,800원</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; padding: 12px 8px 12px 0; border-bottom: 1px solid #D4D4D4">가을 할인</th><td style="padding: 12px 8px; border-bottom: 1px solid #D4D4D4">2026.10.02</td><td style="text-align: right; padding: 12px 8px; border-bottom: 1px solid #D4D4D4">50%</td><td style="text-align: right; font-weight: 700; padding: 12px 0 12px 8px; border-bottom: 1px solid #D4D4D4">11,000원</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; padding: 12px 8px 12px 0; border-bottom: 1px solid #D4D4D4">여름 할인</th><td style="padding: 12px 8px; border-bottom: 1px solid #D4D4D4">2026.06.26</td><td style="text-align: right; padding: 12px 8px; border-bottom: 1px solid #D4D4D4">50%</td><td style="text-align: right; font-weight: 700; padding: 12px 0 12px 8px; border-bottom: 1px solid #D4D4D4">11,000원</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; padding: 12px 8px 12px 0; border-bottom: 1px solid #D4D4D4">봄 할인</th><td style="padding: 12px 8px; border-bottom: 1px solid #D4D4D4">2026.03.20</td><td style="text-align: right; padding: 12px 8px; border-bottom: 1px solid #D4D4D4">40%</td><td style="text-align: right; font-weight: 700; padding: 12px 0 12px 8px; border-bottom: 1px solid #D4D4D4">13,200원</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer style="background: #161616; color: #FFFFFF">
+<p style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 40px); font-size: 14px; box-sizing: border-box">시안용 예시입니다. 게임과 가격 기록은 모두 가상입니다. 밸브(Valve) 및 스팀(Steam)과 제휴하지 않은 비공식 사이트입니다.</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1385}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { mode: 'price', at: null };
+this.move = (e) => {
+const b = e.currentTarget.getBoundingClientRect();
+this.setState({ at: Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) });
+};
+this.leave = () => this.setState({ at: null });
+}
+renderVals() {
+const { mode, at } = this.state;
+const day = (m, d) => (Date.UTC(2026, m - 1, d) - Date.UTC(2026, 0, 1)) / 864e5;
+const last = day(12, 28);
+const sales = [[day(3, 20), day(3, 27), 40, '봄 할인'], [day(6, 26), day(7, 10), 50, '여름 할인'], [day(10, 2), day(10, 9), 50, '가을 할인'], [day(12, 18), last + 1, 60, '겨울 할인']];
+const isPrice = mode === 'price';
+const max = isPrice ? 25000 : 100;
+const val = (disc) => isPrice ? 22000 * (100 - disc) / 100 : disc;
+const fmt = (v) => isPrice ? v.toLocaleString('ko-KR') + '원' : v + '%';
+const y = (v) => 300 - v / max * 300;
+const x = (d) => Math.min(d, last) / last * 1000;
+let line = 'M0 ' + y(val(0));
+sales.forEach(([a, b, disc]) => {
+line += 'H' + x(a) + 'V' + y(val(disc)) + 'H' + x(b);
+if (b <= last) line += 'V' + y(val(0));
+});
+const d = at === null ? last : Math.round(at * last);
+const hit = sales.find(([a, b]) => d >= a && d < b);
+const disc = hit ? hit[2] : 0;
+const date = new Date(Date.UTC(2026, 0, 1 + d));
+return {
+ready: true, line, move: this.move, leave: this.leave, label: isPrice ? '가격' : '할인율',
+modes: [['price', '가격'], ['disc', '할인율']].map(([id, label]) => ({ label, on: mode === id, bg: mode === id ? '#161616' : '#FFFFFF', fg: mode === id ? '#FFFFFF' : '#161616', pick: () => this.setState({ mode: id }) })),
+read: { value: fmt(val(disc)), date: (date.getUTCMonth() + 1) + '월 ' + date.getUTCDate() + '일', event: hit ? hit[3] + ' ' + disc + '%' : '할인 없음' },
+yTicks: (isPrice ? [0, 10000, 20000] : [0, 50, 100]).map((v) => ({ top: y(v) / 3 + '%', label: isPrice ? (v ? v / 10000 + '만원' : '0원') : v + '%' })),
+xTicks: [[1, '1월'], [4, '4월'], [7, '7월'], [10, '10월']].map(([m, label]) => ({ left: day(m, 1) / last * 100 + '%', label })),
+cursorX: d / last * 100 + '%', cursorY: y(val(disc)) / 3 + '%', cursorOn: at === null ? 0 : 1,
+endY: y(val(60)) / 3 + '%', endLabel: '지금 ' + fmt(val(60))
+};
+}
+}
+</script>
+</body>
+</html>

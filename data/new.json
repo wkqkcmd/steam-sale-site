@@ -1,0 +1,1365 @@
+{
+ "updated": "2026-12-28T08:49:39.039Z",
+ "released": [
+  {
+   "appid": 5608670,
+   "name": "Bow Before the Horde",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5608670/aa055c05b14532d64aec82b8823d4be10b187ace/header.jpg?t=1798016409",
+   "free": false,
+   "price": 4250,
+   "base": 5000,
+   "discount": 15,
+   "ends": "2027-01-05T18:00:46.000Z",
+   "positive": 87,
+   "reviews": 62,
+   "genres": [],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-23T06:46:57.000Z"
+  },
+  {
+   "appid": 4634150,
+   "name": "포도 밟기",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4634150/cdd127394dd8fbd58886aa61cd02967168360390/header_koreana.jpg?t=1797890831",
+   "free": false,
+   "price": 5690,
+   "base": 6700,
+   "discount": 15,
+   "ends": "2027-01-04T18:00:10.000Z",
+   "positive": 81,
+   "reviews": 64,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-21T22:07:13.000Z"
+  },
+  {
+   "appid": 4433840,
+   "name": "Starlit Archive: Idle Collector",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4433840/04ec81eb748667abc3576fc40b00be8ec724e757/header.jpg?t=1797890656",
+   "free": false,
+   "price": 6630,
+   "base": 7800,
+   "discount": 15,
+   "ends": "2027-01-04T18:00:14.000Z",
+   "positive": 93,
+   "reviews": 104,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-21T22:04:17.000Z"
+  },
+  {
+   "appid": 5558940,
+   "name": "Blood Rails",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5558940/eadb5a303de0391483e67186406936e4e3b7abc8/header.jpg?t=1797577189",
+   "free": false,
+   "price": 14500,
+   "base": 14500,
+   "discount": 0,
+   "ends": null,
+   "positive": 93,
+   "reviews": 113,
+   "genres": [
+    "전략"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-18T06:59:54.000Z"
+  },
+  {
+   "appid": 5551820,
+   "name": "Pave The Universe",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5551820/6b77e9e19cb981a87fbaaab5cb8aa6d2bb4bc72e/header_alt_assets_0.jpg?t=1798053658",
+   "free": false,
+   "price": 7500,
+   "base": 10000,
+   "discount": 25,
+   "ends": "2026-12-29T18:00:38.000Z",
+   "positive": 92,
+   "reviews": 88,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-15T15:05:41.000Z"
+  },
+  {
+   "appid": 3216520,
+   "name": "Sandcastle",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216520/32a096d34be1472a135bf1cf2dfd60d1660f8f4a/header.jpg?t=1797358769",
+   "free": false,
+   "price": 7700,
+   "base": 11000,
+   "discount": 30,
+   "ends": "2026-12-29T18:00:24.000Z",
+   "positive": 94,
+   "reviews": 903,
+   "genres": [
+    "시뮬레이션",
+    "인디"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-15T14:59:29.000Z"
+  },
+  {
+   "appid": 4893850,
+   "name": "두근두근 경비 일기!",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4893850/4ed27322db27313c9dfc4dabc24d239742bffa5f/header_koreana.jpg?t=1797554508",
+   "free": false,
+   "price": 15670,
+   "base": 16750,
+   "discount": 6,
+   "ends": "2026-12-28T18:00:19.000Z",
+   "positive": 95,
+   "reviews": 960,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-15T00:00:24.000Z"
+  },
+  {
+   "appid": 2828020,
+   "name": "Citystate Metropolis",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/202d4765edcc3372f2a406cee58d38cc63139d5a/header.jpg?t=1796990855",
+   "free": false,
+   "price": 29000,
+   "base": 29000,
+   "discount": 0,
+   "ends": null,
+   "positive": 88,
+   "reviews": 1538,
+   "genres": [
+    "전략",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-10T16:29:21.000Z"
+  },
+  {
+   "appid": 3797790,
+   "name": "심연의 세공사",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3797790/29a4f4719ab13747f5db9105eadf43fa60b285bc/header.jpg?t=1797836689",
+   "free": false,
+   "price": 20000,
+   "base": 20000,
+   "discount": 0,
+   "ends": null,
+   "positive": 88,
+   "reviews": 1907,
+   "genres": [
+    "공포",
+    "RPG",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-10T02:46:00.000Z"
+  },
+  {
+   "appid": 3384600,
+   "name": "레이튼 교수와 증기의 신세계",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/8f69a6db79db0453dbd51dbca202edbac7a1279b/header_koreana.jpg?t=1797579352",
+   "free": false,
+   "price": 83390,
+   "base": 83390,
+   "discount": 0,
+   "ends": null,
+   "positive": 71,
+   "reviews": 645,
+   "genres": [
+    "퍼즐"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-09T15:00:10.000Z"
+  },
+  {
+   "appid": 5575420,
+   "name": "Put Out The Sun",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5575420/c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6/header.jpg?t=1796827157",
+   "free": false,
+   "price": 9650,
+   "base": 9650,
+   "discount": 0,
+   "ends": null,
+   "positive": 83,
+   "reviews": 472,
+   "genres": [
+    "시뮬레이션",
+    "인디"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-09T14:39:18.000Z"
+  },
+  {
+   "appid": 4150720,
+   "name": "PUKEY GODDESS SHOT TRICK",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
+   "free": false,
+   "price": 5600,
+   "base": 5600,
+   "discount": 0,
+   "ends": null,
+   "positive": 95,
+   "reviews": 59576,
+   "genres": [
+    "공포",
+    "로그라이크",
+    "인디"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-08T11:48:49.000Z"
+  },
+  {
+   "appid": 5427110,
+   "name": "Lost Bitcoin",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/6ae17d67a62ca84579558904b4feda3d26ae5c49/header.jpg?t=1798298839",
+   "free": false,
+   "price": 8950,
+   "base": 8950,
+   "discount": 0,
+   "ends": null,
+   "positive": 87,
+   "reviews": 2420,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-04T13:58:33.000Z"
+  },
+  {
+   "appid": 2870790,
+   "name": "Dumpster Gang",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2870790/1e0fea89a4a95421f61a597e3ca46ab7708ec3bf/header.jpg?t=1796397053",
+   "free": false,
+   "price": 12500,
+   "base": 12500,
+   "discount": 0,
+   "ends": null,
+   "positive": 95,
+   "reviews": 2208,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-03T17:59:42.000Z"
+  },
+  {
+   "appid": 5152560,
+   "name": "Quadrillion Carrots",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5152560/b4cfe907d5fa9e665105be17f433183287caedb4/header.jpg?t=1797594402",
+   "free": false,
+   "price": 6700,
+   "base": 6700,
+   "discount": 0,
+   "ends": null,
+   "positive": 92,
+   "reviews": 3061,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-03T16:01:23.000Z"
+  },
+  {
+   "appid": 2272360,
+   "name": "Warhammer 40,000: Dawn of War IV",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1797861289",
+   "free": false,
+   "price": 67700,
+   "base": 67700,
+   "discount": 0,
+   "ends": null,
+   "positive": 76,
+   "reviews": 14820,
+   "genres": [
+    "전략"
+   ],
+   "who": [
+    "혼자",
+    "협동",
+    "대전"
+   ],
+   "online": [
+    "협동",
+    "대전"
+   ],
+   "korean": true,
+   "released": "2026-12-03T15:59:53.000Z"
+  },
+  {
+   "appid": 4004820,
+   "name": "프리스타일 풋볼 2",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/575425a9ac423c5ed45be5018cbef6e937ec3aa7/header.jpg?t=1797905992",
+   "free": false,
+   "price": 39000,
+   "base": 39000,
+   "discount": 0,
+   "ends": null,
+   "positive": 72,
+   "reviews": 1074,
+   "genres": [],
+   "who": [
+    "혼자",
+    "협동",
+    "대전"
+   ],
+   "online": [
+    "협동",
+    "대전"
+   ],
+   "korean": true,
+   "released": "2026-12-03T10:00:04.000Z"
+  },
+  {
+   "appid": 5207980,
+   "name": "OUTLIER",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/c50ef37cc1e9a35b026f4e7f659ef20cf8a6cd1b/header.jpg?t=1797848808",
+   "free": false,
+   "price": 8400,
+   "base": 8400,
+   "discount": 0,
+   "ends": null,
+   "positive": 94,
+   "reviews": 185,
+   "genres": [
+    "인디"
+   ],
+   "who": [
+    "대전"
+   ],
+   "online": [
+    "대전"
+   ],
+   "korean": true,
+   "released": "2026-12-02T02:59:00.000Z"
+  },
+  {
+   "appid": 5279840,
+   "name": "SCRAPSCRAP",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5279840/7886a33cfc29a2bddedd92c45a8057affe54044e/header.jpg?t=1797610452",
+   "free": false,
+   "price": 8950,
+   "base": 8950,
+   "discount": 0,
+   "ends": null,
+   "positive": 97,
+   "reviews": 8487,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-01T16:05:45.000Z"
+  },
+  {
+   "appid": 5472080,
+   "name": "SHRED A BILLION",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472080/4584864fda356b4d391b69cc2c0ea73bc286db3d/header.jpg?t=1797741525",
+   "free": false,
+   "price": 7800,
+   "base": 7800,
+   "discount": 0,
+   "ends": null,
+   "positive": 96,
+   "reviews": 7214,
+   "genres": [
+    "시뮬레이션",
+    "인디"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-24T17:55:44.000Z"
+  },
+  {
+   "appid": 5527800,
+   "name": "No Asteroids",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5527800/640300de6e4c9789a9ce67fc290ee21d0609831b/header.jpg?t=1798313460",
+   "free": false,
+   "price": 8950,
+   "base": 8950,
+   "discount": 0,
+   "ends": null,
+   "positive": 94,
+   "reviews": 4676,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-24T17:55:27.000Z"
+  },
+  {
+   "appid": 5458210,
+   "name": "How They Built the Pyramids",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/599d916ffb86b5b08f77205dff6b762d4a9ed836/header.jpg?t=1796980171",
+   "free": false,
+   "price": 5020,
+   "base": 6700,
+   "discount": 25,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 96,
+   "reviews": 2325,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-13T17:01:07.000Z"
+  },
+  {
+   "appid": 5185890,
+   "name": "Zombies Aren't Real",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5185890/cd54755b9d15a2cad33471464fb630d6a5363ff0/header.jpg?t=1797001446",
+   "free": false,
+   "price": 8800,
+   "base": 11000,
+   "discount": 20,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 95,
+   "reviews": 4830,
+   "genres": [
+    "전략"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-13T15:39:09.000Z"
+  },
+  {
+   "appid": 4459590,
+   "name": "슬롯바운드 - Slotbound",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4459590/560f439f789caa08634fbf9ff462c73bf06fbf41/header.jpg?t=1797400167",
+   "free": false,
+   "price": 10800,
+   "base": 12000,
+   "discount": 10,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 82,
+   "reviews": 3808,
+   "genres": [
+    "전략",
+    "로그라이크"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-11-13T02:06:46.000Z"
+  },
+  {
+   "appid": 4530370,
+   "name": "Football Manager 27",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
+   "free": false,
+   "price": 55840,
+   "base": 69800,
+   "discount": 20,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 82,
+   "reviews": 4324,
+   "genres": [
+    "전략",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "대전"
+   ],
+   "online": [
+    "대전"
+   ],
+   "korean": true,
+   "released": "2026-11-10T16:01:03.000Z"
+  },
+  {
+   "appid": 4618570,
+   "name": "부스터 팩 히어로즈",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4618570/26fae2b0ee975af158c080595bda8c0b654e6020/header_koreana.jpg?t=1795508349",
+   "free": false,
+   "price": 7700,
+   "base": 11000,
+   "discount": 30,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 94,
+   "reviews": 5169,
+   "genres": [
+    "전략"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-11-10T13:02:08.000Z"
+  },
+  {
+   "appid": 1211600,
+   "name": "ZED ZONE",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1211600/9f1a9bbc7ecdb8e8d1442933aecac950dc4d47a3/header.jpg?t=1797846815",
+   "free": false,
+   "price": 8100,
+   "base": 13500,
+   "discount": 40,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 83,
+   "reviews": 5689,
+   "genres": [],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-06T06:58:07.000Z"
+  },
+  {
+   "appid": 3432860,
+   "name": "사이코 슬루스",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432860/b86b3a2adb5ad121484fd3af736f65caead07abd/header_koreana.jpg?t=1797310191",
+   "free": false,
+   "price": 20090,
+   "base": 26460,
+   "discount": 24,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 92,
+   "reviews": 3865,
+   "genres": [
+    "추리",
+    "퍼즐"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-11-05T07:00:50.000Z"
+  },
+  {
+   "appid": 5466620,
+   "name": "가문의 영광",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5466620/3e706f92458573f9be52b8324e3df8714d6905b8/header.jpg?t=1795756380",
+   "free": false,
+   "price": 6750,
+   "base": 13500,
+   "discount": 50,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 78,
+   "reviews": 103,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-11-04T12:15:38.000Z"
+  },
+  {
+   "appid": 5266240,
+   "name": "Potato Please",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1798126810",
+   "free": false,
+   "price": 9900,
+   "base": 11000,
+   "discount": 10,
+   "ends": "2027-01-04T18:00:00.000Z",
+   "positive": 90,
+   "reviews": 5476,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-11-03T14:59:39.000Z"
+  }
+ ],
+ "coming": [
+  {
+   "appid": 5604610,
+   "name": "ALL PASSENGERS BUCKLE UP",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5604610/14b7375fa834789ce4dd65fcffc27264b78c251c/header.jpg?t=1798218454",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "전략"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": false,
+   "released": "2027-01-12T12:00:00.000Z"
+  },
+  {
+   "appid": 4814120,
+   "name": "무한대",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/e556c185c9bb66058c7e84a1bdaa710623dfa9dd/header_koreana.jpg?t=1798443062",
+   "free": true,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2027-01-15T02:00:00.000Z"
+  },
+  {
+   "appid": 5577160,
+   "name": "Untangle The Internet",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5577160/bd9d72e41c401f22bd7dd6483afa1f7f975e0a4c/header_koreana.jpg?t=1798119756",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션",
+    "인디"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2027-01-13T17:00:00.000Z"
+  },
+  {
+   "appid": 4260840,
+   "name": "STRANGER THAN HEAVEN",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1798102567",
+   "free": false,
+   "price": 79800,
+   "base": 79800,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2027-01-15T05:00:00.000Z"
+  },
+  {
+   "appid": 5456650,
+   "name": "Love Love Netanyahu",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5456650/ba8bd5b5995a69139d340ac07a555fd2f7899717/header.jpg?t=1797659122",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "공포",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2027-01-04T06:31:00.000Z"
+  },
+  {
+   "appid": 5072600,
+   "name": "Family Time",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/4584069ef5af5221d75a0e82de25155ea32a61d7/header.jpg?t=1797496403",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2027-01-20T17:00:00.000Z"
+  },
+  {
+   "appid": 1637460,
+   "name": "TankRat",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637460/2c6d522ef6026113b561b60000c813d7e2df6a93/header.jpg?t=1796950354",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2027-01-15T08:00:00.000Z"
+  },
+  {
+   "appid": 3764180,
+   "name": "Lone City",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764180/7bfcdc53d865a29d5460432cf6032757535b54ff/header.jpg?t=1797505394",
+   "free": true,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "FPS"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-31T16:09:00.000Z"
+  },
+  {
+   "appid": 4735330,
+   "name": "The Divided",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4735330/ace6cbb022c6d9b708006ac11dbc7263bca71fef/header.jpg?t=1797881116",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": false,
+   "released": "2026-12-31T08:00:00.000Z"
+  },
+  {
+   "appid": 4534960,
+   "name": "Dear Passengers",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4534960/7ddef53346afe3e3d4d479dbed740cdb38cfe09a/header.jpg?t=1797357465",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": false,
+   "released": "2027-03-31T07:00:00.000Z"
+  },
+  {
+   "appid": 2155070,
+   "name": "Fate/EXTRA Record",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2155070/be0b6645d5593ad4b38feaa57ebb6a324c7d04cf/header.jpg?t=1796803525",
+   "free": false,
+   "price": 79800,
+   "base": 79800,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG",
+    "전략"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2027-01-28T08:00:00.000Z"
+  },
+  {
+   "appid": 5678890,
+   "name": "Alundra",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5678890/0dcf57702da61e2f31286b7b19c9c612b59a1754/header.jpg?t=1797767129",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-31T08:00:00.000Z"
+  },
+  {
+   "appid": 5633780,
+   "name": "Mulle Meck bygger bilar",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5633780/37f33a14ed92cf02db60321bb3c6b0ff7b10d4f9/header.jpg?t=1798069645",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-31T08:00:00.000Z"
+  },
+  {
+   "appid": 1846700,
+   "name": "Witchbrook (위치브룩)",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/1ccbd6336f443224f8557d177339d6c07e912ab9/header_koreana.jpg?t=1795105957",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2027-01-28T12:00:00.000Z"
+  },
+  {
+   "appid": 3939120,
+   "name": "Sumalia",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3939120/00b500ab0fea6a02ddda85e7366e14726fcef579/header.jpg?t=1798394417",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [],
+   "who": [
+    "혼자",
+    "협동",
+    "대전"
+   ],
+   "online": [
+    "협동",
+    "대전"
+   ],
+   "korean": false,
+   "released": "2026-12-31T08:00:00.000Z"
+  },
+  {
+   "appid": 4959040,
+   "name": "How To Get A Goth GF: 101",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4959040/57d6f9dac11a38561c6480c766b1ccd358ca0889/header.jpg?t=1798371483",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-29T21:22:00.000Z"
+  },
+  {
+   "appid": 3751230,
+   "name": "Danganronpa 2x2",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751230/fc422cd5527bbb4a9386edabd75f5280593c164c/header.jpg?t=1797824237",
+   "free": false,
+   "price": 69800,
+   "base": 69800,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "추리",
+    "퍼즐"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2027-01-13T15:00:00.000Z"
+  },
+  {
+   "appid": 5283140,
+   "name": "WHAT THE BOOM AM I?",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5283140/55cdc4d7291a0873c4bb71fe4b6bc1871bb7be02/header.jpg?t=1798365726",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "인디"
+   ],
+   "who": [
+    "협동",
+    "대전"
+   ],
+   "online": [
+    "협동",
+    "대전"
+   ],
+   "korean": true,
+   "released": "2026-12-28T18:00:00.000Z"
+  },
+  {
+   "appid": 5586390,
+   "name": "Can We Cook?",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5586390/b82ee59b40c76418eb1a3f2f1569acd87976daff/header.jpg?t=1797850242",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "퍼즐"
+   ],
+   "who": [
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2027-01-07T13:00:00.000Z"
+  },
+  {
+   "appid": 2590240,
+   "name": "메트로 2039",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/fe5d5b631195386d753121ae218ae4f00e115ea8/header_koreana.jpg?t=1796980775",
+   "free": false,
+   "price": 79000,
+   "base": 79000,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "FPS",
+    "공포"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2027-02-04T16:00:00.000Z"
+  },
+  {
+   "appid": 5374380,
+   "name": "She's Coming Over & My Place is a Dump!",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5374380/d5f94a34ab1ed6f6054a4c799a71c396a0572f58/header.jpg?t=1798444917",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션",
+    "퍼즐"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-28T18:50:00.000Z"
+  },
+  {
+   "appid": 4374750,
+   "name": "Bound By Fate - Cursed Soulmates",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4374750/0d9c773b43df8f4bc20999bedba1072fbe113f2b/header.jpg?t=1798148061",
+   "free": true,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "공포"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-29T00:45:00.000Z"
+  },
+  {
+   "appid": 3977770,
+   "name": "Tiara",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3977770/1d88fe84611234d78894be652816c085026dbd55/header.jpg?t=1796914411",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-29T16:00:00.000Z"
+  },
+  {
+   "appid": 1376880,
+   "name": "Ultimate Hunting®",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1376880/cf15193ac829ca6e789ff6a235bd8bdd2905d147/header.jpg?t=1797981107",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-28T18:00:00.000Z"
+  },
+  {
+   "appid": 5588000,
+   "name": "방치왕좌",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5588000/8b94b750353b8f1af296cce050338fcc7d66bb7f/header_koreana.jpg?t=1797614876",
+   "free": true,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG",
+    "인디"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-31T12:00:00.000Z"
+  },
+  {
+   "appid": 2402470,
+   "name": "World of Anterra",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2402470/484806ff256a577a6a33001be44f14c7c958296d/header.jpg?t=1793381322",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-31T08:00:00.000Z"
+  },
+  {
+   "appid": 5787260,
+   "name": "Do the Dishes - Tidy Up the Restaurant",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5787260/8411beba10213498ac823bdc66af28c1f493887f/header.jpg?t=1797759481",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동"
+   ],
+   "online": [
+    "협동"
+   ],
+   "korean": true,
+   "released": "2026-12-28T12:30:00.000Z"
+  },
+  {
+   "appid": 5686500,
+   "name": "Pavés - Riot and protest simulator",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5686500/a2ca1573805f4e5d05abc88da3a5ec0fb1035e7d/header.jpg?t=1798159773",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "전략",
+    "시뮬레이션"
+   ],
+   "who": [
+    "혼자",
+    "협동",
+    "대전"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-28T14:00:00.000Z"
+  },
+  {
+   "appid": 4956700,
+   "name": "My Daughter Remilia",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4956700/44bbd5a58ecb33af245c3ce0e5771753e238317d/header.jpg?t=1798273652",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "RPG",
+    "전략"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": false,
+   "released": "2026-12-28T12:00:00.000Z"
+  },
+  {
+   "appid": 5803840,
+   "name": "10 Billion Mosquitoes",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5803840/215934f06ff817aa02d2959fa292a5f2ff6d9dd5/header.jpg?t=1798430808",
+   "free": false,
+   "price": null,
+   "base": null,
+   "discount": 0,
+   "ends": null,
+   "positive": 0,
+   "reviews": 0,
+   "genres": [
+    "시뮬레이션",
+    "인디"
+   ],
+   "who": [
+    "혼자"
+   ],
+   "online": [],
+   "korean": true,
+   "released": "2026-12-28T18:00:00.000Z"
+  }
+ ]
+}

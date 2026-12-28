@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>살만한가 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#161616}a:hover{color:#B80D28}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #161616; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; line-height: 1.5; word-break: keep-all">
+
+<header style="background: #FFD90F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 32px">
+<a href="#top" style="font-family: 'Black Han Sans', sans-serif; font-size: 28px; line-height: 44px; text-decoration: none">살만한가</a>
+<nav aria-label="주 메뉴" style="display: flex; gap: 20px; font-weight: 700">
+<a href="#deals" style="line-height: 44px; text-decoration: none">세일</a>
+<a href="#calendar" style="line-height: 44px; text-decoration: none">일정</a>
+<a href="#rank" style="line-height: 44px; text-decoration: none">순위</a>
+<a href="#new" style="line-height: 44px; text-decoration: none">신작</a>
+</nav>
+</div>
+</header>
+
+<p style="margin: 0; background: #161616; color: #FFFFFF; text-align: center; padding: 10px 16px; font-weight: 700">스팀 겨울 할인 진행 중. <span style="color: #FFD90F">1월 5일 새벽 3시 종료, 8일 남았어요</span></p>
+
+<section id="top" style="background: #FFD90F">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) clamp(16px, 3vw, 40px) clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.12">많이 깎은 게임 말고, 살 만한 게임</h1>
+<p style="margin: 0; font-size: 18px; max-width: 26em">할인율에 유저 평가와 리뷰 수까지 더해 100점으로 매겼어요. 점수가 높은 게임부터 보세요.</p>
+</div>
+<article style="flex: 1 1 340px; min-width: 0; max-width: 520px; background: #FFFFFF; border: 3px solid #161616; border-radius: 6px; overflow: hidden">
+<svg viewBox="0 0 460 215" aria-hidden="true" style="display: block; width: 100%; background: {{best.bg}}"><path d="{{best.art}}" fill="{{best.fg}}"></path></svg>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div>
+<p style="margin: 0; font-weight: 700; color: #B80D28">오늘의 1위</p>
+<h2 style="margin: 0; font-size: 24px; line-height: 1.3">{{best.name}}</h2>
+<p style="margin: 4px 0 0; font-size: 15px; color: #4A4A4A">긍정 {{best.pos}}%, 리뷰 {{best.reviewsText}}개</p>
+</div>
+<p style="margin: 0; flex: none; text-align: center; background: #161616; color: #FFFFFF; border-radius: 4px; padding: 6px 12px"><span style="display: block; font-family: 'Black Han Sans', sans-serif; font-size: 36px; line-height: 1.1">{{best.score}}</span><span style="font-size: 13px">점</span></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<span style="background: #B80D28; color: #FFFFFF; font-family: 'Black Han Sans', sans-serif; font-size: 28px; line-height: 1; padding: 8px 10px; border-radius: 4px">-{{best.disc}}%</span>
+<span style="font-family: 'Black Han Sans', sans-serif; font-size: 40px; line-height: 1">{{best.priceText}}원</span>
+<s style="color: #5C5C5C">{{best.baseText}}원</s>
+</div>
+<p style="margin: 0; font-weight: 700">{{best.endText}}</p>
+<div style="display: flex; gap: 8px">
+<a href="Game.dc.html" style="flex: 1; text-align: center; border: 2px solid #161616; font-weight: 700; line-height: 44px; border-radius: 4px; text-decoration: none">가격 그래프</a>
+<a href="https://store.steampowered.com/" style="flex: 1; display: block; text-align: center; background: #161616; color: #FFFFFF; font-weight: 700; line-height: 48px; border-radius: 4px; text-decoration: none">스팀에서 보기</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) clamp(16px, 3vw, 40px); display: flex; flex-direction: column; gap: clamp(48px, 6vw, 72px)">
+
+<section id="deals" style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.2">지금 살 만한 세일</h2>
+<div style="background: #F1F1F1; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0; font-weight: 700">누구와</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{whoBoxes}}" as="c" hint-placeholder-count="3">
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 20px; height: 20px; margin: 0; accent-color: #161616"><span>{{c.label}} <span style="color: #5C5C5C; font-size: 14px">{{c.n}}</span></span></label>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0; font-weight: 700">장르</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{genreBoxes}}" as="c" hint-placeholder-count="9">
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 20px; height: 20px; margin: 0; accent-color: #161616"><span>{{c.label}} <span style="color: #5C5C5C; font-size: 14px">{{c.n}}</span></span></label>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0; font-weight: 700">조건</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{krBoxes}}" as="c" hint-placeholder-count="2">
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 20px; height: 20px; margin: 0; accent-color: #161616"><span>{{c.label}} <span style="color: #5C5C5C; font-size: 14px">{{c.n}}</span></span></label>
+</sc-for>
+</div>
+</fieldset>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
+<p aria-live="polite" style="margin: 0; font-size: 18px; font-weight: 700">{{countText}}</p>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; color: #161616; cursor: pointer">선택 초기화</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px">
+<div role="group" aria-label="가격" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 44px; padding: 0 16px; border: 2px solid #161616; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="정렬" style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<sc-for list="{{sorts}}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid {{s.line}}; background: none; font: inherit; font-weight: 700; color: {{s.fg}}; cursor: pointer">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(156px, 22%), 1fr)); gap: 28px 14px">
+<sc-for list="{{deals}}" as="g" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="position: relative; border-radius: 4px; overflow: hidden">
+<svg viewBox="0 0 460 215" aria-hidden="true" style="display: block; width: 100%; background: {{g.bg}}"><path d="{{g.art}}" fill="{{g.fg}}"></path></svg>
+<span style="position: absolute; left: 0; bottom: 0; background: #FFD90F; font-family: 'Black Han Sans', sans-serif; font-size: 22px; line-height: 1; padding: 8px 10px">-{{g.disc}}%</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+<h3 style="margin: 0; font-size: 17px; line-height: 1.35">{{g.name}}</h3>
+<span style="flex: none; font-family: 'Black Han Sans', sans-serif; font-size: 20px">{{g.score}}점</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px">
+<strong style="font-size: 20px">{{g.priceText}}원</strong>
+<s style="font-size: 14px; color: #5C5C5C">{{g.baseText}}원</s>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A4A4A">{{g.tagText}}</p>
+<p style="margin: 0; font-size: 14px; color: #4A4A4A">긍정 {{g.pos}}%, {{g.krText}}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: {{g.endColor}}">{{g.endText}}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: {{g.verdictColor}}">{{g.verdict}}</p>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 32px 0; font-size: 18px">조건에 맞는 할인 게임이 없어요. 체크를 하나 풀어 보세요.</p>
+</sc-if>
+
+<sc-if value="{{some}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 28px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.3">가격과 할인율 한눈에 보기</h3>
+<p style="margin: 0; color: #4A4A4A">왼쪽 위로 갈수록 싸고 많이 깎은 게임이에요. 점을 누르면 자세히 나와요.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1F4FA8"></span>지금 사기 좋아요 (78점 이상)</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #7A7A7A"></span>그 외</span>
+</div>
+<p aria-live="polite" style="margin: 0; padding: 12px 16px; background: #F1F1F1; border-radius: 4px"><strong>{{sel.name}}</strong> {{sel.priceText}}원, {{sel.disc}}% 할인, {{sel.score}}점, {{sel.endText}}</p>
+<div style="position: relative; height: 340px; margin: 12px 8px 48px 44px; border-left: 1px solid #8A8A8A; border-bottom: 1px solid #8A8A8A">
+<sc-for list="{{yTicks}}" as="t" hint-placeholder-count="4">
+<div style="position: absolute; left: 0; right: 0; top: {{t.top}}; border-top: 1px solid #E3E3E3"><span style="position: absolute; right: 100%; top: -11px; padding-right: 8px; font-size: 13px; color: #4A4A4A">{{t.label}}</span></div>
+</sc-for>
+<sc-for list="{{xTicks}}" as="t" hint-placeholder-count="5">
+<span style="position: absolute; top: 100%; left: {{t.left}}; transform: translateX(-50%); padding-top: 6px; font-size: 13px; color: #4A4A4A; white-space: nowrap">{{t.label}}</span>
+</sc-for>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="8">
+<button type="button" onClick="{{d.pick}}" onPointerEnter="{{d.pick}}" onFocus="{{d.pick}}" aria-label="{{d.aria}}" style="position: absolute; left: {{d.left}}; top: {{d.top}}; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; cursor: pointer"><span style="display: block; width: 14px; height: 14px; margin: 7px; border-radius: 50%; background: {{d.color}}; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px {{d.ring}}"></span></button>
+<span aria-hidden="true" style="position: absolute; left: {{d.left}}; top: {{d.top}}; transform: {{d.shift}}; font-size: 13px; line-height: 18px; white-space: nowrap; pointer-events: none">{{d.name}}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="calendar" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.2">스팀 세일 일정</h2>
+<p style="margin: 0; color: #4A4A4A">이번에 놓치면 다음 대형 할인은 81일 뒤예요. 날짜는 한국 시간 기준입니다.</p>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<li style="background: #FFD90F; border-radius: 4px; padding: 20px">
+<p style="margin: 0; font-weight: 700">진행 중</p>
+<h3 style="margin: 0; font-size: 22px">겨울 할인</h3>
+<p style="margin: 0">12월 18일부터 1월 5일까지</p>
+<p style="margin: 12px 0 8px; font-family: 'Black Han Sans', sans-serif; font-size: 32px; line-height: 1">D-8</p>
+<div role="img" aria-label="전체 18일 중 10일 지남" style="height: 8px; border-radius: 4px; background: #FFFFFF; overflow: hidden"><div style="width: 56%; height: 100%; background: #161616"></div></div>
+</li>
+<li style="background: #F1F1F1; border-radius: 4px; padding: 20px">
+<p style="margin: 0; font-weight: 700">예정</p>
+<h3 style="margin: 0; font-size: 22px">봄 할인</h3>
+<p style="margin: 0">2027년 3월 19일부터 26일까지</p>
+<p style="margin: 12px 0 0; font-family: 'Black Han Sans', sans-serif; font-size: 32px; line-height: 1">D-81</p>
+</li>
+<li style="background: #F1F1F1; border-radius: 4px; padding: 20px">
+<p style="margin: 0; font-weight: 700">예정</p>
+<h3 style="margin: 0; font-size: 22px">여름 할인</h3>
+<p style="margin: 0">2027년 6월 25일부터 7월 9일까지</p>
+<p style="margin: 12px 0 0; font-family: 'Black Han Sans', sans-serif; font-size: 32px; line-height: 1">D-179</p>
+</li>
+</ul>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px 64px">
+<section id="rank" style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 28px">지금 많이 하는 게임 TOP 10</h2>
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 3px solid #161616">
+<sc-for list="{{ranks}}" as="r" hint-placeholder-count="10">
+<li style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #D4D4D4">
+<span style="width: 32px; flex: none; font-family: 'Black Han Sans', sans-serif; font-size: 22px">{{r.n}}</span>
+<span style="flex: 1; min-width: 0; font-weight: 500">{{r.name}}</span>
+<span style="font-size: 14px; font-weight: 700; color: {{r.color}}">{{r.move}}</span>
+<span style="width: 84px; flex: none; text-align: right; font-size: 15px; font-variant-numeric: tabular-nums">{{r.players}}명</span>
+</li>
+</sc-for>
+</ol>
+</section>
+<section id="new" style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 28px">주목할 신작</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 3px solid #161616">
+<sc-for list="{{fresh}}" as="n" hint-placeholder-count="4">
+<li style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #D4D4D4">
+<svg viewBox="0 0 460 215" aria-hidden="true" style="display: block; width: 144px; flex: none; border-radius: 4px; background: {{n.bg}}"><path d="{{n.art}}" fill="{{n.fg}}"></path></svg>
+<div style="min-width: 0">
+<h3 style="margin: 0; font-size: 17px; line-height: 1.35">{{n.name}}</h3>
+<p style="margin: 2px 0 0; font-size: 14px; color: #4A4A4A">{{n.when}}</p>
+<p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">{{n.info}}</p>
+</div>
+</li>
+</sc-for>
+</ul>
+</section>
+</div>
+</main>
+
+<footer style="background: #161616; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 40px); font-size: 14px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-weight: 700; color: #FFD90F">시안용 예시입니다. 게임 이름, 가격, 평점, 접속자 수는 모두 가상입니다.</p>
+<p style="margin: 0">밸브(Valve) 및 스팀(Steam)과 제휴하지 않은 비공식 사이트입니다.</p>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4065}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { filter: 'all', sort: 'score', sel: null, who: [], genre: [], kr: [], online: [] };
+}
+renderVals() {
+const A = {
+moon: 'M230 30a78 78 0 1 0 74 102a62 62 0 0 1-74-102zM60 180h340v12H60z',
+sea: 'M0 120q58-40 115 0t115 0t115 0t115 0v95H0zM200 40h60v50h-60z',
+wall: 'M0 215V110h50v-30h50v30h60v-30h50v30h60v-30h50v30h60v-30h50v30h30v105zM300 20l14 24h22l14-24v56h-50z',
+rail: 'M190 0h20L130 215H90zM250 0h20l100 215h-40zM170 50h120v12H170zM150 105h160v14H150zM122 165h216v16H122z',
+canyon: 'M0 0h130l40 80-30 60 50 75H0zM460 0H320l-50 70 40 70-30 75h180z',
+house: 'M230 30l90 70h-20v90h-50v-50h-40v50h-50v-90h-20zM60 190l40-110 40 110zM330 190l35-90 35 90z',
+apt: 'M130 20h200v195H130zM20 90h90v125H20zM350 70h90v145h-90z',
+taxi: 'M80 130l50-10 40-50h120l50 50 50 12v38H80zM140 170a24 24 0 1 0 48 0zM280 170a24 24 0 1 0 48 0zM205 44h50v18h-50z'
+};
+const raw = [
+['달빛 세탁소', 22000, 60, 96, 48210, true, '#1E2A5A', '#F4E9B8', A.moon, 8],
+['심해 배달부', 31000, 70, 88, 12400, true, '#0E5A6B', '#7FD6D0', A.sea, 2],
+['철도왕 1899', 44000, 66, 84, 21300, true, '#7A2E1D', '#F0B48A', A.rail, 8],
+['성벽 위의 고양이', 16500, 50, 94, 9870, true, '#C9DCEB', '#3B5570', A.wall, 4],
+['유리 협곡', 64800, 40, 92, 103500, true, '#F3B7A6', '#8C2F45', A.canyon, 8],
+['숲속 부동산', 14500, 33, 97, 3150, true, '#CFE3B4', '#2F5B34', A.house, 1],
+['네온 택시', 42000, 45, 71, 5400, false, '#2B1747', '#FF7AC2', A.taxi, 8],
+['좀비 아파트 2', 26000, 90, 41, 1920, true, '#3A3F3A', '#A3B56B', A.apt, 8],
+['저택의 마지막 손님', 28000, 55, 92, 15800, true, '#3B1F2B', '#E8B04A', A.house, 8],
+['지하 9층', 24000, 80, 82, 8700, true, '#16211F', '#6FBF9B', A.rail, 3],
+['강철 분대', 40000, 25, 88, 64000, true, '#C8CDB8', '#4B5539', A.apt, 8],
+['퍼즐 우체통', 18000, 25, 95, 4200, true, '#F6D3DC', '#B23A5A', A.canyon, 8]
+];
+const tags = {
+'달빛 세탁소': [['혼자'], ['시뮬레이션', '인디'], []], '심해 배달부': [['혼자', '협동'], ['시뮬레이션', '인디'], ['협동']],
+'철도왕 1899': [['혼자', '대전'], ['전략', '시뮬레이션'], ['대전']], '성벽 위의 고양이': [['혼자'], ['퍼즐', '인디'], []],
+'유리 협곡': [['혼자'], ['RPG'], []], '숲속 부동산': [['혼자'], ['시뮬레이션', '인디'], []], '네온 택시': [['혼자'], ['로그라이크'], []],
+'좀비 아파트 2': [['협동'], ['FPS', '공포'], ['협동']], '저택의 마지막 손님': [['협동'], ['추리', '인디'], ['협동']],
+'지하 9층': [['혼자', '협동'], ['공포', '로그라이크'], ['협동']], '강철 분대': [['협동', '대전'], ['FPS'], ['협동', '대전']], '퍼즐 우체통': [['협동'], ['퍼즐', '인디'], []]
+};
+const won = (n) => n.toLocaleString('ko-KR');
+const all = raw.map(([name, base, disc, pos, reviews, kr, bg, fg, art, left]) => {
+const price = Math.round(base * (100 - disc) / 1000) * 10;
+const score = Math.round(disc * 0.35 + pos * 0.5 + Math.min(100, Math.log10(reviews) * 20) * 0.15);
+const bad = pos < 50;
+const end = { 1: '12월 29일', 2: '12월 30일', 3: '12월 31일', 4: '1월 1일', 8: '1월 5일' }[left];
+const [who, genre, online] = tags[name];
+return { who, genre, online, tagText: [...genre, ...who, ...(online.length ? ['온라인'] : [])].join(', '), left: -left, endText: end + '까지 (D-' + left + ')', endColor: left <= 2 ? '#B80D28' : '#4A4A4A', name, disc, pos, kr, bg, fg, art, price, score, priceText: won(price), baseText: won(base), reviewsText: won(reviews),
+krText: kr ? '한국어 지원' : '한국어 없음',
+verdict: bad ? '할인만 커요, 평가를 확인하세요' : score >= 78 ? '지금 사기 좋아요' : score >= 70 ? '살 만해요' : '취향에 맞으면 추천',
+verdictColor: bad ? '#B80D28' : '#161616' };
+});
+const by = (k) => (a, b) => b[k] - a[k];
+const best = [...all].sort(by('score'))[0];
+const tests = { all: () => true, w1: (g) => g.price <= 10000, w2: (g) => g.price <= 20000 };
+const { filter, sort } = this.state;
+const any = (picked, own) => !picked.length || picked.some((t) => own.includes(t));
+const whoOk = (st, g) => {
+if (!st.online.length) return any(st.who, g.who);
+if (!st.who.length) return g.online.length > 0;
+return st.who.some((t) => t === '혼자' ? g.who.includes(t) && g.online.length > 0 : g.online.includes(t));
+};
+const pass = (st) => all.filter((g) => tests[st.filter](g) && whoOk(st, g) && any(st.genre, g.genre) && (!st.kr.length || g.kr));
+const boxes = (key, labels) => labels.map((label) => ({ label, on: this.state[key].includes(label), n: pass({ ...this.state, [key]: [label] }).length,
+flip: () => this.setState((st) => ({ [key]: st[key].includes(label) ? st[key].filter((t) => t !== label) : [...st[key], label] })) }));
+const whoBoxes = boxes('who', ['혼자', '협동', '대전']);
+const genreBoxes = boxes('genre', ['FPS', '추리', '공포', 'RPG', '전략', '시뮬레이션', '로그라이크', '퍼즐', '인디']);
+const krBoxes = [...boxes('online', ['온라인']), ...boxes('kr', ['한국어 지원'])];
+const reset = () => this.setState({ filter: 'all', who: [], genre: [], kr: [], online: [] });
+const filters = [['all', '모든 가격'], ['w1', '1만원 이하'], ['w2', '2만원 이하']].map(([id, label]) => ({
+label, on: filter === id, bg: filter === id ? '#161616' : '#FFFFFF', fg: filter === id ? '#FFFFFF' : '#161616', pick: () => this.setState({ filter: id }) }));
+const sorts = [['score', '살 만한 순'], ['disc', '할인율순'], ['pos', '평점순'], ['left', '마감 임박순']].map(([id, label]) => ({
+label, on: sort === id, line: sort === id ? '#161616' : 'transparent', fg: sort === id ? '#161616' : '#5C5C5C', pick: () => this.setState({ sort: id }) }));
+const ranks = [['강철 전선', 0, 812400], ['랜턴 아레나', 1, 640150], ['유리 협곡', 3, 388900], ['무한 농장', -1, 301220], ['별의 항로', -1, 254870], ['달빛 세탁소', 4, 198300], ['드리프트 서울', 0, 176040], ['고블린 주식회사', -2, 152600], ['마지막 등대', 1, 131750], ['철도왕 1899', -1, 98420]].map(([name, m, p], i) => ({
+n: i + 1, name, players: won(p), move: m > 0 ? '▲' + m : m < 0 ? '▼' + -m : '변동 없음', color: m > 0 ? '#B80D28' : m < 0 ? '#1F4FA8' : '#5C5C5C' }));
+const fresh = [
+{ name: '소금 사막의 우체국', when: '12월 26일 출시', info: '긍정 93%, 18,500원', bg: '#F1D9C0', fg: '#A5482B', art: A.house },
+{ name: '잠수함 식당', when: '12월 23일 출시', info: '긍정 89%, 24,000원', bg: '#14406B', fg: '#F2C14E', art: A.sea },
+{ name: '야간열차 살인', when: '12월 19일 출시', info: '긍정 86%, 31,000원', bg: '#23242B', fg: '#D9534A', art: A.rail },
+{ name: '마을버스 시뮬레이터', when: '1월 15일 출시 예정', info: '한국어 지원', bg: '#BFE0D6', fg: '#1D6152', art: A.taxi }
+];
+const shown = pass(this.state);
+const sel = shown.find((g) => g.name === this.state.sel) || [...shown].sort(by('score'))[0] || best;
+const yy = (d) => (100 - d) / 80 * 100 + '%';
+const xx = (w) => w / 45000 * 100 + '%';
+const yTicks = [100, 80, 60, 40].map((d) => ({ top: yy(d), label: d + '%' }));
+const xTicks = [[0, '0원'], [10000, '1만'], [20000, '2만'], [30000, '3만'], [40000, '4만']].map(([w, label]) => ({ left: xx(w), label }));
+const dots = shown.map((g) => ({ name: g.name, left: xx(g.price), top: yy(g.disc), color: g.score >= 78 ? '#1F4FA8' : '#7A7A7A', ring: g === sel ? '#161616' : 'transparent',
+shift: g.price > 35000 ? 'translate(calc(-100% - 14px), -50%)' : 'translate(14px, -50%)', aria: g.name + ', ' + g.priceText + '원, ' + g.disc + '% 할인', pick: () => this.setState({ sel: g.name }) }));
+return { whoBoxes, genreBoxes, krBoxes, reset, countText: '할인 게임 ' + shown.length + '개', empty: !shown.length, some: shown.length > 0, sel, yTicks, xTicks, dots, best, filters, sorts, ranks, fresh, deals: [...shown].sort(by(sort)) };
+}
+}
+</script>
+</body>
+</html>
