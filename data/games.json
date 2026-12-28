@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:50:38.850Z",
+ "updated": "2026-12-28T08:56:30.337Z",
  "games": [
   {
    "appid": 2868840,
@@ -52,7 +52,7 @@
    ],
    "korean": true,
    "released": "2016-02-26T17:59:38.000Z",
-   "players": 59423
+   "players": 60027
   },
   {
    "appid": 381210,
@@ -78,7 +78,7 @@
    ],
    "korean": true,
    "released": "2016-06-14T17:00:00.000Z",
-   "players": 30661
+   "players": 30659
   },
   {
    "appid": 105600,
@@ -103,7 +103,7 @@
    ],
    "korean": true,
    "released": "2011-05-16T17:47:00.000Z",
-   "players": 29837
+   "players": 30057
   },
   {
    "appid": 322170,
@@ -123,7 +123,7 @@
    "online": [],
    "korean": false,
    "released": "2014-12-22T18:32:00.000Z",
-   "players": 25474
+   "players": 25485
   },
   {
    "appid": 252490,
@@ -175,7 +175,7 @@
    ],
    "korean": true,
    "released": "2009-11-17T05:00:00.000Z",
-   "players": 24552
+   "players": 24540
   },
   {
    "appid": 3240220,
@@ -200,7 +200,7 @@
    ],
    "korean": true,
    "released": "2025-03-04T12:38:00.000Z",
-   "players": 43578
+   "players": 43964
   },
   {
    "appid": 553850,
@@ -222,7 +222,7 @@
    ],
    "korean": true,
    "released": "2024-02-08T08:50:00.000Z",
-   "players": 20270
+   "players": 19997
   },
   {
    "appid": 1174180,
@@ -247,7 +247,7 @@
    ],
    "korean": true,
    "released": "2019-12-05T17:00:00.000Z",
-   "players": 33546
+   "players": 33902
   },
   {
    "appid": 1091500,
@@ -270,7 +270,7 @@
    "online": [],
    "korean": true,
    "released": "2020-12-10T00:00:00.000Z",
-   "players": 35851
+   "players": 36009
   },
   {
    "appid": 227300,
@@ -318,7 +318,7 @@
    "online": [],
    "korean": false,
    "released": "2014-11-04T18:00:00.000Z",
-   "players": 22681
+   "players": 22719
   },
   {
    "appid": 4080220,
@@ -345,7 +345,7 @@
    ],
    "korean": true,
    "released": "2026-09-24T22:59:41.000Z",
-   "players": 24177
+   "players": 24640
   },
   {
    "appid": 2807960,
@@ -370,7 +370,7 @@
    ],
    "korean": true,
    "released": "2025-10-10T14:58:00.000Z",
-   "players": 15807
+   "players": 15900
   },
   {
    "appid": 3241660,
@@ -395,7 +395,7 @@
    ],
    "korean": true,
    "released": "2025-02-26T13:59:16.000Z",
-   "players": 11290
+   "players": 11287
   },
   {
    "appid": 284160,
@@ -418,7 +418,7 @@
    "online": [],
    "korean": true,
    "released": "2015-05-29T16:06:15.000Z",
-   "players": 14161
+   "players": 14507
   },
   {
    "appid": 108600,
@@ -468,7 +468,7 @@
    ],
    "korean": true,
    "released": "2016-04-21T16:59:00.000Z",
-   "players": 29737
+   "players": 30039
   },
   {
    "appid": 1086940,
@@ -493,7 +493,7 @@
    ],
    "korean": true,
    "released": "2023-08-03T15:00:26.000Z",
-   "players": 28575
+   "players": 28488
   },
   {
    "appid": 1030300,
@@ -515,7 +515,7 @@
    "online": [],
    "korean": true,
    "released": "2025-09-04T14:00:12.000Z",
-   "players": 21206
+   "players": 21142
   },
   {
    "appid": 1623730,
@@ -540,7 +540,7 @@
    ],
    "korean": true,
    "released": "2026-07-10T03:06:12.000Z",
-   "players": 44058
+   "players": 44088
   },
   {
    "appid": 1245620,
@@ -567,7 +567,7 @@
    ],
    "korean": true,
    "released": "2022-02-24T23:07:58.000Z",
-   "players": 27436
+   "players": 27477
   },
   {
    "appid": 394360,
@@ -593,7 +593,7 @@
    ],
    "korean": true,
    "released": "2016-06-06T15:57:00.000Z",
-   "players": 25648
+   "players": 26214
   },
   {
    "appid": 1808500,
@@ -617,7 +617,7 @@
    ],
    "korean": true,
    "released": "2025-10-30T09:30:09.000Z",
-   "players": 18190
+   "players": 18069
   },
   {
    "appid": 4000,
@@ -644,7 +644,7 @@
    ],
    "korean": true,
    "released": "2006-11-29T19:02:00.000Z",
-   "players": 18200
+   "players": 18310
   },
   {
    "appid": 489830,
@@ -690,7 +690,7 @@
    ],
    "korean": true,
    "released": "2021-03-26T04:00:07.000Z",
-   "players": 12779
+   "players": 12957
   },
   {
    "appid": 3527290,
@@ -713,7 +713,7 @@
    ],
    "korean": true,
    "released": "2025-06-16T17:01:01.000Z",
-   "players": 8115
+   "players": 7852
   },
   {
    "appid": 2246340,
@@ -738,7 +738,7 @@
    ],
    "korean": true,
    "released": "2025-02-28T05:01:35.000Z",
-   "players": 20956
+   "players": 20996
   },
   {
    "appid": 1867240,
@@ -762,7 +762,7 @@
    ],
    "korean": true,
    "released": "2026-09-10T15:58:04.000Z",
-   "players": 15748
+   "players": 15604
   },
   {
    "appid": 289070,
@@ -787,7 +787,7 @@
    ],
    "korean": true,
    "released": "2016-10-21T04:00:00.000Z",
-   "players": 25635
+   "players": 25908
   },
   {
    "appid": 4530370,
@@ -813,7 +813,7 @@
    ],
    "korean": true,
    "released": "2026-11-10T16:01:03.000Z",
-   "players": 31713
+   "players": 32127
   },
   {
    "appid": 261550,
@@ -839,7 +839,7 @@
    ],
    "korean": true,
    "released": "2022-10-25T07:03:00.000Z",
-   "players": 26888
+   "players": 26960
   },
   {
    "appid": 2483190,
@@ -866,7 +866,7 @@
    ],
    "korean": true,
    "released": "2026-05-19T03:50:00.000Z",
-   "players": 9514
+   "players": 9573
   },
   {
    "appid": 292030,
@@ -888,7 +888,7 @@
    "online": [],
    "korean": true,
    "released": "2015-05-18T08:21:00.000Z",
-   "players": 13079
+   "players": 13310
   },
   {
    "appid": 3932890,
@@ -915,7 +915,7 @@
    ],
    "korean": true,
    "released": "2025-11-15T11:01:23.000Z",
-   "players": 35492
+   "players": 35622
   },
   {
    "appid": 5099290,
@@ -940,7 +940,7 @@
    ],
    "korean": true,
    "released": "2026-10-13T13:03:36.000Z",
-   "players": 11976
+   "players": 11846
   },
   {
    "appid": 1364780,
@@ -985,7 +985,7 @@
    "online": [],
    "korean": false,
    "released": "2026-10-28T12:53:42.000Z",
-   "players": 28610
+   "players": 28770
   },
   {
    "appid": 1326470,
@@ -1010,7 +1010,7 @@
    ],
    "korean": true,
    "released": "2024-02-22T18:00:58.000Z",
-   "players": 12715
+   "players": 12850
   },
   {
    "appid": 221100,
@@ -1036,7 +1036,7 @@
    ],
    "korean": false,
    "released": "2018-12-13T18:00:00.000Z",
-   "players": 22986
+   "players": 23085
   },
   {
    "appid": 1144200,
@@ -1062,7 +1062,7 @@
    ],
    "korean": true,
    "released": "2023-12-13T18:01:00.000Z",
-   "players": 7945
+   "players": 7980
   },
   {
    "appid": 892970,
@@ -1158,7 +1158,7 @@
    ],
    "korean": true,
    "released": "2020-09-18T17:57:08.000Z",
-   "players": 5735
+   "players": 5693
   },
   {
    "appid": 1142710,
@@ -1233,7 +1233,7 @@
    "online": [],
    "korean": true,
    "released": "2018-10-17T14:46:36.000Z",
-   "players": 23825
+   "players": 23923
   },
   {
    "appid": 990080,
@@ -1255,7 +1255,7 @@
    "online": [],
    "korean": true,
    "released": "2023-02-10T18:00:00.000Z",
-   "players": 10770
+   "players": 10842
   },
   {
    "appid": 813780,
@@ -1282,7 +1282,7 @@
    ],
    "korean": true,
    "released": "2019-11-14T16:00:00.000Z",
-   "players": 12083
+   "players": 12229
   },
   {
    "appid": 251570,
@@ -1307,7 +1307,7 @@
    ],
    "korean": true,
    "released": "2024-07-25T16:33:59.000Z",
-   "players": 15466
+   "players": 15425
   },
   {
    "appid": 2183900,
@@ -1332,7 +1332,7 @@
    ],
    "korean": true,
    "released": "2024-09-09T16:10:16.000Z",
-   "players": 10035
+   "players": 10052
   },
   {
    "appid": 5335510,
@@ -1383,7 +1383,7 @@
    ],
    "korean": false,
    "released": "2025-03-24T22:00:11.000Z",
-   "players": 8927
+   "players": 8762
   },
   {
    "appid": 2622380,
@@ -1435,7 +1435,7 @@
    ],
    "korean": true,
    "released": "2019-08-27T12:30:34.000Z",
-   "players": 10307
+   "players": 10444
   },
   {
    "appid": 534380,
@@ -1460,7 +1460,7 @@
    ],
    "korean": true,
    "released": "2022-02-04T00:00:00.000Z",
-   "players": 12783
+   "players": 12868
   },
   {
    "appid": 1203620,
@@ -1533,7 +1533,7 @@
    ],
    "korean": true,
    "released": "2022-06-20T16:56:50.000Z",
-   "players": 9472
+   "players": 9537
   },
   {
    "appid": 4435490,
@@ -1605,7 +1605,7 @@
    "online": [],
    "korean": true,
    "released": "2026-03-19T21:50:36.000Z",
-   "players": 10429
+   "players": 10500
   },
   {
    "appid": 1621690,
@@ -1670,7 +1670,7 @@
    "online": [],
    "korean": true,
    "released": "2022-08-12T14:59:00.000Z",
-   "players": 3648
+   "players": 3710
   },
   {
    "appid": 1771300,
@@ -1692,7 +1692,7 @@
    "online": [],
    "korean": true,
    "released": "2025-02-04T15:34:36.000Z",
-   "players": 15059
+   "players": 15195
   },
   {
    "appid": 2052410,
@@ -1732,7 +1732,7 @@
    "online": [],
    "korean": true,
    "released": "2025-01-30T16:00:00.000Z",
-   "players": 2431
+   "players": 2444
   },
   {
    "appid": 2001120,
@@ -1754,7 +1754,7 @@
    ],
    "korean": true,
    "released": "2025-03-06T16:05:00.000Z",
-   "players": 4921
+   "players": 4954
   },
   {
    "appid": 4570720,
@@ -1779,7 +1779,7 @@
    ],
    "korean": true,
    "released": "2026-07-23T03:13:23.000Z",
-   "players": 986
+   "players": 1000
   },
   {
    "appid": 1903340,
@@ -1801,7 +1801,7 @@
    "online": [],
    "korean": true,
    "released": "2025-04-24T07:00:27.000Z",
-   "players": 3933
+   "players": 3930
   },
   {
    "appid": 3357650,
@@ -1821,7 +1821,7 @@
    "online": [],
    "korean": true,
    "released": "2026-04-17T04:00:00.000Z",
-   "players": 1349
+   "players": 1371
   },
   {
    "appid": 3764200,
@@ -1870,7 +1870,7 @@
    ],
    "korean": true,
    "released": "2026-07-31T07:00:40.000Z",
-   "players": 1898
+   "players": 1894
   },
   {
    "appid": 3489700,
@@ -1892,7 +1892,7 @@
    "online": [],
    "korean": true,
    "released": "2025-06-11T21:55:27.000Z",
-   "players": 2361
+   "players": 2370
   },
   {
    "appid": 1868140,
@@ -1914,7 +1914,7 @@
    "online": [],
    "korean": true,
    "released": "2023-06-28T09:00:54.000Z",
-   "players": 7289
+   "players": 7320
   },
   {
    "appid": 4356430,
@@ -1967,7 +1967,7 @@
    ],
    "korean": true,
    "released": "2026-08-20T14:03:39.000Z",
-   "players": 5802
+   "players": 5792
   },
   {
    "appid": 5458210,
@@ -1992,7 +1992,7 @@
    ],
    "korean": true,
    "released": "2026-11-13T17:01:07.000Z",
-   "players": 1672
+   "players": 1729
   },
   {
    "appid": 4656000,
@@ -2017,7 +2017,7 @@
    ],
    "korean": true,
    "released": "2026-09-02T12:25:52.000Z",
-   "players": 1280
+   "players": 1281
   },
   {
    "appid": 1477590,
@@ -2065,7 +2065,7 @@
    ],
    "korean": true,
    "released": "2023-08-24T22:00:39.000Z",
-   "players": 3078
+   "players": 3089
   },
   {
    "appid": 3768760,
@@ -2085,7 +2085,7 @@
    "online": [],
    "korean": true,
    "released": "2026-05-26T14:00:00.000Z",
-   "players": 2945
+   "players": 2931
   },
   {
    "appid": 2988580,
@@ -2209,7 +2209,7 @@
    ],
    "korean": true,
    "released": "2020-09-01T16:00:00.000Z",
-   "players": 11552
+   "players": 11599
   },
   {
    "appid": 2661300,
@@ -2232,7 +2232,7 @@
    ],
    "korean": true,
    "released": "2025-07-29T17:06:55.000Z",
-   "players": 2577
+   "players": 2570
   },
   {
    "appid": 1478500,
@@ -2256,7 +2256,7 @@
    ],
    "korean": true,
    "released": "2026-08-04T12:56:12.000Z",
-   "players": 2071
+   "players": 2034
   },
   {
    "appid": 881020,
@@ -2281,7 +2281,7 @@
    ],
    "korean": true,
    "released": "2024-02-01T04:59:39.000Z",
-   "players": 2051
+   "players": 2045
   },
   {
    "appid": 2161700,
@@ -2304,7 +2304,7 @@
    "online": [],
    "korean": true,
    "released": "2024-02-02T05:00:44.000Z",
-   "players": 3581
+   "players": 3549
   },
   {
    "appid": 814380,
@@ -2324,7 +2324,7 @@
    "online": [],
    "korean": true,
    "released": "2019-03-21T17:00:00.000Z",
-   "players": 4636
+   "players": 4763
   },
   {
    "appid": 2215430,
@@ -2376,7 +2376,7 @@
    ],
    "korean": true,
    "released": "2018-08-07T16:01:25.000Z",
-   "players": 5838
+   "players": 5911
   },
   {
    "appid": 2322010,
@@ -2398,7 +2398,7 @@
    "online": [],
    "korean": true,
    "released": "2024-09-19T15:00:00.000Z",
-   "players": 2402
+   "players": 2398
   },
   {
    "appid": 1371980,
@@ -2423,7 +2423,7 @@
    ],
    "korean": true,
    "released": "2024-04-18T16:00:41.000Z",
-   "players": 4640
+   "players": 4620
   },
   {
    "appid": 1778820,
@@ -2446,7 +2446,7 @@
    ],
    "korean": true,
    "released": "2024-01-25T23:00:00.000Z",
-   "players": 3613
+   "players": 3616
   },
   {
    "appid": 1285190,
@@ -2472,7 +2472,7 @@
    ],
    "korean": true,
    "released": "2025-09-11T16:01:21.000Z",
-   "players": 3198
+   "players": 3211
   },
   {
    "appid": 2384580,
@@ -2495,7 +2495,7 @@
    "online": [],
    "korean": true,
    "released": "2025-01-17T01:00:00.000Z",
-   "players": 973
+   "players": 975
   },
   {
    "appid": 2879840,
@@ -2542,7 +2542,7 @@
    "online": [],
    "korean": true,
    "released": "2023-03-24T00:00:00.000Z",
-   "players": 9032
+   "players": 9018
   },
   {
    "appid": 361420,
@@ -2565,7 +2565,7 @@
    ],
    "korean": true,
    "released": "2019-02-06T05:00:45.000Z",
-   "players": 7562
+   "players": 7575
   },
   {
    "appid": 1782120,
@@ -2588,7 +2588,7 @@
    ],
    "korean": true,
    "released": "2024-10-23T15:24:07.000Z",
-   "players": 1959
+   "players": 1939
   },
   {
    "appid": 1145350,
@@ -2611,7 +2611,7 @@
    "online": [],
    "korean": true,
    "released": "2025-09-25T16:01:29.000Z",
-   "players": 4109
+   "players": 4160
   },
   {
    "appid": 4954910,
@@ -2636,7 +2636,7 @@
    ],
    "korean": true,
    "released": "2026-10-15T18:27:00.000Z",
-   "players": 753
+   "players": 742
   },
   {
    "appid": 2536520,
@@ -2662,7 +2662,7 @@
    ],
    "korean": true,
    "released": "2026-02-11T22:30:12.000Z",
-   "players": 3009
+   "players": 3076
   },
   {
    "appid": 1687950,
@@ -2707,7 +2707,7 @@
    "online": [],
    "korean": true,
    "released": "2018-08-08T16:00:00.000Z",
-   "players": 12135
+   "players": 12268
   },
   {
    "appid": 3892270,
@@ -2783,7 +2783,7 @@
    ],
    "korean": true,
    "released": "2022-10-25T16:00:02.000Z",
-   "players": 5066
+   "players": 5081
   },
   {
    "appid": 1888930,
@@ -2805,7 +2805,7 @@
    "online": [],
    "korean": true,
    "released": "2023-03-28T14:58:29.000Z",
-   "players": 1669
+   "players": 1692
   },
   {
    "appid": 949230,
@@ -2872,7 +2872,7 @@
    "online": [],
    "korean": true,
    "released": "2025-10-02T22:00:00.000Z",
-   "players": 1202
+   "players": 1177
   },
   {
    "appid": 2344520,
@@ -2919,7 +2919,7 @@
    "online": [],
    "korean": true,
    "released": "2026-03-19T14:28:43.000Z",
-   "players": 2003
+   "players": 1991
   },
   {
    "appid": 2099110,
@@ -2964,7 +2964,7 @@
    "online": [],
    "korean": true,
    "released": "2022-11-18T15:58:00.000Z",
-   "players": 899
+   "players": 898
   },
   {
    "appid": 3438810,
@@ -3010,7 +3010,7 @@
    "online": [],
    "korean": true,
    "released": "2025-08-27T22:00:24.000Z",
-   "players": 293
+   "players": 297
   },
   {
    "appid": 5608670,
@@ -3076,7 +3076,7 @@
    "online": [],
    "korean": true,
    "released": "2025-03-28T00:00:04.000Z",
-   "players": 2280
+   "players": 2269
   },
   {
    "appid": 2968420,
@@ -3101,7 +3101,7 @@
    ],
    "korean": true,
    "released": "2025-10-23T13:40:40.000Z",
-   "players": 1042
+   "players": 1019
   },
   {
    "appid": 2288340,
@@ -3126,7 +3126,7 @@
    ],
    "korean": true,
    "released": "2026-10-01T22:00:06.000Z",
-   "players": 5063
+   "players": 5124
   },
   {
    "appid": 3740090,
@@ -3149,7 +3149,7 @@
    "online": [],
    "korean": true,
    "released": "2026-10-21T16:56:53.000Z",
-   "players": 107
+   "players": 111
   },
   {
    "appid": 4704690,
@@ -3171,7 +3171,7 @@
    ],
    "korean": true,
    "released": "2026-06-10T02:59:38.000Z",
-   "players": 1301
+   "players": 1348
   },
   {
    "appid": 3883570,
@@ -3196,7 +3196,7 @@
    ],
    "korean": true,
    "released": "2026-10-08T07:45:32.000Z",
-   "players": 628
+   "players": 631
   },
   {
    "appid": 219990,
@@ -3221,7 +3221,7 @@
    ],
    "korean": true,
    "released": "2016-02-25T18:00:34.000Z",
-   "players": 2970
+   "players": 2944
   },
   {
    "appid": 916440,
@@ -3249,7 +3249,7 @@
    ],
    "korean": true,
    "released": "2019-04-16T16:00:00.000Z",
-   "players": 1790
+   "players": 1824
   },
   {
    "appid": 3008130,
@@ -3274,7 +3274,7 @@
    ],
    "korean": true,
    "released": "2025-09-18T16:00:54.000Z",
-   "players": 2061
+   "players": 2056
   },
   {
    "appid": 1256670,
@@ -3319,7 +3319,7 @@
    "online": [],
    "korean": true,
    "released": "2026-09-04T04:02:14.000Z",
-   "players": 1371
+   "players": 1368
   },
   {
    "appid": 1627720,
@@ -3341,7 +3341,7 @@
    "online": [],
    "korean": true,
    "released": "2023-09-18T14:42:22.000Z",
-   "players": 1039
+   "players": 1045
   },
   {
    "appid": 526870,
@@ -3364,7 +3364,7 @@
    ],
    "korean": true,
    "released": "2024-09-10T14:59:54.000Z",
-   "players": 11641
+   "players": 11687
   },
   {
    "appid": 699130,
@@ -3417,7 +3417,7 @@
    ],
    "korean": true,
    "released": "2016-07-22T16:58:00.000Z",
-   "players": 2151
+   "players": 2198
   },
   {
    "appid": 962130,
@@ -3465,7 +3465,7 @@
    "online": [],
    "korean": true,
    "released": "2019-04-09T16:02:19.000Z",
-   "players": 2002
+   "players": 2038
   },
   {
    "appid": 281990,
@@ -3493,7 +3493,7 @@
    ],
    "korean": true,
    "released": "2016-05-09T15:57:00.000Z",
-   "players": 12842
+   "players": 12949
   },
   {
    "appid": 346110,
@@ -3514,7 +3514,7 @@
    "online": [],
    "korean": true,
    "released": "2017-08-27T18:00:00.000Z",
-   "players": 13755
+   "players": 13814
   },
   {
    "appid": 3058630,
@@ -3536,7 +3536,7 @@
    "online": [],
    "korean": false,
    "released": "2025-01-16T15:54:53.000Z",
-   "players": 975
+   "players": 968
   },
   {
    "appid": 1593500,
@@ -3672,7 +3672,7 @@
    "online": [],
    "korean": true,
    "released": "2025-03-04T16:58:27.000Z",
-   "players": 2466
+   "players": 2460
   },
   {
    "appid": 2129530,
@@ -3698,7 +3698,7 @@
    ],
    "korean": true,
    "released": "2026-02-13T13:58:30.000Z",
-   "players": 553
+   "players": 551
   },
   {
    "appid": 1446780,
@@ -3776,7 +3776,7 @@
    ],
    "korean": true,
    "released": "2025-02-10T23:01:00.000Z",
-   "players": 5447
+   "players": 5470
   },
   {
    "appid": 8930,
@@ -3803,7 +3803,7 @@
    ],
    "korean": true,
    "released": "2010-09-23T18:12:00.000Z",
-   "players": 9892
+   "players": 9984
   },
   {
    "appid": 2054970,
@@ -3825,7 +3825,7 @@
    "online": [],
    "korean": true,
    "released": "2024-03-22T00:04:00.000Z",
-   "players": 3329
+   "players": 3322
   },
   {
    "appid": 1859910,
@@ -3874,7 +3874,7 @@
    ],
    "korean": true,
    "released": "2025-07-22T09:00:44.000Z",
-   "players": 1384
+   "players": 1434
   },
   {
    "appid": 5044770,
@@ -3921,7 +3921,7 @@
    ],
    "korean": true,
    "released": "2024-04-10T13:54:56.000Z",
-   "players": 3669
+   "players": 3683
   },
   {
    "appid": 3101040,
@@ -3943,7 +3943,7 @@
    "online": [],
    "korean": false,
    "released": "2025-07-18T10:25:33.000Z",
-   "players": 688
+   "players": 696
   },
   {
    "appid": 2406770,
@@ -3994,7 +3994,7 @@
    "online": [],
    "korean": true,
    "released": "2026-09-30T00:58:07.000Z",
-   "players": 413
+   "players": 422
   },
   {
    "appid": 3259780,
@@ -4016,7 +4016,7 @@
    "online": [],
    "korean": true,
    "released": "2026-10-22T15:59:50.000Z",
-   "players": 2085
+   "players": 2066
   },
   {
    "appid": 3681010,
@@ -4041,7 +4041,7 @@
    ],
    "korean": true,
    "released": "2026-02-06T05:00:00.000Z",
-   "players": 3379
+   "players": 3405
   },
   {
    "appid": 2537590,
@@ -4063,7 +4063,7 @@
    "online": [],
    "korean": true,
    "released": "2024-11-19T16:01:43.000Z",
-   "players": 4546
+   "players": 4639
   },
   {
    "appid": 2531310,
@@ -4085,7 +4085,7 @@
    "online": [],
    "korean": true,
    "released": "2025-04-03T16:58:00.000Z",
-   "players": 2010
+   "players": 2035
   },
   {
    "appid": 1282100,
@@ -4110,7 +4110,7 @@
    ],
    "korean": true,
    "released": "2023-07-25T16:00:00.000Z",
-   "players": 4776
+   "players": 4799
   },
   {
    "appid": 3375990,
@@ -4157,7 +4157,7 @@
    "online": [],
    "korean": true,
    "released": "2025-12-11T19:01:52.000Z",
-   "players": 979
+   "players": 987
   },
   {
    "appid": 1943950,
@@ -4182,7 +4182,7 @@
    ],
    "korean": true,
    "released": "2025-10-23T11:00:24.000Z",
-   "players": 4892
+   "players": 4855
   },
   {
    "appid": 2075800,
@@ -4204,7 +4204,7 @@
    "online": [],
    "korean": true,
    "released": "2026-08-27T15:00:30.000Z",
-   "players": 1670
+   "players": 1672
   },
   {
    "appid": 1222140,
@@ -4224,7 +4224,7 @@
    "online": [],
    "korean": true,
    "released": "2020-06-18T10:17:55.000Z",
-   "players": 4499
+   "players": 4537
   },
   {
    "appid": 2909400,
@@ -4246,7 +4246,7 @@
    "online": [],
    "korean": true,
    "released": "2025-01-23T14:03:26.000Z",
-   "players": 3108
+   "players": 3081
   },
   {
    "appid": 3751950,
@@ -4266,7 +4266,7 @@
    "online": [],
    "korean": true,
    "released": "2026-07-09T13:57:00.000Z",
-   "players": 1595
+   "players": 1600
   },
   {
    "appid": 4433840,
@@ -4288,7 +4288,7 @@
    "online": [],
    "korean": true,
    "released": "2026-12-21T22:04:17.000Z",
-   "players": 1640
+   "players": 1676
   },
   {
    "appid": 1527950,
@@ -4314,7 +4314,7 @@
    ],
    "korean": true,
    "released": "2023-04-12T13:41:32.000Z",
-   "players": 1790
+   "players": 1805
   },
   {
    "appid": 242760,
@@ -4364,7 +4364,7 @@
    ],
    "korean": true,
    "released": "2011-04-19T04:20:00.000Z",
-   "players": 1715
+   "players": 1761
   },
   {
    "appid": 239140,
@@ -4391,7 +4391,7 @@
    ],
    "korean": true,
    "released": "2015-01-27T07:58:00.000Z",
-   "players": 6566
+   "players": 6660
   },
   {
    "appid": 264710,
@@ -4413,7 +4413,7 @@
    "online": [],
    "korean": true,
    "released": "2018-01-24T02:00:00.000Z",
-   "players": 2969
+   "players": 2971
   },
   {
    "appid": 391540,
@@ -4436,7 +4436,7 @@
    "online": [],
    "korean": false,
    "released": "2015-09-15T15:59:22.000Z",
-   "players": 1130
+   "players": 1141
   },
   {
    "appid": 548430,
@@ -4483,7 +4483,7 @@
    "online": [],
    "korean": false,
    "released": "2019-07-23T16:08:35.000Z",
-   "players": 2375
+   "players": 2450
   },
   {
    "appid": 1145360,
@@ -4531,7 +4531,7 @@
    ],
    "korean": false,
    "released": "2020-06-18T18:54:48.000Z",
-   "players": 1561
+   "players": 1582
   },
   {
    "appid": 1794680,
@@ -4557,7 +4557,7 @@
    ],
    "korean": true,
    "released": "2022-10-20T16:01:32.000Z",
-   "players": 3208
+   "players": 3218
   },
   {
    "appid": 1229490,
@@ -4579,7 +4579,7 @@
    "online": [],
    "korean": false,
    "released": "2020-09-03T16:52:26.000Z",
-   "players": 1976
+   "players": 1955
   },
   {
    "appid": 22380,
@@ -4623,7 +4623,7 @@
    "online": [],
    "korean": true,
    "released": "2004-11-16T08:00:00.000Z",
-   "players": 1472
+   "players": 1490
   },
   {
    "appid": 268910,
@@ -4646,7 +4646,7 @@
    "online": [],
    "korean": true,
    "released": "2017-09-29T14:00:00.000Z",
-   "players": 1823
+   "players": 1810
   },
   {
    "appid": 646570,
@@ -4669,7 +4669,7 @@
    "online": [],
    "korean": true,
    "released": "2019-01-23T15:51:14.000Z",
-   "players": 6961
+   "players": 7010
   },
   {
    "appid": 435150,
@@ -4697,7 +4697,7 @@
    ],
    "korean": true,
    "released": "2017-09-14T15:00:00.000Z",
-   "players": 4062
+   "players": 4099
   },
   {
    "appid": 2592160,
@@ -4717,7 +4717,7 @@
    "online": [],
    "korean": true,
    "released": "2025-10-22T14:00:00.000Z",
-   "players": 976
+   "players": 972
   },
   {
    "appid": 203160,
@@ -4737,7 +4737,7 @@
    "online": [],
    "korean": true,
    "released": "2013-03-05T00:00:00.000Z",
-   "players": 2017
+   "players": 2089
   },
   {
    "appid": 400,
@@ -4759,7 +4759,7 @@
    "online": [],
    "korean": true,
    "released": "2007-10-10T07:01:00.000Z",
-   "players": 597
+   "players": 622
   },
   {
    "appid": 10,
@@ -4783,7 +4783,7 @@
    ],
    "korean": true,
    "released": "2000-11-01T08:00:00.000Z",
-   "players": 7039
+   "players": 7010
   },
   {
    "appid": 270880,
@@ -4832,7 +4832,7 @@
    "online": [],
    "korean": false,
    "released": "2024-02-20T14:46:43.000Z",
-   "players": 5829
+   "players": 5841
   },
   {
    "appid": 883710,
@@ -4899,7 +4899,7 @@
    "online": [],
    "korean": true,
    "released": "2018-08-06T21:56:44.000Z",
-   "players": 2566
+   "players": 2601
   },
   {
    "appid": 379720,
@@ -4969,7 +4969,7 @@
    "online": [],
    "korean": true,
    "released": "2020-03-11T04:00:00.000Z",
-   "players": 1350
+   "players": 1382
   },
   {
    "appid": 433340,
@@ -4991,7 +4991,7 @@
    "online": [],
    "korean": true,
    "released": "2017-08-01T16:01:05.000Z",
-   "players": 4810
+   "players": 4838
   },
   {
    "appid": 457140,
@@ -5013,7 +5013,7 @@
    "online": [],
    "korean": true,
    "released": "2019-07-30T16:51:06.000Z",
-   "players": 8370
+   "players": 8479
   },
   {
    "appid": 1092790,
@@ -5038,7 +5038,7 @@
    "online": [],
    "korean": true,
    "released": "2021-10-19T15:05:00.000Z",
-   "players": 2120
+   "players": 2128
   },
   {
    "appid": 240,
@@ -5103,7 +5103,7 @@
    "online": [],
    "korean": false,
    "released": "2018-01-25T16:38:41.000Z",
-   "players": 1398
+   "players": 1420
   },
   {
    "appid": 1671210,
@@ -5174,7 +5174,7 @@
    "online": [],
    "korean": true,
    "released": "2024-12-11T03:59:21.000Z",
-   "players": 413
+   "players": 408
   },
   {
    "appid": 220200,
@@ -5220,7 +5220,7 @@
    ],
    "korean": true,
    "released": "2019-03-08T00:00:00.000Z",
-   "players": 806
+   "players": 828
   },
   {
    "appid": 223470,
@@ -5240,7 +5240,7 @@
    "online": [],
    "korean": false,
    "released": "2012-11-02T17:28:00.000Z",
-   "players": 519
+   "players": 500
   },
   {
    "appid": 70,
@@ -5265,7 +5265,7 @@
    ],
    "korean": true,
    "released": "1998-11-19T18:24:00.000Z",
-   "players": 680
+   "players": 678
   },
   {
    "appid": 1942280,
@@ -5288,7 +5288,7 @@
    "online": [],
    "korean": true,
    "released": "2023-06-23T09:59:39.000Z",
-   "players": 8501
+   "players": 8484
   },
   {
    "appid": 1313140,
@@ -5312,7 +5312,7 @@
    "online": [],
    "korean": true,
    "released": "2022-08-11T15:58:06.000Z",
-   "players": 2395
+   "players": 2384
   },
   {
    "appid": 2835570,
@@ -5339,7 +5339,7 @@
    ],
    "korean": true,
    "released": "2024-04-04T17:00:13.000Z",
-   "players": 1558
+   "players": 1546
   },
   {
    "appid": 219150,
@@ -5361,7 +5361,7 @@
    "online": [],
    "korean": false,
    "released": "2012-10-23T17:09:00.000Z",
-   "players": 317
+   "players": 316
   },
   {
    "appid": 204360,
@@ -5408,7 +5408,7 @@
    "online": [],
    "korean": true,
    "released": "2021-05-07T00:00:00.000Z",
-   "players": 1810
+   "players": 1834
   },
   {
    "appid": 238320,
@@ -5454,7 +5454,7 @@
    "online": [],
    "korean": true,
    "released": "2018-12-06T15:00:00.000Z",
-   "players": 3837
+   "players": 3798
   },
   {
    "appid": 219740,
@@ -5476,7 +5476,7 @@
    "online": [],
    "korean": false,
    "released": "2013-04-23T17:00:00.000Z",
-   "players": 1548
+   "players": 1538
   },
   {
    "appid": 546560,
@@ -5499,7 +5499,7 @@
    "online": [],
    "korean": true,
    "released": "2020-03-23T16:50:00.000Z",
-   "players": 293
+   "players": 294
   },
   {
    "appid": 753640,
@@ -5543,7 +5543,7 @@
    "online": [],
    "korean": true,
    "released": "2017-01-26T00:01:00.000Z",
-   "players": 1215
+   "players": 1226
   },
   {
    "appid": 1454400,
@@ -5565,7 +5565,7 @@
    "online": [],
    "korean": true,
    "released": "2021-09-01T19:06:42.000Z",
-   "players": 8177
+   "players": 8217
   },
   {
    "appid": 683320,
@@ -5587,7 +5587,7 @@
    "online": [],
    "korean": true,
    "released": "2018-12-13T13:54:52.000Z",
-   "players": 67
+   "players": 65
   },
   {
    "appid": 1366540,
@@ -5609,7 +5609,7 @@
    "online": [],
    "korean": true,
    "released": "2021-01-21T06:59:00.000Z",
-   "players": 3210
+   "players": 3193
   },
   {
    "appid": 635260,
@@ -5636,7 +5636,7 @@
    ],
    "korean": true,
    "released": "2017-11-17T17:22:26.000Z",
-   "players": 865
+   "players": 895
   },
   {
    "appid": 881100,
@@ -5659,7 +5659,7 @@
    "online": [],
    "korean": true,
    "released": "2020-10-15T17:03:02.000Z",
-   "players": 1807
+   "players": 1851
   },
   {
    "appid": 1150690,
@@ -5706,7 +5706,7 @@
    "online": [],
    "korean": true,
    "released": "2016-04-05T12:59:00.000Z",
-   "players": 579
+   "players": 576
   },
   {
    "appid": 636480,
@@ -5728,7 +5728,7 @@
    "online": [],
    "korean": false,
    "released": "2017-05-18T15:53:58.000Z",
-   "players": 512
+   "players": 514
   },
   {
    "appid": 239030,
@@ -5774,7 +5774,7 @@
    "online": [],
    "korean": true,
    "released": "2020-06-13T17:53:17.000Z",
-   "players": 948
+   "players": 943
   },
   {
    "appid": 206440,
@@ -5821,7 +5821,7 @@
    "online": [],
    "korean": true,
    "released": "2016-07-07T16:00:00.000Z",
-   "players": 160
+   "players": 157
   },
   {
    "appid": 620980,
@@ -5844,7 +5844,7 @@
    ],
    "korean": true,
    "released": "2019-05-21T20:55:35.000Z",
-   "players": 308
+   "players": 314
   },
   {
    "appid": 205100,
@@ -5887,7 +5887,7 @@
    "online": [],
    "korean": true,
    "released": "2023-01-26T18:00:22.000Z",
-   "players": 230
+   "players": 229
   },
   {
    "appid": 460950,
@@ -5909,7 +5909,7 @@
    "online": [],
    "korean": true,
    "released": "2019-04-18T14:11:46.000Z",
-   "players": 101
+   "players": 104
   },
   {
    "appid": 35140,
@@ -5931,7 +5931,7 @@
    "online": [],
    "korean": false,
    "released": "2010-03-26T21:26:00.000Z",
-   "players": 538
+   "players": 555
   },
   {
    "appid": 213670,
@@ -5953,7 +5953,7 @@
    "online": [],
    "korean": false,
    "released": "2014-03-06T00:00:00.000Z",
-   "players": 388
+   "players": 377
   },
   {
    "appid": 420530,
@@ -6020,7 +6020,7 @@
    "online": [],
    "korean": true,
    "released": "2008-11-18T04:51:00.000Z",
-   "players": 506
+   "players": 523
   },
   {
    "appid": 200260,
@@ -6042,7 +6042,7 @@
    "online": [],
    "korean": false,
    "released": "2012-09-07T17:00:00.000Z",
-   "players": 576
+   "players": 577
   },
   {
    "appid": 1089980,
@@ -6087,7 +6087,7 @@
    ],
    "korean": true,
    "released": "2014-05-15T17:01:00.000Z",
-   "players": 101
+   "players": 90
   },
   {
    "appid": 207610,
@@ -6109,7 +6109,7 @@
    "online": [],
    "korean": false,
    "released": "2012-04-24T17:00:00.000Z",
-   "players": 135
+   "players": 127
   },
   {
    "appid": 1290000,
@@ -6134,7 +6134,7 @@
    ],
    "korean": true,
    "released": "2022-07-14T16:03:28.000Z",
-   "players": 813
+   "players": 812
   },
   {
    "appid": 3070070,
@@ -6183,7 +6183,7 @@
    ],
    "korean": true,
    "released": "2015-10-15T14:08:39.000Z",
-   "players": 250
+   "players": 247
   },
   {
    "appid": 1562430,
@@ -6205,7 +6205,7 @@
    "online": [],
    "korean": true,
    "released": "2023-03-30T16:01:38.000Z",
-   "players": 483
+   "players": 474
   },
   {
    "appid": 55230,
@@ -6226,7 +6226,7 @@
    "online": [],
    "korean": false,
    "released": "2011-11-15T05:00:00.000Z",
-   "players": 142
+   "players": 137
   },
   {
    "appid": 346010,
@@ -6252,7 +6252,7 @@
    ],
    "korean": true,
    "released": "2020-02-18T13:55:48.000Z",
-   "players": 258
+   "players": 267
   },
   {
    "appid": 501300,
@@ -6274,7 +6274,7 @@
    "online": [],
    "korean": true,
    "released": "2017-04-25T04:00:30.000Z",
-   "players": 89
+   "players": 86
   },
   {
    "appid": 282140,
@@ -6296,7 +6296,7 @@
    "online": [],
    "korean": false,
    "released": "2015-09-22T06:45:33.000Z",
-   "players": 80
+   "players": 81
   },
   {
    "appid": 1669980,
@@ -6319,7 +6319,7 @@
    "online": [],
    "korean": true,
    "released": "2023-04-21T03:54:19.000Z",
-   "players": 489
+   "players": 487
   },
   {
    "appid": 427410,
@@ -6342,7 +6342,7 @@
    ],
    "korean": false,
    "released": "2025-07-22T17:37:57.000Z",
-   "players": 1915
+   "players": 1908
   },
   {
    "appid": 253230,
@@ -6365,7 +6365,7 @@
    "online": [],
    "korean": true,
    "released": "2017-10-05T21:00:37.000Z",
-   "players": 131
+   "players": 130
   },
   {
    "appid": 386940,
@@ -6389,7 +6389,7 @@
    ],
    "korean": true,
    "released": "2016-03-04T17:00:21.000Z",
-   "players": 480
+   "players": 510
   },
   {
    "appid": 1288310,
@@ -6435,7 +6435,7 @@
    "online": [],
    "korean": true,
    "released": "2026-03-12T15:49:14.000Z",
-   "players": 2354
+   "players": 2387
   },
   {
    "appid": 2212330,
@@ -6485,7 +6485,7 @@
    "online": [],
    "korean": false,
    "released": "2009-05-14T07:00:00.000Z",
-   "players": 106
+   "players": 110
   },
   {
    "appid": 1449690,
@@ -6507,7 +6507,7 @@
    "online": [],
    "korean": false,
    "released": "2020-10-29T17:17:12.000Z",
-   "players": 1403
+   "players": 1405
   },
   {
    "appid": 3124540,
@@ -6577,7 +6577,7 @@
    "online": [],
    "korean": false,
    "released": "2026-08-05T15:46:30.000Z",
-   "players": 2335
+   "players": 2350
   },
   {
    "appid": 413410,
@@ -6622,7 +6622,7 @@
    "online": [],
    "korean": false,
    "released": "2023-10-13T07:00:45.000Z",
-   "players": 187
+   "players": 185
   },
   {
    "appid": 597170,
@@ -6675,7 +6675,7 @@
    ],
    "korean": false,
    "released": "2010-05-26T00:28:00.000Z",
-   "players": 883
+   "players": 889
   },
   {
    "appid": 1557740,
@@ -6700,7 +6700,7 @@
    ],
    "korean": false,
    "released": "2021-04-01T15:55:45.000Z",
-   "players": 363
+   "players": 370
   },
   {
    "appid": 2475490,
@@ -6723,7 +6723,7 @@
    "online": [],
    "korean": true,
    "released": "2024-09-26T16:59:46.000Z",
-   "players": 53
+   "players": 59
   },
   {
    "appid": 1211020,
@@ -6749,7 +6749,7 @@
    ],
    "korean": true,
    "released": "2025-09-18T17:07:41.000Z",
-   "players": 574
+   "players": 572
   },
   {
    "appid": 1144400,
@@ -6789,7 +6789,7 @@
    "online": [],
    "korean": false,
    "released": "2016-06-21T07:08:44.000Z",
-   "players": 76
+   "players": 73
   },
   {
    "appid": 1989270,
@@ -6833,7 +6833,7 @@
    "online": [],
    "korean": true,
    "released": "2024-08-14T14:51:19.000Z",
-   "players": 850
+   "players": 867
   },
   {
    "appid": 383980,
@@ -6883,7 +6883,7 @@
    "online": [],
    "korean": true,
    "released": "2018-10-18T17:01:00.000Z",
-   "players": 195
+   "players": 191
   },
   {
    "appid": 1931770,
@@ -6907,7 +6907,7 @@
    "online": [],
    "korean": true,
    "released": "2023-09-05T15:55:40.000Z",
-   "players": 446
+   "players": 453
   },
   {
    "appid": 1392820,
@@ -6929,7 +6929,7 @@
    "online": [],
    "korean": false,
    "released": "2020-08-26T11:38:22.000Z",
-   "players": 22
+   "players": 23
   },
   {
    "appid": 413420,
@@ -6952,7 +6952,7 @@
    "online": [],
    "korean": false,
    "released": "2016-04-19T00:46:04.000Z",
-   "players": 704
+   "players": 708
   },
   {
    "appid": 1262350,
@@ -6974,7 +6974,7 @@
    "online": [],
    "korean": true,
    "released": "2022-10-27T13:59:43.000Z",
-   "players": 142
+   "players": 145
   },
   {
    "appid": 1388880,
@@ -6996,7 +6996,7 @@
    "online": [],
    "korean": true,
    "released": "2021-06-30T16:42:06.000Z",
-   "players": 277
+   "players": 273
   },
   {
    "appid": 942970,
@@ -7021,7 +7021,7 @@
    "online": [],
    "korean": false,
    "released": "2019-03-29T05:06:27.000Z",
-   "players": 179
+   "players": 173
   },
   {
    "appid": 2218750,
@@ -7044,7 +7044,7 @@
    "online": [],
    "korean": true,
    "released": "2024-09-24T13:00:12.000Z",
-   "players": 185
+   "players": 189
   },
   {
    "appid": 418240,
@@ -7067,7 +7067,7 @@
    "online": [],
    "korean": true,
    "released": "2016-12-06T16:56:32.000Z",
-   "players": 107
+   "players": 105
   },
   {
    "appid": 288160,
