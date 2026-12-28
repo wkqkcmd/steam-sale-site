@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>살만한가: 지금 살 만한 스팀 할인 게임</title>
+<meta name="description" content="할인율에 유저 평가와 리뷰 수까지 더해, 지금 살 만한 스팀 할인 게임을 골라 드려요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">살만한가</a>
+    <nav aria-label="주 메뉴">
+      <a href="#deals">세일</a><a href="#calendar">일정</a><a href="#rank">순위</a><a href="#new">신작</a>
+    </nav>
+  </div>
+</header>
+<p id="band" class="band" hidden></p>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>많이 깎은 게임 말고, 살 만한 게임</h1>
+      <p>할인율에 유저 평가와 리뷰 수까지 더해 100점으로 매겼어요. 점수가 높은 게임부터 보세요.</p>
+    </div>
+    <article id="best" class="best" hidden></article>
+  </div>
+</section>
+
+<main class="wrap">
+  <noscript><p>이 사이트는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+  <section id="deals">
+    <h2>지금 살 만한 세일</h2>
+    <div class="filters">
+      <fieldset><legend>누구와</legend><div id="box-who" class="boxes"></div></fieldset>
+      <fieldset><legend>장르</legend><div id="box-genre" class="boxes"></div></fieldset>
+      <fieldset><legend>조건</legend><div id="box-etc" class="boxes"></div></fieldset>
+    </div>
+    <div class="row">
+      <p id="count" class="count" aria-live="polite">불러오는 중이에요</p>
+      <button id="reset" class="link" type="button">선택 초기화</button>
+    </div>
+    <div class="row between">
+      <div id="prices" class="prices" role="group" aria-label="가격"></div>
+      <div id="sorts" class="sorts" role="group" aria-label="정렬"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>조건에 맞는 할인 게임이 없어요. 체크를 하나 풀어 보세요.</p>
+    <button id="more" class="more" type="button" hidden></button>
+
+    <div id="chart" class="chart" hidden>
+      <h3>가격과 할인율 한눈에 보기</h3>
+      <p class="sub">왼쪽 위로 갈수록 싸고 많이 깎은 게임이에요. 점을 누르면 자세히 나와요.</p>
+      <div class="legend"><span><i class="dot good"></i>지금 사기 좋아요</span><span><i class="dot"></i>그 외</span></div>
+      <p id="picked" class="picked"></p>
+      <div id="plot" class="plot" role="img" aria-label="할인 게임의 가격과 할인율 분포. 같은 내용이 위 목록에 있습니다."></div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>스팀 세일 일정</h2>
+    <p id="next" class="sub"></p>
+    <ul id="seasons" class="seasons"></ul>
+  </section>
+
+  <div class="columns">
+    <section id="rank">
+      <h2>많이 하는 게임 TOP 10</h2>
+      <p class="sub">스팀이 매긴 인기 순위예요. 숫자는 하루 최고 동시 접속자, 화살표는 지난주와 비교한 순위 변화예요.</p>
+      <ol id="ranks" class="lines"></ol>
+    </section>
+    <section id="new">
+      <h2>주목할 신작</h2>
+      <p class="sub">최근 60일 안에 나온 게임 중 평가가 좋은 게임과 곧 나올 게임이에요.</p>
+      <ul id="fresh" class="lines"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="updated"></p>
+    <p>가격은 바뀔 수 있어요. 사기 전에 스팀에서 꼭 확인하세요.</p>
+    <p>밸브(Valve) 및 스팀(Steam)과 제휴하지 않은 비공식 사이트입니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
