@@ -1,6 +1,5 @@
 // 홈과 상세 화면이 함께 쓰는 계산과 표시
 export const GOOD = 78;     // 이 점수부터 "지금 사기 좋아요"
-export const OKAY = 70;     // 이 점수부터 "살 만해요"
 export const DAY = 864e5;
 export const KST = 9 * 3600e3;
 
@@ -14,6 +13,7 @@ export const korea = (time) => new Date(new Date(time).getTime() + KST);
 export const dayNumber = (time) => Math.floor((new Date(time).getTime() + KST) / DAY);
 export const daysLeft = (time) => dayNumber(time) - dayNumber(now);
 export const date = (time) => `${korea(time).getUTCMonth() + 1}월 ${korea(time).getUTCDate()}일`;
+export const fullDate = (time) => `${korea(time).getUTCFullYear()}년 ${date(time)}`;
 export const hour = (time) => {
   const h = korea(time).getUTCHours();
   return h < 6 ? `새벽 ${h || 12}시` : h < 12 ? `오전 ${h}시` : `오후 ${h - 12 || 12}시`;
@@ -37,7 +37,10 @@ export const steam = (appid) => `https://store.steampowered.com/app/${Number(app
 export const NOT_FOUND = '찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.';
 export const icon = (name) => `<img class="ico" src="images/icons/${name}.webp" alt="">`;
 export const image = (game) => `<img ${game.image ? `src="${esc(game.image)}"` : ''} alt="" loading="lazy">`;
-export const page = (game) => `game.html?id=${Number(game.appid)}`;
+// 인기 순서가 이 안인 게임은 검색에 나오도록 scripts/pages.mjs가 게임마다 페이지를 미리 만들어 둔다
+// 성인 게임 등을 빼면 522위까지가 약 500개다
+export const PAGES = 522;
+export const page = (game) => (game.popular > 0 && game.popular <= PAGES ? `game/${Number(game.appid)}/` : `game.html?id=${Number(game.appid)}`);
 export const link = (game, inner, attrs = '') => `<a ${attrs} href="${steam(game.appid)}" target="_blank" rel="noopener">${inner}</a>`;
 
 export function prepare(raw) {
@@ -55,8 +58,7 @@ export function prepare(raw) {
     rated: (positive * game.reviews + 70 * 50) / (game.reviews + 50),
     rating: !game.reviews ? '평가 없음' : few ? `평가 적음, 리뷰 ${game.reviews}개` : `긍정 ${positive}%, 리뷰 ${num(game.reviews)}개`,
     bad, sale, good: sale && !bad && !few && score >= GOOD,
-    verdict: few ? '평가가 아직 적어요' : bad ? '할인만 커요, 평가를 확인하세요' : score >= GOOD ? '지금 사기 좋아요' : score >= OKAY ? '살 만해요' : '취향에 맞으면 추천',
-    endText: game.free ? '무료 게임이에요' : !sale ? '지금은 할인하지 않아요' : game.ends ? `${date(game.ends)}까지 (${dday(game.ends)})` : '마감일 미정',
+    endText: game.free ? '무료 게임' : !sale ? '할인 없음' : game.ends ? `${date(game.ends)}까지 (${dday(game.ends)})` : '마감일 미정',
     urgent: Boolean(game.ends) && daysLeft(game.ends) <= 2,
   };
 }
@@ -89,6 +91,7 @@ export function setupTheme() {
 }
 export const favs = new Set((store.get('favs') ?? '').split(',').map(Number).filter(Boolean));
 export const heart = (game) => `<button class="heart" type="button" data-fav="${game.appid}" aria-pressed="${favs.has(game.appid)}" aria-label="${esc(game.name)} 찜하기">${favs.has(game.appid) ? '♥' : '♡'}</button>`;
+export const showFavCount = () => { $('fav-count').textContent = favs.size || ''; };
 export function setupFavs(onChange = () => {}) {
   document.addEventListener('click', ({ target }) => {
     const id = Number(target.dataset?.fav);

@@ -1,0 +1,5 @@
+# 검색 로봇과 AI 로봇 모두 읽어도 된다
+User-agent: *
+Allow: /
+
+Sitemap: https://steam.code-note.com/sitemap.xml

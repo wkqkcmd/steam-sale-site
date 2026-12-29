@@ -25,21 +25,27 @@ jobs:
         continue-on-error: true # 일부만 실패해도 받은 데이터는 저장한다
         run: node scripts/collect.mjs
 
+      - name: 게임 페이지와 사이트맵
+        id: pages
+        continue-on-error: true # 페이지를 못 만들어도 받은 데이터는 저장한다
+        run: node scripts/pages.mjs
+
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
+          if [ "${{ steps.pages.outcome }}" = success ]; then git add game sitemap.xml robots.txt; else git restore game sitemap.xml robots.txt || true; fi
           if git diff --cached --quiet; then
             echo "바뀐 데이터가 없어요"
             exit 0
           fi
           git commit -m "데이터 갱신"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
 
-      - name: 수집 실패 알리기
-        if: steps.collect.outcome == 'failure'
+      - name: 실패 알리기
+        if: steps.collect.outcome == 'failure' || steps.pages.outcome == 'failure'
         run: |
-          echo "::error::수집 일부가 실패했어요. 위 수집 단계의 기록을 확인하세요."
+          echo "::error::수집이나 페이지 만들기가 실패했어요. 위 단계의 기록을 확인하세요."
           exit 1
