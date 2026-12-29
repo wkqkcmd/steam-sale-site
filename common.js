@@ -18,6 +18,7 @@ export const hour = (time) => {
   const h = korea(time).getUTCHours();
   return h < 6 ? `새벽 ${h || 12}시` : h < 12 ? `오전 ${h}시` : `오후 ${h - 12 || 12}시`;
 };
+export const updatedText = (time) => `마지막 업데이트: ${date(time)} ${hour(time)}`; // 모든 화면의 메뉴 밑
 export const cash = (n) => `₩${num(n)}`;
 export const won = (game) => (game.free ? '무료 플레이' : cash(game.price));
 // 스팀이 쓰는 평가 이름과 같은 기준
@@ -31,6 +32,11 @@ export function mood(game) {
   if (p >= 20) return '대체로 부정적';
   return n >= 500 ? '압도적으로 부정적' : n >= 50 ? '매우 부정적' : '부정적';
 }
+// 뱃지. 전체 목록과 상세 화면이 같이 쓴다. 인기 순위가 맨 앞, 그다음이 리뷰와 긍정 (2026-12-30 사용자 요청)
+export const badge = (color, text) => `<span class="badge ${color}">${text}</span>`;
+const tone = (game) => (game.few || !game.reviews ? '' : game.positive >= 70 ? 'good' : game.positive < 40 ? 'bad' : 'soso');
+export const facts = (game) => (game.popular && game.popular <= 1000 ? badge('rank', `<strong>인기 ${num(game.popular)}위</strong>`) : '')
+  + badge(tone(game), tone(game) ? `리뷰 ${num(game.reviews)}개 · <strong>긍정 ${game.positive}%</strong>` : game.rating);
 export const dday = (time) => (daysLeft(time) > 0 ? `D-${daysLeft(time)}` : 'D-DAY');
 export const steam = (appid) => `https://store.steampowered.com/app/${Number(appid)}/`;
 // 검색 결과가 없을 때 검색창 밑과 전체 목록에 나오는 말
@@ -111,11 +117,12 @@ export function setupFavs(onChange = () => {}) {
 // still: 미리 만들어 두는 홈 화면. 날마다 달라지는 D-day 대신 날짜를 쓴다
 export function item(game, n, full, still = false) {
   const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
-  const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
-  const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
+  const about = full ? `<div class="badges">${facts(game)}${[...game.genres.slice(0, 3), game.korean ? '한국어' : '한국어 없음'].map((t) => badge('tag', t)).join('')}</div>` : `<p>${crowd}</p>`;
+  // 전체 목록은 왼쪽 뱃지에 긍정 비율이 있어서 평가 이름만 쓴다
+  const feel = full ? (game.few ? '' : badge(tone(game), mood(game))) : `<span class="${{ good: 'green', soso: 'orange', bad: 'red' }[tone(game)] || 'dim'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
   const side = game.sale ? `<span class="left${game.urgent ? ' red' : ''}">${game.ends ? (still ? `${date(game.ends)}까지` : dday(game.ends)) : '마감 미정'}</span>${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}` : feel;
   return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
-    <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
+    <div class="name"><h3>${esc(game.name)}</h3>${about}</div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
     <div class="side">${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
 }

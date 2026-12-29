@@ -18,6 +18,7 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 /* 뱃지: 할인 없음은 회색, 최저가와 인기 순위는 노랑, 접속자는 파랑, 평가는 좋으면 초록, 보통이면 주황, 나쁘면 빨강 */
 .badge { display: inline-block; padding: 0 9px; border-radius: 10px; background: var(--soft); color: var(--dim); font-weight: 500; white-space: nowrap; } .badge.blue { background: var(--pick); color: var(--pick-text); } .badge.good { background: color-mix(in srgb, var(--green) 7%, var(--box)); color: var(--green); } .badge.soso { background: color-mix(in srgb, var(--orange) 9%, var(--box)); color: var(--orange); } .badge.bad { background: color-mix(in srgb, var(--red) 8%, var(--box)); color: var(--red); } .badge:is(.low, .rank) { background: var(--gold); color: var(--gold-text); }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; } .badges .badge { padding: 2px 9px; border-radius: 12px; font-size: 12px; }
+.full .badges { gap: 4px; margin-top: 5px; } .full .badges .badge, .full .side .badge { padding: 1px 8px; font-size: 12px; } .full li:hover .badge.tag { background: var(--box); }
 
 /* 틀과 머리말 */
 .app { max-width: 1210px; margin: 40px auto; background: var(--bg); border-radius: 14px; box-shadow: 0 10px 50px #1B2B4326; overflow: clip; }
@@ -37,10 +38,10 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .online svg { width: 15px; margin-right: 6px; vertical-align: -1px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
 .icon { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 16px; }
 .online[hidden] + .icon, .logo + .icon { margin-left: auto; }
+.updated { padding: 6px 17px 0; font-size: 12px; line-height: 18px; text-align: right; color: var(--dim); } .updated + main { padding-top: 6px; } .updated:has(+ .single) { width: 100%; max-width: 1040px; margin: 0 auto; }
 nav { display: flex; align-items: stretch; gap: 24px; padding: 0 24px; background: var(--box); border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 nav button, nav a { flex: none; padding: 0; line-height: 36px; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 500; white-space: nowrap; }
 nav :is(button, a):hover, nav :is([aria-pressed=true], [aria-current=true]) { color: var(--blue); } nav :is([aria-pressed=true], [aria-current=true]) { border-color: var(--blue); }
-nav p { margin-left: auto; align-self: center; font-size: 12px; color: var(--dim); white-space: nowrap; }
 
 /* 첫 화면 두 칸 */
 main { padding: 17px; display: flex; flex-direction: column; gap: 17px; } main > *, #panel, #new { scroll-margin-top: 12px; }
@@ -138,12 +139,12 @@ table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; tex
 /* TOP 5는 그림을 크게 두고 가격과 평가를 오른쪽에 위아래로 놓는다 */
 @media (min-width: 701px) { #top .game { grid-template-columns: var(--pic) minmax(0, 1fr) auto; gap: 0 12px; } #top .game > :is(.pic, .name) { grid-row: span 2; } #top .game > :is(.cost, .side) { grid-column: 3; justify-content: flex-end; } }
 @media (max-width: 1230px) { .app { margin: 0 auto; border-radius: 0; } }
-@media (max-width: 1080px) { nav p { display: none; } .full .game { grid-template-columns: 150px minmax(0, 1fr) 124px 142px; gap: 10px; } }
+@media (max-width: 1080px) { .full .game { grid-template-columns: 150px minmax(0, 1fr) 124px 142px; gap: 10px; } }
 /* 보통 크기 창: 첫 화면의 두 칸이 창 높이에 맞게 늘고 준다 */
 @media (min-width: 701px) and (max-height: 900px), (min-width: 701px) and (max-width: 1080px) {
   .app { margin-block: 0; border-radius: 0; } .top { height: 52px; padding-block: 0; } .find, .icon { height: 34px; } .icon { width: 34px; } nav :is(button, a) { line-height: 32px; }
-  main { padding: 10px; gap: 10px; } .split { gap: 10px; } .split .box { padding: 9px 12px; } .split h2 { font-size: 15px; }
-  .split { min-height: min(calc(100vh - 108px), 760px); }
+  main { padding: 10px; gap: 10px; } .updated { padding: 3px 12px 0; font-size: 11px; line-height: 15px; } .updated + main { padding-top: 3px; } .split { gap: 10px; } .split .box { padding: 9px 12px; } .split h2 { font-size: 15px; }
+  .split { min-height: min(calc(100vh - 120px), 760px); }
   .banner { margin-top: 5px; padding: 30px 32px; } #season-games { gap: 9px; } #season-games img { aspect-ratio: auto; height: clamp(66px, 11vh, 92px); } #season-games p { height: 23px; }
   #top, #top-list, #panel, #tracker { display: flex; flex-direction: column; } #top-list, #tracker { flex: 1; }
   #top .chips { margin: 5px 0 2px; gap: 5px; } #top .chips button { min-height: 26px; padding: 0 10px; font-size: 12px; }
@@ -162,7 +163,7 @@ table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; tex
 @media (min-width: 701px) and (max-width: 880px) { .app { zoom: .85; } .split { min-height: min(calc(100vh / .85 - 108px), 760px); } }
 @media (max-width: 700px) {
   .split { grid-template: none / minmax(0, 1fr); } .found { width: 100%; } .top { flex-wrap: wrap; } .logo { margin-right: auto; } .find { order: 5; flex: 1 0 100%; height: 42px; } .online { display: none; }
-  main { padding: 12px; gap: 12px; } .split { gap: 12px; } .box { padding: 14px 12px; }
+  main { padding: 12px; gap: 12px; } .updated { padding: 6px 14px 0; } .updated + main { padding-top: 6px; } .split { gap: 12px; } .box { padding: 14px 12px; }
   /* 메뉴 일곱 개를 한 줄에 모두 보여 준다. 그림을 위에 두고 이름은 짧게 */
   nav { gap: 0; padding: 0 4px; } nav :is(button, a) { flex: 1 1 0; min-width: 0; padding: 7px 0 4px; font-size: 12px; line-height: 18px; text-align: center; } nav .ico { display: block; width: 24px; height: 24px; margin: 0 auto 2px; } .wide { display: none; }
   .chips label, .chips button { min-height: 30px; font-size: 12px; } .chips small { font-size: 10px; } .pages { flex-wrap: nowrap; gap: 3px; } .pages button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 40px; padding: 0; font-size: 13px; } .pages .no { flex: 1 0 auto; white-space: nowrap; }
@@ -174,6 +175,8 @@ table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; tex
   :is(#season, #top) h2 small { display: block; } #season-games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } #season-games img { aspect-ratio: 460 / 228; } #season-games p { position: static; height: 30px; background: #121A24; font-size: 15px; } #season-games .off { font-size: 13px; } .banner { padding: 38px 8px; }
   /* 게임 한 줄: 왼쪽에 그림(순위는 그림 위), 오른쪽에 이름, 가격, 평가를 차례로 */
   .game, .full .game { grid-template-columns: 36vw minmax(0, 1fr); gap: 3px 12px; align-items: start; padding: 11px 2px; } .game > .pic { grid-area: 1 / 1 / span 3; } .game > :is(.name, .cost, .side) { grid-column: 2; } .game .side, .full .side { justify-content: flex-start; font-size: 12px; text-align: left; } .game .side:empty { display: none; } .full .cost { gap: 0 4px; } .full .cost strong { font-size: 15px; }
+  /* 휴대폰에서는 뱃지를 그림 아래에 전체 폭으로 놓는다 */
+  .full .name { display: contents; } .full .game h3 { grid-column: 2; } .full .badges { grid-column: 1 / -1; grid-row: 4; margin-top: 5px; } .full .badges .badge, .full .side .badge { padding: 1px 7px; font-size: 11.5px; }
   .full li { position: relative; } .full .heart { position: absolute; top: 2px; right: -8px; } .full .game h3 { padding-right: 30px; }
   #top .game h3 { white-space: normal; } #top { --pic: 36vw; --pad: 2px; } .over { top: 11px; transform: none; }
   .tracker .cells strong { font-size: 18px; } .cards, .seasons { grid-template-columns: minmax(0, 1fr); }

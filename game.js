@@ -1,5 +1,5 @@
 import { decode } from './format.mjs';
-import { $, date, hour, load, prepare, setupFavs, setupTheme, showFavCount } from './common.js';
+import { $, load, prepare, setupFavs, setupTheme, showFavCount, updatedText } from './common.js';
 import { showDetail } from './detail.js';
 
 setupTheme();
@@ -23,7 +23,7 @@ async function main() {
   const game = { ...prepare(decode(row)), peak: (await ranking).games.find((g) => g.appid === id)?.peak, names: (await korean)[id] };
   document.title = `${game.name} | 스팀 레이더`;
   await showDetail($('detail'), game);
-  $('updated').textContent = `${date(updated)} ${hour(updated)}쯤 확인한 정보예요.`;
+  $('updated').textContent = updatedText(updated);
   $('message').hidden = true;
   $('detail').hidden = false;
 }
