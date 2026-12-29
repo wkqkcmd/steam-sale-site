@@ -1,10 +1,10 @@
 import { GENRE_NAMES, decode } from './format.mjs';
 import { $, cash, date, dday, daysLeft, esc, favs, heart, hour, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
-import { showTracker } from './detail.js';
+import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
 
-const PAGE = 20; // 한 번에 보여 줄 게임 수
+const PAGE = 20; // 한 쪽에 보여 줄 게임 수
 /* ---------- 정렬과 필터 ---------- */
 const PRICES = { all: ['전체', Infinity], free: ['무료', 0], w1: ['1만원 이하', 10000], w2: ['2만원 이하', 20000] };
 // 할인 중인 게임이 항상 먼저
@@ -30,7 +30,7 @@ const fresh = () => ({ price: 'all', who: [], genre: [], online: [], korean: [],
 const plain = (text) => text.toLowerCase().replace(/[\s:'’™®©_-]/g, '');
 let state = fresh();
 let sort = 'popular';
-let limit = PAGE;
+let pageNo = 1; // 전체 목록에서 보고 있는 쪽
 let games = [];
 let seasons = [];
 let ranking = []; // 접속자 순위
@@ -57,11 +57,11 @@ const toGame = (row) => {
 /* ---------- 게임 목록 ---------- */
 // 위쪽 TOP 5와 아래 전체 목록이 같은 줄 모양을 쓴다
 function item(game, n, full) {
-  const crowd = game.peak ? `최고 ${num(game.peak)}명 플레이` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
+  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
   const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
   const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
   const side = game.sale ? `${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}<span class="left${game.urgent ? ' red' : ''}">${game.ends ? dday(game.ends) : '마감 미정'}</span>` : feel;
-  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="n">#${n}</span>${image(game)}
+  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
     <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
     <div class="side">${side}</div></a>${full ? heart(game) : ''}</li>`;
@@ -69,7 +69,7 @@ function item(game, n, full) {
 
 const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순', w1: '1만원 이하' };
 // 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
-const locked = (g, i) => `<li>${link(g, `<span class="n">#${i + 1}</span>${image({ image: cards[g.appid]?.[0] })}<div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 플레이</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, 'class="game"')}</li>`;
+const locked = (g, i) => `<li>${link(g, `<span class="pic">${image({ image: cards[g.appid]?.[0] })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
 
 function drawTop() {
   const pool = topSort === 'w1' ? games.filter((g) => !g.free && g.price <= 10000) : [...games];
@@ -80,6 +80,18 @@ function drawTop() {
     $('top-list').innerHTML = ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item(known.get(g.appid), i + 1) : locked(g, i))).join('');
   }
   for (const b of $('top-sorts').children) b.setAttribute('aria-pressed', b.value === topSort);
+}
+
+// 처음, 끝, 지금 쪽의 앞뒤만 보여 주고 사이는 …로 줄인다
+function drawPages(last) {
+  const from = Math.max(2, Math.min(pageNo - 1, last - 3));
+  const to = Math.min(last - 1, Math.max(pageNo + 1, 5));
+  const button = (n, label = num(n), attrs = `aria-label="${num(n)}쪽"`) => `<button type="button" value="${n}" ${attrs}${n === pageNo ? ' aria-current="page"' : ''}>${label}</button>`;
+  const step = (n, label, name) => `<button type="button" value="${n}" aria-label="${name}"${n < 1 || n > last ? ' disabled' : ''}>${label}</button>`;
+  const middle = [];
+  for (let n = from; n <= to; n++) middle.push(button(n));
+  $('pages').hidden = last < 2;
+  $('pages').innerHTML = last < 2 ? '' : [step(pageNo - 1, '‹', '이전 쪽'), button(1), from > 2 ? '<span>…</span>' : '', ...middle, to < last - 1 ? '<span>…</span>' : '', button(last), step(pageNo + 1, '›', '다음 쪽')].join('');
 }
 
 function draw() {
@@ -95,12 +107,15 @@ function draw() {
   for (const b of $('sorts').children) b.setAttribute('aria-pressed', b.value === sort);
   $('scope').textContent = state.text ? `"${$('search').value.trim()}" 검색 결과예요. 전체를 보려면 선택 초기화를 누르세요.` : state.fav ? '이 기기에 찜해 둔 게임이에요.' : `리뷰가 100개 이상이거나 인기 있는 게임 ${num(games.length)}개에서 찾고 있어요.`;
   $('count').textContent = `게임 ${num(shown.length)}개 (할인 중 ${num(shown.filter((g) => g.sale).length)}개)`;
-  $('list').innerHTML = shown.slice(0, limit).map((g, i) => item(g, sort === 'players' && g.place ? g.place : i + 1, true)).join('');
+  // 찜을 풀어 목록이 줄면 마지막 쪽으로 맞춘다
+  const last = Math.max(1, Math.ceil(shown.length / PAGE));
+  pageNo = Math.min(pageNo, last);
+  const start = (pageNo - 1) * PAGE;
+  $('list').innerHTML = shown.slice(start, start + PAGE).map((g, i) => item(g, sort === 'players' && g.place ? g.place : start + i + 1, true)).join('');
+  drawPages(last);
   $('empty').hidden = shown.length > 0;
   $('empty').textContent = state.fav && !favs.size ? '아직 찜한 게임이 없어요. 게임 옆의 ♡를 눌러 보세요.'
     : state.text ? '찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.' : '조건에 맞는 게임이 없어요. 체크를 하나 풀어 보세요.';
-  $('more').hidden = shown.length <= limit;
-  $('more').textContent = `더 보기 (${num(Math.max(0, shown.length - limit))}개 남음)`;
   $('fav-count').textContent = favs.size || '';
 }
 
@@ -115,7 +130,7 @@ function setup() {
   $('sorts').innerHTML = buttons(SORTS);
   $('top-sorts').innerHTML = Object.entries(TOPS).map(([value, label]) => `<button type="button" value="${value}">${label}</button>`).join('');
   $('top-sorts').addEventListener('click', ({ target }) => { if (target.value) { topSort = target.value; drawTop(); } });
-  const change = (job) => { job(); limit = PAGE; draw(); };
+  const change = (job) => { job(); pageNo = 1; draw(); };
   const clear = () => { state = fresh(); $('search').value = ''; };
 
   document.querySelector('.filters').addEventListener('change', ({ target }) => {
@@ -137,11 +152,12 @@ function setup() {
     change(() => { state = { ...fresh(), text: plain(text) }; });
     $('board').scrollIntoView();
   });
-  $('more').addEventListener('click', () => {
-    const first = limit;
-    limit += PAGE;
+  $('pages').addEventListener('click', ({ target }) => {
+    if (!target.value) return;
+    pageNo = Number(target.value);
     draw();
-    $('list').children[first]?.querySelector('a').focus({ preventScroll: true });
+    $('list').querySelector('a')?.focus({ preventScroll: true });
+    $('count').scrollIntoView();
   });
   document.querySelector('nav').addEventListener('click', ({ target }) => {
     const view = target.closest('[data-view]')?.dataset.view;
@@ -154,10 +170,12 @@ function setup() {
   document.querySelector('.split').addEventListener('click', (e) => {
     const target = e.target.closest?.('a[data-id]');
     if (!target || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const game = games.find((g) => g.appid === Number(target.dataset.id));
-    if (!game) return;
+    const same = (g) => g.appid === Number(target.dataset.id);
+    const game = games.find(same);
+    const other = game ? null : ranking.find(same); // 순위에는 있지만 살 수 없는 게임
+    if (!game && !other) return;
     e.preventDefault();
-    pick(game);
+    if (game) pick(game); else showLocked($('tracker'), other, cards[other.appid]);
     $('panel').scrollIntoView({ block: 'nearest' });
   });
   setupFavs(() => { if (state.fav) draw(); else $('fav-count').textContent = favs.size || ''; });
@@ -249,7 +267,7 @@ async function main() {
   $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())} • 하루 1번 자동 갱신`;
   document.querySelector('nav button').setAttribute('aria-pressed', true);
   drawHeadline(ranks.online, data);
-  if (ranks.updated) $('trend-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
+  if (ranks.updated) $('trend-time').textContent = $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
   drawSeason();
   drawTop();
   drawNew(latest);

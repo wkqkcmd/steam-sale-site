@@ -121,6 +121,14 @@ export async function showTracker(box, game, seasons, [cover, maker] = []) {
     <p class="foot"><span>${[history.length && `${date(toTime(history[0].day))}부터 기록 중`, game.sale && `살 만한 점수 ${game.score}점, ${game.verdict}`].filter(Boolean).join(' • ')}</span><span><a href="game.html?id=${game.appid}">자세히</a> ${link(game, '스팀에서 보기 ↗')}</span></p>`;
 }
 
+// 순위에는 있지만 살 수 없어서 가격 정보가 없는 게임
+export function showLocked(box, game, [cover, maker] = []) {
+  box.dataset.id = game.appid;
+  box.innerHTML = `<div class="who">${image({ image: cover })}<div><h3>${esc(game.name)}</h3>${maker ? `<p>${esc(maker)}</p>` : ''}<p>최고 ${num(game.peak)}명 동시접속</p></div></div>
+    <p class="locked">지금은 스팀에서 살 수 없는 게임이라 가격 기록이 없어요.</p>
+    <p class="foot"><span>살 수 있게 되면 가격을 기록하기 시작해요.</span><span>${link(game, '스팀에서 보기 ↗')}</span></p>`;
+}
+
 function steps(game, history, seasons, low) {
   const start = Math.max(history[0].day, today - YEAR);
   const span = Math.max(1, today - start);
