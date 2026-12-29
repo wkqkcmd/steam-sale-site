@@ -41,16 +41,16 @@ export function summary(game, history, about, still = false) {
   const lowest = game.sale && days >= 30 && game.price <= Math.min(...recent.map((r) => r.price));
   const claim = lowest ? (days >= YEAR ? '1년 최저가' : '기록 최저가') : '';
   const tags = [...game.genres, ...game.who, ...(game.online.length ? ['온라인'] : []), game.korean ? '한국어 지원' : '한국어 없음'];
-  const facts = [game.rating, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.peak && `하루 최고 접속 ${num(game.peak)}명`].filter(Boolean);
+  const feel = game.few || !game.reviews ? '' : game.positive >= 70 ? 'good' : game.positive < 40 ? 'bad' : 'soso';
+  const facts = [game.popular && game.popular <= 1000 && ['rank', `<strong>인기 ${num(game.popular)}위</strong>`], [feel, feel ? `리뷰 ${num(game.reviews)}개 · <strong>긍정 ${game.positive}%</strong>` : game.rating], game.peak && ['blue', `오늘 최고 접속 <strong>${num(game.peak)}명</strong>`]].filter(Boolean);
   // 최저가도 기록이 한 달은 쌓인 뒤에 보여 준다
   const cells = [game.sale && ['정가', cash(game.base), ''], ['현재가', won(game), game.sale ? `-${game.discount}%` : ''],
     days >= 30 ? ['기록 최저가', cash(Math.min(...recent.map((r) => r.price))), lowest ? '지금이 최저가!' : ''] : game.ends && ['할인 마감', still ? date(game.ends) : dday(game.ends), still ? hour(game.ends) : date(game.ends)]].filter(Boolean);
   return `<div class="intro">${image(game)}<div>
     <div class="head"><h1 class="title">${esc(game.name)}${game.names?.length ? ` <small>${esc(game.names[0])}</small>` : ''}</h1>${heart(game)}</div>
-    <p class="sub">${facts.join(' · ')}</p>
     <div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>${about ? `<p class="about">${esc(about)}</p>` : ''}</div></div>
     <div class="cells">${cells.map(([label, value, note]) => `<div><p>${label}</p><strong>${value}</strong><p class="green">${note}</p></div>`).join('')}</div>
-    <div class="badges">${game.sale || game.free ? '' : `<span class="badge">${game.endText}</span>`}${claim ? `<span class="badge low">${claim}</span>` : ''}</div>
+    <div class="badges">${facts.map(([color, text]) => `<span class="badge ${color}">${text}</span>`).join('')}${game.sale || game.free ? '' : `<span class="badge">${game.endText}</span>`}${claim ? `<span class="badge low">${claim}</span>` : ''}</div>
     <div class="buttons">${link(game, '스팀에서 보기', 'class="steam"')}</div>`;
 }
 
