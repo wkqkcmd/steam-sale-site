@@ -35,7 +35,7 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .online[hidden] + .icon, .back { margin-left: auto; }
 nav { display: flex; align-items: stretch; gap: 24px; padding: 0 24px; background: var(--box); border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 nav button, nav a { flex: none; padding: 0; line-height: 36px; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 500; white-space: nowrap; }
-nav :is(button, a):hover, nav [aria-pressed=true] { color: var(--blue); } nav [aria-pressed=true] { border-color: var(--blue); }
+nav :is(button, a):hover, nav :is([aria-pressed=true], [aria-current=true]) { color: var(--blue); } nav :is([aria-pressed=true], [aria-current=true]) { border-color: var(--blue); }
 nav p { margin-left: auto; align-self: center; font-size: 12px; color: var(--dim); white-space: nowrap; }
 
 /* 첫 화면 두 칸 */
@@ -146,5 +146,12 @@ table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; tex
   .full li { position: relative; } .full .heart { position: absolute; top: 2px; right: -8px; } .full .game h3 { padding-right: 30px; }
   #top .game h3 { white-space: normal; }
   .tracker .who { flex-wrap: wrap; } .tracker .cells { flex: 1 0 100%; justify-content: space-between; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); } .cards, .seasons { grid-template-columns: minmax(0, 1fr); }
+}
+/* 겨울: 배경을 조금 내려 선물상자가 게임 그림 밑으로 나오게 한다 */
+.scene[src*=winter] { object-position: 50% calc(100% + 23px); }
+@media (max-width: 700px) {
+  /* 좁은 화면에서는 그림의 왼쪽 끝과 오른쪽 끝을 겹쳐 양쪽 선물상자를 모두 보여 준다 */
+  .scene[src*=winter] { object-position: 0 100%; }
+  .banner:has([src*=winter])::after { content: ''; position: absolute; inset: 0; z-index: -1; background: url(images/winter.webp) 100% 100% / cover; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 65%); mask-image: linear-gradient(90deg, transparent 35%, #000 65%); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

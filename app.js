@@ -121,6 +121,9 @@ function draw() {
 
 const pick = (game) => showTracker($('tracker'), game, seasons, cards[game.appid]);
 
+let goal = null; // 메뉴를 눌러 가려는 자리
+const markMenu = (menu) => { for (const m of document.querySelectorAll('nav :is(button, a)')) m.setAttribute(m.localName === 'a' ? 'aria-current' : 'aria-pressed', m === menu); };
+
 function setup() {
   for (const [key, id, labels] of BOXES) {
     $(id).insertAdjacentHTML('beforeend', labels.map((label) => `<label><input type="checkbox" data-key="${key}" value="${label}">${label} <small></small></label>`).join(''));
@@ -160,11 +163,14 @@ function setup() {
     $('count').scrollIntoView();
   });
   document.querySelector('nav').addEventListener('click', ({ target }) => {
-    const view = target.closest('[data-view]')?.dataset.view;
-    if (!view) return;
-    change(() => { clear(); state.fav = view === 'fav'; sort = { players: 'players', discount: 'discount' }[view] ?? 'popular'; });
-    for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.view === view);
-    if (view === 'home') window.scrollTo({ top: 0 }); else $('board').scrollIntoView();
+    const menu = target.closest('button, a');
+    if (!menu) return;
+    markMenu(menu);
+    const { view } = menu.dataset;
+    if (view) change(() => { clear(); state.fav = view === 'fav'; sort = { players: 'players', discount: 'discount' }[view] ?? 'popular'; });
+    // 장르별 찾기는 고르는 버튼부터, 나머지 목록은 게임이 바로 보이는 자리로 간다
+    goal = view === 'home' ? document.body : view === 'genre' ? $('board') : view ? $('count') : $(menu.hash.slice(1));
+    goal.scrollIntoView();
   });
   // 위쪽 카드에서 게임을 누르면 가격 추적 카드에 보여 준다
   document.querySelector('.split').addEventListener('click', (e) => {
@@ -194,6 +200,7 @@ function drawOnline(online) {
 const SEASONS = [['winter', '❄️'], ['spring', '🌸'], ['summer', '🏖️'], ['autumn', '🍁']];
 const seasonOf = (time) => SEASONS[Math.floor(((korea(time).getUTCMonth() + 1) % 12) / 3)];
 
+let tracked = null; // 가격 추적 칸이 처음 채워지는 때
 function drawSeason() {
   const live = seasons.find((s) => Date.parse(s.start) <= now && now < Date.parse(s.end));
   const next = seasons.filter((s) => Date.parse(s.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
@@ -202,7 +209,7 @@ function drawSeason() {
   const hot = games.filter((g) => !g.bad && !g.few && (g.place || g.popular)).sort((a, b) => (a.place ?? 1e6 + a.popular) - (b.place ?? 1e6 + b.popular));
   const sales = hot.filter((g) => g.sale);
   const picks = (sales.length ? sales : hot).slice(0, 4);
-  if (picks.length) pick(picks[0]);
+  tracked = picks.length ? pick(picks[0]) : null;
   const [name, icon] = seasonOf(season ? season.start : now);
   $('scene').src = `images/${name}.webp`;
   $('season-title').innerHTML = season
@@ -262,7 +269,7 @@ async function main() {
   const at = korea(data.updated);
   const two = (n) => String(n).padStart(2, '0');
   $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())} • 하루 1번 자동 갱신`;
-  document.querySelector('nav button').setAttribute('aria-pressed', true);
+  if (!goal) markMenu(document.querySelector('nav button'));
   drawOnline(ranks.online);
   if (ranks.updated) $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
   drawSeason();
@@ -272,5 +279,7 @@ async function main() {
   draw();
   // 출시 예정 게임은 전체 목록에 없어서 신작 정보에서 찾는다
   setupHover((id) => games.find((g) => g.appid === id) ?? [...latest.released, ...latest.coming].find((g) => g.appid === id));
+  // 불러오는 사이에 메뉴를 눌렀으면 칸이 모두 채워진 뒤 자리를 다시 맞춘다
+  if (goal) { await tracked; goal.scrollIntoView(); }
 }
 main().catch((err) => { console.error(err); $('count').textContent = '게임 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; });
