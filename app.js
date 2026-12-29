@@ -1,5 +1,5 @@
 import { GENRE_NAMES, decode } from './format.mjs';
-import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, item, korea, link, load, locked, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
+import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, item, korea, link, load, locked, mood, now, num, page, prepare, setupFavs, setupTheme, updatedText, won } from './common.js';
 import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
@@ -348,9 +348,7 @@ async function main() {
   cards = extra;
   places = new Map(ranking.map((g, i) => [g.appid, { place: i + 1, peak: g.peak }]));
   games = data.games.map((row) => toGame(row));
-  const at = korea(data.updated);
-  const two = (n) => String(n).padStart(2, '0');
-  $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())}`;
+  $('updated').textContent = updatedText(data.updated);
   if (!goal) markMenu(document.querySelector('nav button'));
   drawOnline(ranks.online);
   if (ranks.updated) $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;

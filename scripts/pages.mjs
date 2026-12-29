@@ -3,7 +3,7 @@
 // 한 번 만든 페이지는 인기 순위에서 밀려나도 계속 새로 쓴다. 검색 결과에서 눌렀을 때 없는 페이지가 되지 않게 한다.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { decode, aboutFile, historyFile } from '../format.mjs';
-import { PAGES, cash, date, esc, fullDate, item, locked, num, page, prepare, steam } from '../common.js';
+import { PAGES, cash, date, esc, fullDate, item, locked, num, page, prepare, steam, updatedText } from '../common.js';
 import { answer, records, summary, toHistory } from '../detail.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -73,6 +73,7 @@ ${extra}</head>
 <div class="app">
 <header class="top"><a class="logo" href="./"><img src="images/icons/radar.webp" alt=""><span>스팀 레이더<small>STEAM RADAR</small></span></a><button id="theme" class="icon" type="button"></button></header>
 ${MENU}
+<p class="updated">${updatedText(updated)}</p>
 <main class="single">
 ${body.html}
 </main>
@@ -107,7 +108,6 @@ async function gamePage({ row, game }) {
     picture: game.image,
     extra: `<script type="application/ld+json">${data(facts)}</script>\n<script type="application/json" id="game">${data({ peak: peaks.get(game.appid), names: game.names, row })}</script>\n`,
     body: { base: '../../', html: `  <div id="detail" class="box detail">${summary(game, history, about, true)}${history.length ? records(game, history, seasons) : ''}</div>
-  <p class="sub">${fullDate(updated)} 기준</p>
   <section class="box others"><h2>비슷한 게임</h2>${rowsOf(alike(game))}</section>` },
   });
   await save(`game/${game.appid}/index.html`, html);
@@ -128,7 +128,7 @@ await save('game/index.html', shell({
   title: '스팀 인기 게임 가격과 할인 | 스팀 레이더',
   description: `스팀 인기 게임 ${top.length}개의 지금 가격과 할인율을 인기순으로 모았어요. (${fullDate(updated)} 확인)`,
   url: `${SITE}game/`,
-  body: { base: '../', html: `  <section class="box others"><h1 class="title">스팀 인기 게임</h1><p class="sub">인기순 ${top.length}개 (${fullDate(updated)} 확인)</p>${rowsOf(top)}</section>` },
+  body: { base: '../', html: `  <section class="box others"><h1 class="title">스팀 인기 게임</h1><p class="sub">인기순 ${top.length}개</p>${rowsOf(top)}</section>` },
   script: 'theme.js',
 }));
 
@@ -159,6 +159,7 @@ fill('head', `
 const cards = await json('cards', {});
 fill('top', ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item({ ...known.get(g.appid), peak: g.peak }, i + 1, false, true) : locked(g, i, cards[g.appid]?.[0]))).join(''));
 fill('list', top.slice(0, 20).map((g, i) => item({ ...g, peak: peaks.get(g.appid) }, i + 1, true, true)).join(''));
+fill('updated', updatedText(updated));
 fill('count', `게임 ${num(all.length)}개 (할인 중 ${num(all.filter((g) => g.sale).length)}개)`);
 fill('seasons', seasons.filter((s) => Date.parse(s.end) > Date.now()).map((s) => `<li><div><h3>스팀 ${esc(s.name)}</h3><p class="sub">${fullDate(s.start)}부터 ${fullDate(s.end)}까지</p></div></li>`).join(''));
 await save('index.html', home);
