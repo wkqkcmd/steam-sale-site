@@ -1,5 +1,5 @@
 // 검색창 바로 밑에 게임을 보여 주고 고르게 한다
-import { $, esc, image, mood, num, page, won } from './common.js';
+import { $, NOT_FOUND, esc, image, mood, num, page, won } from './common.js';
 
 const SHOW = 7;
 
@@ -23,7 +23,7 @@ export function setupSearch(find, all) {
     active = -1;
     input.removeAttribute('aria-activedescendant');
     box.innerHTML = games.slice(0, SHOW).map((g, i) => `<a role="option" id="found-${i}" aria-selected="false" tabindex="-1" href="${page(g)}">${image(g)}<span class="name"><strong>${esc(g.name)}</strong><small>${mood(g)}${g.few ? '' : ` ${g.positive}%`}</small></span><span class="cost">${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}<strong>${won(g)}</strong></span></a>`).join('')
-      + (games.length ? `<button role="option" id="found-all" aria-selected="false" tabindex="-1" type="button">"${esc(text)}" 결과 ${num(games.length)}개 목록에서 보기</button>` : '<p>찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.</p>');
+      + (games.length ? `<button role="option" id="found-all" aria-selected="false" tabindex="-1" type="button">"${esc(text)}" 결과 ${num(games.length)}개 목록에서 보기</button>` : `<p>${NOT_FOUND}</p>`);
     box.hidden = false;
     input.setAttribute('aria-expanded', true);
   }

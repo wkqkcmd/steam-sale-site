@@ -1,10 +1,10 @@
 import { GENRE_NAMES, decode } from './format.mjs';
-import { $, cash, date, dday, daysLeft, esc, favs, heart, hour, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
-import { showTracker } from './detail.js';
+import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
+import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
 
-const PAGE = 20; // 한 번에 보여 줄 게임 수
+const PAGE = 20; // 한 쪽에 보여 줄 게임 수
 /* ---------- 정렬과 필터 ---------- */
 const PRICES = { all: ['전체', Infinity], free: ['무료', 0], w1: ['1만원 이하', 10000], w2: ['2만원 이하', 20000] };
 // 할인 중인 게임이 항상 먼저
@@ -30,7 +30,7 @@ const fresh = () => ({ price: 'all', who: [], genre: [], online: [], korean: [],
 const plain = (text) => text.toLowerCase().replace(/[\s:'’™®©_-]/g, '');
 let state = fresh();
 let sort = 'popular';
-let limit = PAGE;
+let pageNo = 1; // 전체 목록에서 보고 있는 쪽
 let games = [];
 let seasons = [];
 let ranking = []; // 접속자 순위
@@ -57,11 +57,11 @@ const toGame = (row) => {
 /* ---------- 게임 목록 ---------- */
 // 위쪽 TOP 5와 아래 전체 목록이 같은 줄 모양을 쓴다
 function item(game, n, full) {
-  const crowd = game.peak ? `최고 ${num(game.peak)}명 플레이` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
+  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
   const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
   const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
   const side = game.sale ? `${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}<span class="left${game.urgent ? ' red' : ''}">${game.ends ? dday(game.ends) : '마감 미정'}</span>` : feel;
-  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="n">#${n}</span>${image(game)}
+  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
     <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
     <div class="side">${side}</div></a>${full ? heart(game) : ''}</li>`;
@@ -69,7 +69,7 @@ function item(game, n, full) {
 
 const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순', w1: '1만원 이하' };
 // 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
-const locked = (g, i) => `<li>${link(g, `<span class="n">#${i + 1}</span>${image({ image: cards[g.appid]?.[0] })}<div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 플레이</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, 'class="game"')}</li>`;
+const locked = (g, i) => `<li>${link(g, `<span class="pic">${image({ image: cards[g.appid]?.[0] })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
 
 function drawTop() {
   const pool = topSort === 'w1' ? games.filter((g) => !g.free && g.price <= 10000) : [...games];
@@ -80,6 +80,18 @@ function drawTop() {
     $('top-list').innerHTML = ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item(known.get(g.appid), i + 1) : locked(g, i))).join('');
   }
   for (const b of $('top-sorts').children) b.setAttribute('aria-pressed', b.value === topSort);
+}
+
+// « 처음, ‹ 이전, 지금 쪽 둘레의 번호, › 다음, » 끝
+function drawPages(last) {
+  const size = pageNo > 990 ? 3 : 5; // 네 자리 번호는 휴대폰에서 한 줄에 들어가게 줄인다
+  const from = Math.max(1, Math.min(pageNo - (size - 1) / 2, last - size + 1));
+  const step = (n, sign, name, off) => `<button type="button" value="${n}" aria-label="${name}" title="${name}"${off ? ' disabled' : ''}>${sign}</button>`;
+  let numbers = '';
+  for (let n = from; n < from + size && n <= last; n++) numbers += `<button class="no" type="button" value="${n}" aria-label="${num(n)}쪽"${n === pageNo ? ' aria-current="page"' : ''}>${num(n)}</button>`;
+  const [start, end] = [pageNo === 1, pageNo === last];
+  $('pages').hidden = last < 2;
+  $('pages').innerHTML = last < 2 ? '' : step(1, '«', '처음 쪽', start) + step(pageNo - 1, '‹', '이전 쪽', start) + numbers + step(pageNo + 1, '›', '다음 쪽', end) + step(last, '»', `마지막 쪽 (${num(last)}쪽)`, end);
 }
 
 function draw() {
@@ -95,16 +107,22 @@ function draw() {
   for (const b of $('sorts').children) b.setAttribute('aria-pressed', b.value === sort);
   $('scope').textContent = state.text ? `"${$('search').value.trim()}" 검색 결과예요. 전체를 보려면 선택 초기화를 누르세요.` : state.fav ? '이 기기에 찜해 둔 게임이에요.' : `리뷰가 100개 이상이거나 인기 있는 게임 ${num(games.length)}개에서 찾고 있어요.`;
   $('count').textContent = `게임 ${num(shown.length)}개 (할인 중 ${num(shown.filter((g) => g.sale).length)}개)`;
-  $('list').innerHTML = shown.slice(0, limit).map((g, i) => item(g, sort === 'players' && g.place ? g.place : i + 1, true)).join('');
+  // 찜을 풀어 목록이 줄면 마지막 쪽으로 맞춘다
+  const last = Math.max(1, Math.ceil(shown.length / PAGE));
+  pageNo = Math.min(pageNo, last);
+  const start = (pageNo - 1) * PAGE;
+  $('list').innerHTML = shown.slice(start, start + PAGE).map((g, i) => item(g, sort === 'players' && g.place ? g.place : start + i + 1, true)).join('');
+  drawPages(last);
   $('empty').hidden = shown.length > 0;
   $('empty').textContent = state.fav && !favs.size ? '아직 찜한 게임이 없어요. 게임 옆의 ♡를 눌러 보세요.'
-    : state.text ? '찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.' : '조건에 맞는 게임이 없어요. 체크를 하나 풀어 보세요.';
-  $('more').hidden = shown.length <= limit;
-  $('more').textContent = `더 보기 (${num(Math.max(0, shown.length - limit))}개 남음)`;
+    : state.text ? NOT_FOUND : '조건에 맞는 게임이 없어요. 체크를 하나 풀어 보세요.';
   $('fav-count').textContent = favs.size || '';
 }
 
 const pick = (game) => showTracker($('tracker'), game, seasons, cards[game.appid]);
+
+let goal = null; // 메뉴를 눌러 가려는 자리
+const markMenu = (menu) => { for (const m of document.querySelectorAll('nav :is(button, a)')) m.setAttribute(m.localName === 'a' ? 'aria-current' : 'aria-pressed', m === menu); };
 
 function setup() {
   for (const [key, id, labels] of BOXES) {
@@ -115,7 +133,7 @@ function setup() {
   $('sorts').innerHTML = buttons(SORTS);
   $('top-sorts').innerHTML = Object.entries(TOPS).map(([value, label]) => `<button type="button" value="${value}">${label}</button>`).join('');
   $('top-sorts').addEventListener('click', ({ target }) => { if (target.value) { topSort = target.value; drawTop(); } });
-  const change = (job) => { job(); limit = PAGE; draw(); };
+  const change = (job) => { job(); pageNo = 1; draw(); };
   const clear = () => { state = fresh(); $('search').value = ''; };
 
   document.querySelector('.filters').addEventListener('change', ({ target }) => {
@@ -137,27 +155,33 @@ function setup() {
     change(() => { state = { ...fresh(), text: plain(text) }; });
     $('board').scrollIntoView();
   });
-  $('more').addEventListener('click', () => {
-    const first = limit;
-    limit += PAGE;
+  $('pages').addEventListener('click', ({ target }) => {
+    if (!target.value) return;
+    pageNo = Number(target.value);
     draw();
-    $('list').children[first]?.querySelector('a').focus({ preventScroll: true });
+    $('list').querySelector('a')?.focus({ preventScroll: true });
+    $('count').scrollIntoView();
   });
   document.querySelector('nav').addEventListener('click', ({ target }) => {
-    const view = target.closest('[data-view]')?.dataset.view;
-    if (!view) return;
-    change(() => { clear(); state.fav = view === 'fav'; sort = { players: 'players', discount: 'discount' }[view] ?? 'popular'; });
-    for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.view === view);
-    if (view === 'home') window.scrollTo({ top: 0 }); else $('board').scrollIntoView();
+    const menu = target.closest('button, a');
+    if (!menu) return;
+    markMenu(menu);
+    const { view } = menu.dataset;
+    if (view) change(() => { clear(); state.fav = view === 'fav'; sort = { players: 'players', discount: 'discount' }[view] ?? 'popular'; });
+    // 장르별 찾기는 고르는 버튼부터, 나머지 목록은 게임이 바로 보이는 자리로 간다
+    goal = view === 'home' ? document.body : view === 'genre' ? $('board') : view ? $('count') : $(menu.hash.slice(1));
+    goal.scrollIntoView();
   });
   // 위쪽 카드에서 게임을 누르면 가격 추적 카드에 보여 준다
   document.querySelector('.split').addEventListener('click', (e) => {
     const target = e.target.closest?.('a[data-id]');
     if (!target || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const game = games.find((g) => g.appid === Number(target.dataset.id));
-    if (!game) return;
+    const same = (g) => g.appid === Number(target.dataset.id);
+    const game = games.find(same);
+    const other = game ? null : ranking.find(same); // 순위에는 있지만 살 수 없는 게임
+    if (!game && !other) return;
     e.preventDefault();
-    pick(game);
+    if (game) pick(game); else showLocked($('tracker'), other, cards[other.appid]);
     $('panel').scrollIntoView({ block: 'nearest' });
   });
   setupFavs(() => { if (state.fav) draw(); else $('fav-count').textContent = favs.size || ''; });
@@ -166,37 +190,35 @@ function setup() {
 /* ---------- 위쪽 요약, 신작, 순위, 일정 ---------- */
 const open = (game, inner, attrs = '') => (games.some((g) => g.appid === game.appid) ? `<a ${attrs} href="${page(game)}" data-id="${game.appid}" data-tip="${game.appid}">${inner}</a>` : link(game, inner, `${attrs} data-tip="${game.appid}"`));
 
-const ICONS = {
-  people: '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M7 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-7 7c0-7 14-7 14 0ZM14 8a3 3 0 1 0-1-5.8c1.300 1.500 1.300 3.700 0 5.500Zm1.500 7H20c0-4.500-3.500-5.800-6-5.300 1.200 1.300 1.500 3 1.500 5.300Z"/></svg>',
-  tag: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1h7a1 1 0 0 1 1 1v7l-8 8-8-8Zm4.500 5.500a1.700 1.700 0 1 0-2.400-2.400 1.700 1.700 0 0 0 2.400 2.400Z"/></svg>',
-};
-function drawHeadline(online, data) {
-  const tile = (icon, label, value, note = '') => `<div>${icon}<p>${label}</p><strong>${value}</strong>${note}</div>`;
-  const change = online?.change;
-  const trend = change == null ? '' : `<span title="어제 같은 시각과 비교" class="${change >= 0 ? 'green' : 'red'}">${change >= 0 ? '+' : ''}${change}% ${change >= 0 ? '상승' : '하락'}</span>`;
-  $('tiles').innerHTML = [
-    online && tile(ICONS.people, '스팀 동시접속자:', `${(online.now / 1e6).toFixed(1)}M명`, trend),
-    data.sale && tile(ICONS.tag, '할인 중인 게임:', `${num(data.sale)}개`),
-    data.free && tile(ICONS.tag, '무료 게임:', `${num(data.free)}개`),
-  ].filter(Boolean).join('');
-  if (online) {
-    $('online').innerHTML = `<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 8h4l3-6 4 11 3-7 1 2h3"/></svg>스팀 동접: ${num(online.now)}명`;
-    $('online').hidden = false;
-  }
+function drawOnline(online) {
+  if (!online) return;
+  $('online').innerHTML = `<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 8h4l3-6 4 11 3-7 1 2h3"/></svg>스팀 동접: ${num(online.now)}명`;
+  $('online').hidden = false;
 }
 
+// 할인이 시작하는 달로 계절을 고른다. 그림은 images/ 폴더에 있다
+const SEASONS = ['winter', 'spring', 'summer', 'autumn'];
+const seasonOf = (time) => SEASONS[Math.floor(((korea(time).getUTCMonth() + 1) % 12) / 3)];
+
+let tracked = null; // 가격 추적 칸이 처음 채워지는 때
 function drawSeason() {
   const live = seasons.find((s) => Date.parse(s.start) <= now && now < Date.parse(s.end));
   const next = seasons.filter((s) => Date.parse(s.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
   const season = live ?? next;
-  // 많이 하는 게임 중 할인 중인 것부터, 모자라면 인기순으로 채운다
-  const sales = games.filter((g) => g.sale && !g.bad && !g.few && (g.place || g.popular)).sort((a, b) => (a.place ?? 1e6 + a.popular) - (b.place ?? 1e6 + b.popular)).slice(0, 4);
-  if (sales.length) pick(sales[0]);
-  if (!season) return;
-  $('season-title').innerHTML = `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ❄️ <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`;
-  $('season-note').textContent = '지금 많이 하는 할인 게임';
-  $('season-games').innerHTML = sales.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p><b class="off">-${g.discount}%</b>${won(g)}</p>`)).join('');
+  // 많이 하는 게임 중 할인 중인 것부터. 할인하는 게임이 하나도 없으면 많이 하는 게임을 보여 준다
+  const hot = games.filter((g) => !g.bad && !g.few && (g.place || g.popular)).sort((a, b) => (a.place ?? 1e6 + a.popular) - (b.place ?? 1e6 + b.popular));
+  const sales = hot.filter((g) => g.sale);
+  const picks = (sales.length ? sales : hot).slice(0, 4);
+  tracked = picks.length ? pick(picks[0]) : null;
+  const name = seasonOf(season ? season.start : now);
+  $('scene').src = `images/${name}.webp`;
+  $('season-title').innerHTML = season
+    ? `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ${icon(name)} <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`
+    : `오늘의 스팀 ${sales.length ? '할인' : '인기 게임'} ${icon(name)}`;
+  $('season-note').textContent = sales.length ? '인기 할인 게임' : '인기 게임';
+  $('season-games').innerHTML = picks.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p>${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}${won(g)}</p>`)).join('');
   $('season').hidden = false;
+  if (!season) return;
   const goal = Date.parse(live ? season.end : season.start);
   const two = (n) => String(n).padStart(2, '0');
   const tick = () => {
@@ -247,9 +269,9 @@ async function main() {
   const at = korea(data.updated);
   const two = (n) => String(n).padStart(2, '0');
   $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())} • 하루 1번 자동 갱신`;
-  document.querySelector('nav button').setAttribute('aria-pressed', true);
-  drawHeadline(ranks.online, data);
-  if (ranks.updated) $('trend-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
+  if (!goal) markMenu(document.querySelector('nav button'));
+  drawOnline(ranks.online);
+  if (ranks.updated) $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
   drawSeason();
   drawTop();
   drawNew(latest);
@@ -257,5 +279,7 @@ async function main() {
   draw();
   // 출시 예정 게임은 전체 목록에 없어서 신작 정보에서 찾는다
   setupHover((id) => games.find((g) => g.appid === id) ?? [...latest.released, ...latest.coming].find((g) => g.appid === id));
+  // 불러오는 사이에 메뉴를 눌렀으면 칸이 모두 채워진 뒤 자리를 다시 맞춘다
+  if (goal) { await tracked; goal.scrollIntoView(); }
 }
 main().catch((err) => { console.error(err); $('count').textContent = '게임 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; });

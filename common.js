@@ -33,6 +33,9 @@ export function mood(game) {
 }
 export const dday = (time) => (daysLeft(time) > 0 ? `D-${daysLeft(time)}` : 'D-DAY');
 export const steam = (appid) => `https://store.steampowered.com/app/${Number(appid)}/`;
+// 검색 결과가 없을 때 검색창 밑과 전체 목록에 나오는 말
+export const NOT_FOUND = '찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.';
+export const icon = (name) => `<img class="ico" src="images/icons/${name}.webp" alt="">`;
 export const image = (game) => `<img ${game.image ? `src="${esc(game.image)}"` : ''} alt="" loading="lazy">`;
 export const page = (game) => `game.html?id=${Number(game.appid)}`;
 export const link = (game, inner, attrs = '') => `<a ${attrs} href="${steam(game.appid)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -73,7 +76,7 @@ export function setupTheme() {
   const root = document.documentElement;
   const label = () => {
     const dark = root.dataset.theme === 'dark';
-    $('theme').textContent = dark ? '☀️' : '🌙';
+    $('theme').innerHTML = icon(dark ? 'sun' : 'moon');
     $('theme').title = dark ? '밝은 화면' : '어두운 화면';
     $('theme').setAttribute('aria-label', $('theme').title);
   };

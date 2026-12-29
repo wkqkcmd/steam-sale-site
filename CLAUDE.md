@@ -30,6 +30,7 @@ data/ranking.json    인기 순위
 data/cards.json      인기 게임의 세로 표지와 개발사
 data/new.json        신작
 data/sales.json      시즌 세일 일정 (직접 입력)
+images/              시즌 세일 칸의 계절 배경 (winter, spring, summer, autumn.webp). icons/는 로고(radar), 메뉴와 제목 아이콘. 탭 아이콘은 favicon.png. 원본 png는 저장소에 올리지 않는다
 data/history/        가격 기록 (바뀐 날만). 게임 번호를 1000으로 나눈 나머지별 파일
 index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.js  about.js  common.js  format.mjs
 ```
@@ -77,7 +78,7 @@ index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.j
 
 ## 화면
 
-- 홈 첫 화면은 사용자가 준 밝은 그림과 최대한 똑같이 유지한다: 왼쪽에 시즌 세일과 TOP 5, 오른쪽에 스팀 동향, 가격 추적, 신작. 그 아래에 장르별 전체 목록(검색·필터·정렬), 세일 일정, 찜(기기에만 저장)
+- 홈 첫 화면은 사용자가 준 밝은 그림과 최대한 똑같이 유지한다: 윗줄에 시즌 세일과 신작(같은 높이), 아랫줄에 TOP 5와 가격 추적(같은 높이). 휴대폰에서는 시즌 세일, 신작, TOP 5, 가격 추적 순서 (스팀 동향은 뺐다. 2026-12-29 사용자 요청). 그 아래에 장르별 전체 목록(검색·필터·정렬), 세일 일정, 찜(기기에만 저장)
 - 게임에 마우스를 올리면 설명 카드가 나온다. 검색하면 화면을 내리지 않고 검색창 바로 밑에서 고른다.
 - 상세: 가격, 최근 1년 가격/할인율 그래프, 지난 할인 기록 표
 - 2026-12-28에 사용자가 준 그림을 참고해 다시 만들었다. 배치와 기본은 밝은 화면 그림을 따르고, 버튼으로 어두운 화면을 고른다. 색은 `style.css` 맨 위에 있다. 글꼴은 IBM Plex Sans KR
