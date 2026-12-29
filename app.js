@@ -1,5 +1,5 @@
 import { GENRE_NAMES, decode } from './format.mjs';
-import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
+import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, item, korea, link, load, locked, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
 import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
@@ -60,22 +60,9 @@ const toGame = (row) => {
 };
 
 /* ---------- 게임 목록 ---------- */
-// 위쪽 TOP 5와 아래 전체 목록이 같은 줄 모양을 쓴다
-function item(game, n, full) {
-  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
-  const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
-  const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
-  const side = game.sale ? `<span class="left${game.urgent ? ' red' : ''}">${game.ends ? dday(game.ends) : '마감 미정'}</span>${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}` : feel;
-  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
-    <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
-    <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
-    <div class="side">${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
-}
 
 const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순' };
 let topPrice = [0, TOP_PRICE];
-// 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
-const locked = (g, i) => `<li>${link(g, `<span class="pic">${image({ image: cards[g.appid]?.[0] })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
 
 function drawTop() {
   const all = topPrice[0] === 0 && topPrice[1] === TOP_PRICE;
@@ -84,7 +71,7 @@ function drawTop() {
   $('top-list').innerHTML = pool.sort((a, b) => rule(a, b) || 0).slice(0, 5).map((g, i) => item(g, all && topSort === 'players' && g.place ? g.place : i + 1)).join('') || '<li class="empty">이 가격에 맞는 게임이 없어요.</li>';
   if (all && topSort === 'players' && ranking.length) {
     const known = new Map(games.map((g) => [g.appid, g]));
-    $('top-list').innerHTML = ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item(known.get(g.appid), i + 1) : locked(g, i))).join('');
+    $('top-list').innerHTML = ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item(known.get(g.appid), i + 1) : locked(g, i, cards[g.appid]?.[0]))).join('');
   }
   for (const b of $('top-sorts').children) b.setAttribute('aria-pressed', b.value === topSort);
 }

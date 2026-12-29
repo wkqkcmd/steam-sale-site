@@ -105,3 +105,20 @@ export function setupFavs(onChange = () => {}) {
     onChange();
   });
 }
+
+/* ---------- 게임 목록의 한 줄 ---------- */
+// 위쪽 TOP 5와 아래 전체 목록이 같은 줄 모양을 쓴다
+// still: 미리 만들어 두는 홈 화면. 날마다 달라지는 D-day 대신 날짜를 쓴다
+export function item(game, n, full, still = false) {
+  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
+  const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
+  const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
+  const side = game.sale ? `<span class="left${game.urgent ? ' red' : ''}">${game.ends ? (still ? `${date(game.ends)}까지` : dday(game.ends)) : '마감 미정'}</span>${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}` : feel;
+  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
+    <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
+    <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
+    <div class="side">${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
+}
+
+// 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
+export const locked = (g, i, cover) => `<li>${link(g, `<span class="pic">${image({ image: cover })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;

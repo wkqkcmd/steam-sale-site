@@ -94,6 +94,8 @@ index.html  game.html  theme.js  style.css  app.js  game.js  detail.js  hover.js
 
 - 도메인은 `steam.code-note.com`으로 연결할 예정 (2026-12-30 사용자 결정). DNS는 Cloudflare
 - 검색용 페이지는 약 500개로 시작하고 반응을 본 뒤 늘린다. 나머지 게임이 쓰는 `game.html`은 검색에서 뺀다(noindex)
+- `index.html`의 `<!--미리:이름-->` 사이는 `scripts/pages.mjs`가 매일 채운다. 손으로 고치지 않는다. 고치기 전에 GitHub의 새 데이터를 먼저 받는다
+- 공유 그림은 `images/share.jpg` (1200x630)
 - 가격 기록이 한 달 쌓이기 전에는 최저가라고 쓰지 않는다. 스팀 평점은 구조화 데이터의 별점으로 넣지 않는다 (구글 규칙)
 
 ## 시즌 세일 일정 (한국 시간)
