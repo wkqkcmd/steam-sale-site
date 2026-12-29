@@ -6,7 +6,9 @@ import { setupSearch } from './search.js';
 
 const PAGE = 20; // 한 쪽에 보여 줄 게임 수
 /* ---------- 정렬과 필터 ---------- */
-const PRICES = { all: ['전체', Infinity], free: ['무료', 0], w1: ['1만원 이하', 10000], w2: ['2만원 이하', 20000] };
+const TOP_PRICE = 100000; // 가격 막대의 오른쪽 끝. 끝에 두면 그보다 비싼 게임도 모두 나온다
+const PRICE_STEP = 1000;
+const PRICE_MARK = 10000; // 작대기 간격. 누르면 가까운 작대기에 맞춘다
 // 할인 중인 게임이 항상 먼저
 const byScore = (a, b) => b.sale - a.sale || b.score - a.score || b.reviews - a.reviews;
 const endTime = (game) => (game.ends ? Date.parse(game.ends) : Infinity);
@@ -26,7 +28,7 @@ const BOXES = [
   ['online', 'box-etc', ['온라인']],
   ['korean', 'box-etc', ['한국어 지원']],
 ];
-const fresh = () => ({ price: 'all', who: [], genre: [], online: [], korean: [], fav: false, text: '' });
+const fresh = () => ({ price: [0, TOP_PRICE], who: [], genre: [], online: [], korean: [], fav: false, text: '' });
 const plain = (text) => text.toLowerCase().replace(/[\s:'’™®©_-]/g, '');
 let state = fresh();
 let sort = 'popular';
@@ -45,8 +47,9 @@ function whoOk(st, game) {
   // 협동 + 온라인은 "온라인 협동"이 되는 게임만
   return st.who.some((t) => (t === '혼자' ? game.who.includes(t) && game.online.length > 0 : game.online.includes(t)));
 }
+const priceOk = (price, [low, high]) => price >= low && (high === TOP_PRICE || price <= high);
 // 체크박스와 상관없는 조건을 먼저 걸러 두고, 체크박스 숫자를 셀 때 다시 쓴다
-const base = () => games.filter((g) => (!state.fav || favs.has(g.appid)) && g.price <= PRICES[state.price][1] && (!state.text || g.key.includes(state.text)));
+const base = () => games.filter((g) => (!state.fav || favs.has(g.appid)) && priceOk(g.price, state.price) && (!state.text || g.key.includes(state.text)));
 const boxOk = (st, g) => whoOk(st, g) && any(st.genre, g.genres) && (!st.korean.length || g.korean);
 
 const toGame = (row) => {
@@ -60,22 +63,24 @@ function item(game, n, full) {
   const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
   const about = full ? [game.few ? game.rating : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.genres.slice(0, 3).join(', '), game.korean ? '한국어' : '한국어 없음'].filter(Boolean).join(' · ') : crowd;
   const feel = `<span class="${game.few ? 'dim' : game.positive >= 70 ? 'green' : game.positive < 40 ? 'red' : 'orange'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
-  const side = game.sale ? `${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}<span class="left${game.urgent ? ' red' : ''}">${game.ends ? dday(game.ends) : '마감 미정'}</span>` : feel;
+  const side = game.sale ? `<span class="left${game.urgent ? ' red' : ''}">${game.ends ? dday(game.ends) : '마감 미정'}</span>${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}` : feel;
   return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
     <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
     <div class="side">${side}</div></a>${full ? heart(game) : ''}</li>`;
 }
 
-const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순', w1: '1만원 이하' };
+const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순' };
+let topPrice = [0, TOP_PRICE];
 // 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
 const locked = (g, i) => `<li>${link(g, `<span class="pic">${image({ image: cards[g.appid]?.[0] })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
 
 function drawTop() {
-  const pool = topSort === 'w1' ? games.filter((g) => !g.free && g.price <= 10000) : [...games];
-  const rule = SORTS[topSort === 'w1' ? 'popular' : topSort][1];
-  $('top-list').innerHTML = pool.sort((a, b) => rule(a, b) || 0).slice(0, 5).map((g, i) => item(g, topSort === 'players' && g.place ? g.place : i + 1)).join('');
-  if (topSort === 'players' && ranking.length) {
+  const all = topPrice[0] === 0 && topPrice[1] === TOP_PRICE;
+  const pool = games.filter((g) => priceOk(g.price, topPrice));
+  const rule = SORTS[topSort][1];
+  $('top-list').innerHTML = pool.sort((a, b) => rule(a, b) || 0).slice(0, 5).map((g, i) => item(g, all && topSort === 'players' && g.place ? g.place : i + 1)).join('') || '<li class="empty">이 가격에 맞는 게임이 없어요.</li>';
+  if (all && topSort === 'players' && ranking.length) {
     const known = new Map(games.map((g) => [g.appid, g]));
     $('top-list').innerHTML = ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item(known.get(g.appid), i + 1) : locked(g, i))).join('');
   }
@@ -103,9 +108,11 @@ function draw() {
     const st = { ...state, [key]: [input.value] };
     input.parentElement.querySelector('small').textContent = num(pool.reduce((n, g) => n + boxOk(st, g), 0));
   }
-  for (const b of $('prices').children) b.setAttribute('aria-pressed', b.value === state.price);
+  gauge.show(state.price);
   for (const b of $('sorts').children) b.setAttribute('aria-pressed', b.value === sort);
-  $('scope').textContent = state.text ? `"${$('search').value.trim()}" 검색 결과예요. 전체를 보려면 선택 초기화를 누르세요.` : state.fav ? '이 기기에 찜해 둔 게임이에요.' : `리뷰가 100개 이상이거나 인기 있는 게임 ${num(games.length)}개에서 찾고 있어요.`;
+  $('scope').textContent = state.text ? `"${$('search').value.trim()}" 검색 결과예요. 전체를 보려면 선택 초기화를 누르세요.` : state.fav ? '이 기기에 찜해 둔 게임이에요.' : '';
+  $('scope').hidden = !$('scope').textContent;
+  $('about').textContent = `리뷰가 100개 이상이거나 인기 있는 게임 ${num(games.length)}개에서 찾고 있어요.`;
   $('count').textContent = `게임 ${num(shown.length)}개 (할인 중 ${num(shown.filter((g) => g.sale).length)}개)`;
   // 찜을 풀어 목록이 줄면 마지막 쪽으로 맞춘다
   const last = Math.max(1, Math.ceil(shown.length / PAGE));
@@ -119,6 +126,86 @@ function draw() {
   $('fav-count').textContent = favs.size || '';
 }
 
+// 가격 막대. 점 두 개 사이의 가격을 고르고, 바뀌면 changed([낮은 값, 높은 값])을 부른다
+function makeGauge(host, changed) {
+  const marks = Array.from({ length: TOP_PRICE / PRICE_MARK + 1 }, (_, i) => `<span style="--at: ${(i * PRICE_MARK) / TOP_PRICE}">${i % 2 ? '' : i === 0 ? '0' : `${i}만${i * PRICE_MARK === TOP_PRICE ? '+' : ''}`}</span>`).join('');
+  const input = (name) => `<input type="range" min="0" max="${TOP_PRICE}" step="${PRICE_STEP}" aria-label="${name}">`;
+  host.innerHTML = `<div class="range"><p aria-hidden="true">${marks}</p><i></i>${input('가장 낮은 가격')}${input('가장 높은 가격')}</div><output></output>`;
+  const box = host.firstChild;
+  const inputs = [...box.querySelectorAll('input')];
+  let range = [0, TOP_PRICE];
+  let hand = null; // 지금 끌고 있는 점: 0 왼쪽, 1 오른쪽, -1 두 점이 겹쳐 있어 아직 모름
+  let before = range;
+  let startX = 0;
+  let still = false; // 아직 옆으로 끌지 않았다
+  let first = null; // 두 번 눌러 고를 때 먼저 누른 가격
+  let timer;
+
+  const show = (next) => {
+    range = next;
+    const [low, high] = range;
+    box.style.setProperty('--low', low / TOP_PRICE);
+    box.style.setProperty('--high', high / TOP_PRICE);
+    inputs.forEach((el, i) => {
+      el.value = range[i];
+      el.setAttribute('aria-valuetext', i && high === TOP_PRICE ? '제한 없음' : cash(range[i]));
+    });
+    host.lastChild.textContent = high === 0 ? '무료' : low === 0 && high === TOP_PRICE ? '전체' : high === TOP_PRICE ? `${cash(low)} 이상` : low === 0 ? `${cash(high)} 이하` : low === high ? cash(low) : `${cash(low)} ~ ${cash(high)}`;
+  };
+  const apply = (next) => {
+    show(next);
+    clearTimeout(timer);
+    timer = setTimeout(() => changed(range), 80); // 끄는 동안 목록을 너무 자주 그리지 않는다
+  };
+  const move = (i, value) => apply(i ? [range[0], Math.max(range[0], value)] : [Math.min(range[1], value), range[1]]);
+  const at = (x, step) => {
+    const { left, width } = box.getBoundingClientRect();
+    const dot = 10 * (width / box.offsetWidth); // 점 반지름
+    const part = Math.min(1, Math.max(0, (x - left - dot) / (width - dot * 2)));
+    return Math.round((part * TOP_PRICE) / step) * step;
+  };
+  const go = (value) => {
+    if (hand === -1 && value !== range[0]) hand = value < range[0] ? 0 : 1;
+    if (hand >= 0 && value !== range[hand]) move(hand, value);
+  };
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    before = range;
+    const value = at(e.clientX, PRICE_STEP);
+    hand = range[0] === range[1] ? -1 : Math.abs(value - range[0]) < Math.abs(value - range[1]) ? 0 : 1;
+    startX = e.clientX;
+    still = true;
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (hand === null || (still && Math.abs(e.clientX - startX) < 5)) return;
+    still = false;
+    first = null;
+    go(at(e.clientX, PRICE_STEP));
+  });
+  // 끌지 않고 누르면 가까운 작대기에 맞춘다. 처음 누르면 0부터 거기까지, 한 번 더 누르면 두 곳 사이
+  const tap = (value) => {
+    if (value === first) return;
+    const from = first ?? 0;
+    first = first === null ? value : null;
+    apply([Math.min(from, value), Math.max(from, value)]);
+  };
+  box.addEventListener('pointerup', (e) => {
+    if (hand !== null && still) tap(at(e.clientX, PRICE_MARK));
+    hand = null;
+  });
+  // 휴대폰에서 화면을 위아래로 밀다가 닿은 것이면 원래 가격으로 되돌린다
+  box.addEventListener('pointercancel', () => {
+    if (hand !== null && range !== before) apply(before);
+    hand = null;
+  });
+  box.addEventListener('click', () => {}); // 이게 없으면 휴대폰이 바로 아래 게임을 누른 것으로 바꾼다
+  inputs.forEach((el, i) => el.addEventListener('input', () => move(i, Number(el.value))));
+  show(range);
+  return { show: (next) => { if (next !== range) { first = null; show(next); } } };
+}
+let gauge = null; // 전체 목록의 가격 막대
+
 const pick = (game) => showTracker($('tracker'), game, seasons, cards[game.appid]);
 
 let goal = null; // 메뉴를 눌러 가려는 자리
@@ -129,20 +216,21 @@ function setup() {
     $(id).insertAdjacentHTML('beforeend', labels.map((label) => `<label><input type="checkbox" data-key="${key}" value="${label}">${label} <small></small></label>`).join(''));
   }
   const buttons = (options) => Object.entries(options).map(([value, [label]]) => `<button type="button" value="${value}">${label}</button>`).join('');
-  $('prices').innerHTML = buttons(PRICES);
   $('sorts').innerHTML = buttons(SORTS);
   $('top-sorts').innerHTML = Object.entries(TOPS).map(([value, label]) => `<button type="button" value="${value}">${label}</button>`).join('');
+  makeGauge($('top-prices'), (range) => { topPrice = range; drawTop(); });
   $('top-sorts').addEventListener('click', ({ target }) => { if (target.value) { topSort = target.value; drawTop(); } });
   const change = (job) => { job(); pageNo = 1; draw(); };
   const clear = () => { state = fresh(); $('search').value = ''; };
 
   document.querySelector('.filters').addEventListener('change', ({ target }) => {
+    if (!target.dataset.key) return;
     change(() => {
       const list = state[target.dataset.key];
       state[target.dataset.key] = target.checked ? [...list, target.value] : list.filter((t) => t !== target.value);
     });
   });
-  $('prices').addEventListener('click', ({ target }) => target.value && change(() => { state.price = target.value; }));
+  gauge = makeGauge($('prices'), (range) => change(() => { state.price = range; }));
   $('sorts').addEventListener('click', ({ target }) => target.value && change(() => { sort = target.value; }));
   $('reset').addEventListener('click', () => change(clear));
   // 이름이 그 글자로 시작하는 게임, 그다음 인기 있는 게임부터
@@ -172,7 +260,7 @@ function setup() {
     goal = view === 'home' ? document.body : view === 'genre' ? $('board') : view ? $('count') : $(menu.hash.slice(1));
     goal.scrollIntoView();
   });
-  // 위쪽 카드에서 게임을 누르면 가격 추적 카드에 보여 준다
+  // 위쪽 카드에서 게임을 누르면 가격 추이 카드에 보여 준다
   document.querySelector('.split').addEventListener('click', (e) => {
     const target = e.target.closest?.('a[data-id]');
     if (!target || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -200,7 +288,7 @@ function drawOnline(online) {
 const SEASONS = ['winter', 'spring', 'summer', 'autumn'];
 const seasonOf = (time) => SEASONS[Math.floor(((korea(time).getUTCMonth() + 1) % 12) / 3)];
 
-let tracked = null; // 가격 추적 칸이 처음 채워지는 때
+let tracked = null; // 가격 추이 칸이 처음 채워지는 때
 function drawSeason() {
   const live = seasons.find((s) => Date.parse(s.start) <= now && now < Date.parse(s.end));
   const next = seasons.filter((s) => Date.parse(s.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
@@ -215,8 +303,7 @@ function drawSeason() {
   $('season-title').innerHTML = season
     ? `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ${icon(name)} <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`
     : `오늘의 스팀 ${sales.length ? '할인' : '인기 게임'} ${icon(name)}`;
-  $('season-note').textContent = sales.length ? '인기 할인 게임' : '인기 게임';
-  $('season-games').innerHTML = picks.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p>${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}${won(g)}</p>`)).join('');
+  $('season-games').innerHTML = '<b class="hot">HOT</b>' + picks.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p>${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}${won(g)}</p>`)).join('');
   $('season').hidden = false;
   if (!season) return;
   const goal = Date.parse(live ? season.end : season.start);
@@ -250,7 +337,7 @@ function drawNew({ released, coming }) {
   const good = released.filter((g) => g.positive >= 70 && g.reviews >= 50).sort((a, b) => b.reviews - a.reviews).slice(0, 2);
   const soon = coming.filter((g) => Date.parse(g.released) > now).slice(0, 1);
   const card = (g, when, info) => open(g, `${image(g)}<div><h3>${esc(g.name)}</h3><p>${info}</p><p class="dim">${when}</p></div>`);
-  $('fresh').innerHTML = good.map((g) => card(g, `${date(g.released)} 출시`, `<span class="green">${g.positive}% 긍정</span> <strong>${price(g)}</strong>`)).join('')
+  $('fresh').innerHTML = good.map((g) => card(g, `${date(g.released)} 출시`, `<strong>${price(g)}</strong> <span class="green">${g.positive}% 긍정</span>`)).join('')
     + soon.map((g) => card(g, `${date(g.released)} 출시 예정`, g.korean ? '한국어 지원' : '한국어 없음')).join('');
 }
 
@@ -268,7 +355,7 @@ async function main() {
   games = data.games.map((row) => toGame(row));
   const at = korea(data.updated);
   const two = (n) => String(n).padStart(2, '0');
-  $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())} • 하루 1번 자동 갱신`;
+  $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())}`;
   if (!goal) markMenu(document.querySelector('nav button'));
   drawOnline(ranks.online);
   if (ranks.updated) $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;

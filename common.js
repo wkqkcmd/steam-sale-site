@@ -56,7 +56,7 @@ export function prepare(raw) {
     rating: !game.reviews ? '평가 없음' : few ? `평가 적음, 리뷰 ${game.reviews}개` : `긍정 ${positive}%, 리뷰 ${num(game.reviews)}개`,
     bad, sale, good: sale && !bad && !few && score >= GOOD,
     verdict: few ? '평가가 아직 적어요' : bad ? '할인만 커요, 평가를 확인하세요' : score >= GOOD ? '지금 사기 좋아요' : score >= OKAY ? '살 만해요' : '취향에 맞으면 추천',
-    endText: game.free ? '무료 게임이에요' : !sale ? '지금은 할인하지 않아요' : game.ends ? `${date(game.ends)}까지 (${dday(game.ends)})` : '마감일 미정',
+    endText: game.free ? '무료 게임' : !sale ? '지금은 할인하지 않아요' : game.ends ? `${date(game.ends)}까지 (${dday(game.ends)})` : '마감일 미정',
     urgent: Boolean(game.ends) && daysLeft(game.ends) <= 2,
   };
 }
