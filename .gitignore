@@ -1,2 +1,2 @@
 *.tmp
-images/*.png
+images/**/*.png

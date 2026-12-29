@@ -1,5 +1,5 @@
 import { GENRE_NAMES, decode } from './format.mjs';
-import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
+import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, icon, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
 import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
@@ -197,7 +197,7 @@ function drawOnline(online) {
 }
 
 // 할인이 시작하는 달로 계절을 고른다. 그림은 images/ 폴더에 있다
-const SEASONS = [['winter', '❄️'], ['spring', '🌸'], ['summer', '🏖️'], ['autumn', '🍁']];
+const SEASONS = ['winter', 'spring', 'summer', 'autumn'];
 const seasonOf = (time) => SEASONS[Math.floor(((korea(time).getUTCMonth() + 1) % 12) / 3)];
 
 let tracked = null; // 가격 추적 칸이 처음 채워지는 때
@@ -210,11 +210,11 @@ function drawSeason() {
   const sales = hot.filter((g) => g.sale);
   const picks = (sales.length ? sales : hot).slice(0, 4);
   tracked = picks.length ? pick(picks[0]) : null;
-  const [name, icon] = seasonOf(season ? season.start : now);
+  const name = seasonOf(season ? season.start : now);
   $('scene').src = `images/${name}.webp`;
   $('season-title').innerHTML = season
-    ? `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ${icon} <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`
-    : `오늘의 스팀 ${sales.length ? '할인' : '인기 게임'} ${icon}`;
+    ? `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ${icon(name)} <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`
+    : `오늘의 스팀 ${sales.length ? '할인' : '인기 게임'} ${icon(name)}`;
   $('season-note').textContent = sales.length ? '인기 할인 게임' : '인기 게임';
   $('season-games').innerHTML = picks.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p>${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}${won(g)}</p>`)).join('');
   $('season').hidden = false;

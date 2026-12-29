@@ -30,7 +30,7 @@ data/ranking.json    인기 순위
 data/cards.json      인기 게임의 세로 표지와 개발사
 data/new.json        신작
 data/sales.json      시즌 세일 일정 (직접 입력)
-images/              시즌 세일 칸의 계절 배경 (winter, spring, summer, autumn.webp). 원본 png는 저장소에 올리지 않는다
+images/              시즌 세일 칸의 계절 배경 (winter, spring, summer, autumn.webp). icons/는 로고(radar), 메뉴와 제목 아이콘. 탭 아이콘은 favicon.png. 원본 png는 저장소에 올리지 않는다
 data/history/        가격 기록 (바뀐 날만). 게임 번호를 1000으로 나눈 나머지별 파일
 index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.js  about.js  common.js  format.mjs
 ```

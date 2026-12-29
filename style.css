@@ -11,6 +11,7 @@ a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; } button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 5px; background: var(--soft); }
+.ico { display: inline-block; width: 1.4em; height: 1.4em; margin-right: 6px; vertical-align: -.35em; aspect-ratio: auto; border-radius: 0; background: none; } #season-title .ico { margin: 0 2px; } .icon .ico { display: block; width: 20px; height: 20px; margin: auto; }
 s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .sub, .dim { color: var(--dim); } .green { color: var(--green); } .orange { color: var(--orange); } .red { color: var(--red); }
 .off { flex: none; padding: 1px 6px; border-radius: 5px; background: var(--off); color: var(--off-text); font-size: 13px; font-weight: 700; }
@@ -21,7 +22,7 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .top { display: flex; align-items: center; gap: 10px 12px; padding: 12px 17px; background: var(--box); }
 .logo { display: flex; align-items: center; gap: 9px; margin-right: 10px; font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .logo small { display: block; font-size: 11px; font-weight: 400; color: var(--dim); }
-.logo svg { width: 32px; fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; } .logo circle { fill: var(--blue); stroke: none; }
+.logo img { width: 36px; aspect-ratio: 1; border-radius: 0; background: none; }
 .find { flex: 0 1 318px; display: flex; align-items: center; gap: 8px; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
 .find:focus-within { outline: 2px solid var(--blue); }
 .find svg { flex: none; width: 15px; fill: none; stroke: var(--dim); stroke-width: 2; stroke-linecap: round; }
@@ -31,7 +32,7 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .found button { width: 100%; min-height: 38px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--blue); font-weight: 700; } .found :is(a, button):hover, .found [aria-selected=true] { background: var(--pick); } .found p { padding: 12px; color: var(--dim); }
 .online { margin-left: auto; padding: 4px 12px; border-radius: 14px; background: var(--pick); font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .online svg { width: 15px; margin-right: 6px; vertical-align: -1px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
-.icon { flex: none; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--box); font-size: 16px; }
+.icon { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 16px; }
 .online[hidden] + .icon, .back { margin-left: auto; }
 nav { display: flex; align-items: stretch; gap: 24px; padding: 0 24px; background: var(--box); border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 nav button, nav a { flex: none; padding: 0; line-height: 36px; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 500; white-space: nowrap; }
