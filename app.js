@@ -39,6 +39,7 @@ let ranking = []; // 접속자 순위
 let cards = {};   // 인기 게임의 세로 표지와 개발사
 let topSort = 'players';
 let places = new Map();
+let names = {}; // 스팀에 영어 이름만 있는 게임의 한글 이름
 
 const any = (wanted, own) => !wanted.length || wanted.some((t) => own.includes(t));
 function whoOk(st, game) {
@@ -54,7 +55,8 @@ const boxOk = (st, g) => whoOk(st, g) && any(st.genre, g.genres) && (!st.korean.
 
 const toGame = (row) => {
   const game = prepare(decode(row));
-  return { ...game, key: plain(game.name), ...places.get(game.appid) };
+  // 한글 이름과 줄임말로도 찾게 띄어쓰기로 이어 붙인다 (plain은 띄어쓰기를 없애므로 섞이지 않는다)
+  return { ...game, key: [game.name, ...(names[game.appid] ?? [])].map(plain).join(' '), ...places.get(game.appid) };
 };
 
 /* ---------- 게임 목록 ---------- */
@@ -67,7 +69,7 @@ function item(game, n, full) {
   return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
     <div class="name"><h3>${esc(game.name)}</h3><p>${about}</p></div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
-    <div class="side">${side}</div></a>${full ? heart(game) : ''}</li>`;
+    <div class="side">${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
 }
 
 const TOPS = { players: '접속자순', discount: '최고 할인율', score: '살 만한 순', rated: '평가순' };
@@ -237,7 +239,8 @@ function setup() {
   const match = (text) => {
     const key = plain(text);
     if (!key) return [];
-    return games.filter((g) => g.key.includes(key)).sort((a, b) => b.key.startsWith(key) - a.key.startsWith(key) || SORTS.popular[1](a, b) || 0);
+    const starts = (g) => ` ${g.key}`.includes(` ${key}`);
+    return games.filter((g) => g.key.includes(key)).sort((a, b) => starts(b) - starts(a) || SORTS.popular[1](a, b) || 0);
   };
   setupSearch(match, (text) => {
     change(() => { state = { ...fresh(), text: plain(text) }; });
@@ -345,9 +348,14 @@ function drawNew({ released, coming }) {
 async function main() {
   setupTheme();
   setup();
+  // 다른 페이지의 메뉴(./#players 등)에서 왔으면 그 메뉴를 누른 것처럼 연다
+  const from = location.hash.slice(1);
+  const menu = from && [...document.querySelectorAll('nav :is(button, a)')].find((m) => (m.dataset.view ?? m.hash.slice(1)) === from);
+  if (menu) { history.replaceState(null, '', location.pathname + location.search); menu.click(); }
   // 게임 목록만 꼭 필요하고, 나머지는 실패해도 화면을 보여 준다
   const quiet = (name, fallback) => load(name).catch((err) => { console.error(err); return fallback; });
-  const [data, ranks, sales, latest, extra] = await Promise.all([load('games'), quiet('ranking', { games: [] }), quiet('sales', []), quiet('new', { released: [], coming: [] }), quiet('cards', {})]);
+  const [data, ranks, sales, latest, extra, korean] = await Promise.all([load('games'), quiet('ranking', { games: [] }), quiet('sales', []), quiet('new', { released: [], coming: [] }), quiet('cards', {}), quiet('names', {})]);
+  names = korean;
   seasons = sales;
   ranking = ranks.games;
   cards = extra;

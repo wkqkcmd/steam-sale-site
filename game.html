@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>게임 정보 | 스팀 레이더</title>
 <meta name="description" content="스팀 게임의 가격, 세일 기간, 인기 순위, 평점을 장르별로 한눈에 보세요.">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +16,17 @@
 </head>
 <body>
 <div class="app">
-<header class="top"><a class="logo" href="./"><img src="images/icons/radar.webp" alt=""><span>스팀 레이더<small>STEAM RADAR</small></span></a><a class="back" href="./">게임 목록으로</a><button id="theme" class="icon" type="button"></button></header>
+<header class="top"><a class="logo" href="./"><img src="images/icons/radar.webp" alt=""><span>스팀 레이더<small>STEAM RADAR</small></span></a><button id="theme" class="icon" type="button"></button></header>
+<nav aria-label="주 메뉴">
+  <a href="./"><img class="ico" src="images/icons/fire.webp" alt="">홈</a><a href="./#players"><img class="ico" src="images/icons/ranking.webp" alt=""><span class="wide">인기 </span>순위</a><a href="./#discount"><img class="ico" src="images/icons/sale.webp" alt="">세일<span class="wide"> 특가</span></a><a href="./#genre"><img class="ico" src="images/icons/genre.webp" alt="">장르<span class="wide">별 찾기</span></a><a href="./#new"><img class="ico" src="images/icons/new.webp" alt="">신작<span class="wide"> &amp; 평점</span></a><a href="./#panel"><img class="ico" src="images/icons/price.webp" alt="">가격<span class="wide"> 추이</span></a><a href="./#fav"><img class="ico" src="images/icons/heart.webp" alt="">찜<span class="wide"> 목록</span> <span id="fav-count"></span></a>
+</nav>
 <main class="single">
   <p id="message" aria-live="polite">불러오는 중이에요</p>
   <div id="detail" class="box detail" hidden></div>
   <p id="updated" class="sub"></p>
 </main>
 <footer><div class="wrap">
+  <p><a href="game/">스팀 인기 게임</a></p>
   <p>가격은 바뀔 수 있어요. 사기 전에 스팀에서 꼭 확인하세요.</p>
   <p>밸브(Valve) 및 스팀(Steam)과 제휴하지 않은 비공식 사이트입니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
 </div></footer>

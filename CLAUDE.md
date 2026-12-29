@@ -28,11 +28,15 @@ data/games.json      게임 정보, 가격, 평점 (형식은 format.mjs)
 data/about/          게임 설명 (마우스를 올릴 때와 상세 화면에 쓴다). 200개 파일
 data/ranking.json    인기 순위
 data/cards.json      인기 게임의 세로 표지와 개발사
+data/names.json      스팀에 영어 이름만 있는 게임의 한글 이름과 줄임말 (직접 입력. 첫 번째가 화면과 검색 제목에 나온다)
 data/new.json        신작
 data/sales.json      시즌 세일 일정 (직접 입력)
 images/              시즌 세일 칸의 계절 배경 (winter, spring, summer, autumn.webp). icons/는 로고(radar), 메뉴와 제목 아이콘. 탭 아이콘은 favicon.png. 원본 png는 저장소에 올리지 않는다
 data/history/        가격 기록 (바뀐 날만). 게임 번호를 1000으로 나눈 나머지별 파일
-index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.js  about.js  common.js  format.mjs
+game/번호/index.html  인기 게임 약 500개의 검색용 페이지. `scripts/pages.mjs`가 수집 뒤에 자동으로 만든다. 직접 고치지 않는다
+sitemap.xml  robots.txt  역시 자동으로 만든다. 주소는 CNAME 파일(도메인 연결 때 GitHub이 만든다)을 읽는다
+404.html  아직 페이지가 없는 게임 주소를 game.html로 보낸다
+index.html  game.html  theme.js  style.css  app.js  game.js  detail.js  hover.js  search.js  about.js  common.js  format.mjs
 ```
 
 ## 데이터 출처
@@ -62,8 +66,8 @@ index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.j
 
 `할인율*0.35 + 긍정비율*0.5 + min(100, log10(리뷰수)*20)*0.15`, 반올림
 
-- 긍정 50% 미만: "할인만 커요, 평가를 확인하세요"
-- 78점 이상: "지금 사기 좋아요" / 70점 이상: "살 만해요" / 그 외: "취향에 맞으면 추천"
+- 점수는 화면에 쓰지 않는다 (2026-12-30 사용자 요청). "살 만한 순" 정렬과 "지금 사기 좋아요" 표시를 고를 때만 쓴다. 상세에는 할인 없음, 기록 최저가만 뱃지로 보여 준다
+- 78점 이상이면 목록에 "지금 사기 좋아요"를 붙인다
 - 비율은 임시값이다. 실제 데이터를 넣어 보고 사용자와 조정한다.
 
 ## 필터 (체크박스)
@@ -80,10 +84,17 @@ index.html  game.html  style.css  app.js  game.js  detail.js  hover.js  search.j
 
 - 홈 첫 화면은 사용자가 준 밝은 그림과 최대한 똑같이 유지한다: 윗줄에 시즌 세일과 신작(같은 높이), 아랫줄에 TOP 5와 가격 추이(같은 높이). 휴대폰에서는 시즌 세일, 신작, TOP 5, 가격 추이 순서 (스팀 동향은 뺐다. 2026-12-29 사용자 요청). 그 아래에 장르별 전체 목록(검색·필터·정렬), 세일 일정, 찜(기기에만 저장)
 - 게임에 마우스를 올리면 설명 카드가 나온다. 검색하면 화면을 내리지 않고 검색창 바로 밑에서 고른다.
+- 메뉴는 모든 화면에 있다 (2026-12-30 사용자 요청). 홈은 `index.html`, 나머지는 `game.html`의 메뉴를 쓴다. 메뉴를 바꾸면 두 곳을 함께 고친다. 다른 페이지에서는 `./#players`처럼 홈으로 가서 그 메뉴를 연다
 - 상세: 가격, 최근 1년 가격/할인율 그래프, 지난 할인 기록 표
 - 2026-12-28에 사용자가 준 그림을 참고해 다시 만들었다. 배치와 기본은 밝은 화면 그림을 따르고, 버튼으로 어두운 화면을 고른다. 색은 `style.css` 맨 위에 있다. 글꼴은 IBM Plex Sans KR
 - 이전 노랑 화면은 `design/v1/`에 보관했다. 이름은 "스팀 레이더 / STEAM RADAR"다 (2026-12-29 사용자 결정). 공식 사이트로 오해받을 수 있으니 바닥글의 비공식 안내를 꼭 남긴다.
 - 휴대폰 화면(390px)에서도 잘 보여야 한다. PC에서는 창을 최대화하지 않아도 첫 화면(두 칸)이 스크롤 없이 다 보여야 한다. 2026-12-28 사용자 요청.
+
+## 검색 (SEO, AI)
+
+- 도메인은 `steam.code-note.com`으로 연결할 예정 (2026-12-30 사용자 결정). DNS는 Cloudflare
+- 검색용 페이지는 약 500개로 시작하고 반응을 본 뒤 늘린다. 나머지 게임이 쓰는 `game.html`은 검색에서 뺀다(noindex)
+- 가격 기록이 한 달 쌓이기 전에는 최저가라고 쓰지 않는다. 스팀 평점은 구조화 데이터의 별점으로 넣지 않는다 (구글 규칙)
 
 ## 시즌 세일 일정 (한국 시간)
 

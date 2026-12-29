@@ -1,16 +1,17 @@
 // 게임 하나의 정보, 가격 그래프, 할인 기록. 홈의 오른쪽 칸과 상세 화면이 함께 쓴다
 import { getAbout } from './about.js';
 import { historyFile } from './format.mjs';
-import { date, dayNumber, dday, cash, esc, heart, image, link, load, now, num, won } from './common.js';
+import { fullDate, date, dayNumber, dday, cash, esc, heart, hour, image, link, load, now, num, page, won } from './common.js';
 
 const YEAR = 365;
 const today = dayNumber(now);
 const toDay = (text) => Date.parse(text) / 864e5;   // '2026-12-28' → 날짜 번호
 const toTime = (day) => day * 864e5 - 9 * 3600e3;   // 날짜 번호 → 한국 0시
 
+export const toHistory = (list = []) => list.map(([day, price, base, discount]) => ({ day: toDay(day), text: day, price, base, discount }));
 const getHistory = async (game) => {
   const book = game.free ? {} : await load(historyFile(game.appid)).catch(() => ({}));
-  return (book[game.appid] ?? []).map(([day, price, base, discount]) => ({ day: toDay(day), text: day, price, base, discount }));
+  return toHistory(book[game.appid]);
 };
 const seasonName = (seasons, day) => seasons.find((s) => dayNumber(s.start) <= day && day < dayNumber(s.end))?.name;
 
@@ -23,28 +24,37 @@ export async function showDetail(box, game) {
   if (history.length) drawGraph(box.querySelector('.graph'), history);
 }
 
-function summary(game, history, about) {
-  // 기록이 한 달은 쌓여야 "가장 싸다"고 말한다
+// 지금 가격을 한 줄로 짧게. 화면에는 넣지 않고 검색 결과 설명에만 쓴다 (2026-12-30 사용자 요청)
+export function answer(game, history) {
+  if (game.free) return '무료 게임';
+  const cost = (n) => `${num(n)}원`;
+  if (game.sale) return `${game.discount}% 할인 중, ${cost(game.price)}${game.ends ? ` (${date(game.ends)}까지)` : ''}`;
+  const last = history.findLast((r) => r.discount > 0);
+  return `할인 없음, ${cost(game.price)}${last ? ` (최근 할인가 ${cost(last.price)})` : ''}`;
+}
+
+// still: 미리 만들어 두는 페이지. 날마다 달라지는 D-day 대신 날짜를 쓴다
+export function summary(game, history, about, still = false) {
+  // 기록이 한 달은 쌓여야 최저가라고 말한다
   const days = history.length ? today - history[0].day : 0;
   const recent = history.filter((r, i) => !history[i + 1] || history[i + 1].day > today - YEAR);
   const lowest = game.sale && days >= 30 && game.price <= Math.min(...recent.map((r) => r.price));
-  const claim = lowest ? (days >= YEAR ? '최근 1년 중 가장 싸요' : `${date(toTime(history[0].day))} 기록을 시작한 뒤 가장 싸요`) : '';
+  const claim = lowest ? (days >= YEAR ? '1년 최저가' : '기록 최저가') : '';
   const tags = [...game.genres, ...game.who, ...(game.online.length ? ['온라인'] : []), game.korean ? '한국어 지원' : '한국어 없음'];
   const facts = [game.rating, game.popular && game.popular <= 1000 && `인기 ${num(game.popular)}위`, game.peak && `하루 최고 접속 ${num(game.peak)}명`].filter(Boolean);
   // 최저가도 기록이 한 달은 쌓인 뒤에 보여 준다
-  const cells = [['현재가', won(game), game.sale ? `-${game.discount}%` : ''], game.sale && ['정가', cash(game.base), ''],
-    days >= 30 ? ['기록 최저가', cash(Math.min(...recent.map((r) => r.price))), lowest ? '지금이 최저가!' : ''] : game.ends && ['할인 마감', dday(game.ends), date(game.ends)]].filter(Boolean);
+  const cells = [game.sale && ['정가', cash(game.base), ''], ['현재가', won(game), game.sale ? `-${game.discount}%` : ''],
+    days >= 30 ? ['기록 최저가', cash(Math.min(...recent.map((r) => r.price))), lowest ? '지금이 최저가!' : ''] : game.ends && ['할인 마감', still ? date(game.ends) : dday(game.ends), still ? hour(game.ends) : date(game.ends)]].filter(Boolean);
   return `<div class="intro">${image(game)}<div>
-    <div class="head"><h1 class="title">${esc(game.name)}</h1>${heart(game)}</div>
+    <div class="head"><h1 class="title">${esc(game.name)}${game.names?.length ? ` <small>${esc(game.names[0])}</small>` : ''}</h1>${heart(game)}</div>
     <p class="sub">${facts.join(' · ')}</p>
     <div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>${about ? `<p class="about">${esc(about)}</p>` : ''}</div></div>
     <div class="cells">${cells.map(([label, value, note]) => `<div><p>${label}</p><strong>${value}</strong><p class="green">${note}</p></div>`).join('')}</div>
-    <div>${claim ? `<p class="green"><strong>${claim}</strong></p>` : ''}${game.sale ? '' : `<p class="sub">${game.endText}</p>`}
-    ${game.sale ? `<p class="${game.bad ? 'red' : ''}">살 만한 점수 <strong>${game.score}점</strong>, ${game.verdict}</p>` : ''}</div>
+    <div class="badges">${game.sale || game.free ? '' : `<span class="badge">${game.endText}</span>`}${claim ? `<span class="badge low">${claim}</span>` : ''}</div>
     <div class="buttons">${link(game, '스팀에서 보기', 'class="steam"')}</div>`;
 }
 
-function records(game, history, seasons) {
+export function records(game, history, seasons) {
   const name = (day) => seasonName(seasons, day) ?? '개별 할인';
   const rows = history.map((r, i) => ({ ...r, first: i === 0, live: i === history.length - 1 && game.sale })).filter((r) => r.discount > 0).reverse();
   return `<table><thead><tr><th scope="col">할인 행사</th><th scope="col">확인한 날</th><th scope="col">할인</th><th scope="col">가격</th></tr></thead><tbody>${
@@ -57,7 +67,7 @@ function drawGraph(box, history) {
   const start = Math.max(first, today - YEAR);
   const span = today - start;
   if (span < 1) {
-    box.innerHTML = `<h3>가격 변화</h3><p class="sub">${date(toTime(first))}부터 가격을 기록하고 있어요. 내일부터 여기에 그래프가 나와요.</p>`;
+    box.innerHTML = `<h3>가격 변화</h3><p class="sub">${fullDate(toTime(first))}부터 · 그래프는 내일부터</p>`;
     return;
   }
   const at = (day) => history.findLast((r) => r.day <= day) ?? history[0];
@@ -71,7 +81,7 @@ function drawGraph(box, history) {
   let day = today;
   const x = (d) => ((d - start) / span) * 100;
   box.innerHTML = `<div class="row"><h3></h3><div class="chips">${Object.entries(modes).map(([id, m]) => `<button type="button" value="${id}">${m.label}</button>`).join('')}</div></div>
-    <p class="sub">${first > today - YEAR ? `${date(toTime(first))}부터 기록한 가격이에요.` : '최근 1년 가격이에요.'}</p><p class="read"></p>
+    <p class="sub">${first > today - YEAR ? `${fullDate(toTime(first))}부터` : '최근 1년'}</p><p class="read"></p>
     <div class="line" role="img" aria-label="가격과 할인율 변화. 자세한 값은 아래 표에 있습니다."></div>`;
   const line = box.querySelector('.line');
 
@@ -114,19 +124,19 @@ export async function showTracker(box, game, seasons, [cover, maker] = []) {
   const low = days >= 30 ? Math.min(...history.map((r) => r.price)) : null; // 한 달은 쌓여야 최저가라고 부른다
   const tags = [...game.genres.slice(0, 2), game.korean ? '한국어 지원' : '한국어 없음'];
   const cell = (label, value, note = '', style = '') => `<div class="${style}"><p>${label}</p><strong>${value}</strong><p>${note}</p></div>`;
-  box.innerHTML = `<div class="who">${image({ image: cover || game.image })}<div><h3>${esc(game.name)}</h3><p>${esc(maker || game.rating)}</p><div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div></div>
-    <div class="cells">${cell('현재가', won(game), game.sale ? `(-${game.discount}%)` : '', 'cur')}${game.sale ? cell('정가', cash(game.base), '', 'was') : ''}${
+  box.innerHTML = `<div class="who">${image({ image: game.image || cover })}<div><h3>${esc(game.name)}</h3><p>${esc(maker || game.rating)}</p><div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div></div>
+    <div class="cells">${game.sale ? cell('정가', cash(game.base), '', 'was') : ''}${cell('현재가', won(game), game.sale ? `(-${game.discount}%)` : '', 'cur')}${
       low !== null ? cell('기록 최저가', cash(low), game.price <= low ? '(현재 최저가!)' : '', 'low') : game.sale ? cell('할인 마감', game.ends ? dday(game.ends) : '미정', game.ends ? `(${date(game.ends)})` : '', 'low') : ''}</div></div>
-    ${history.length ? steps(game, history, seasons, low) : `<p class="locked">${game.endText}</p>`}
-    <p class="foot"><span>${[history.length && `${date(toTime(history[0].day))}부터 기록 중`, game.sale && `살 만한 점수 ${game.score}점, ${game.verdict}`].filter(Boolean).join(' • ')}</span><span><a href="game.html?id=${game.appid}">자세히</a> ${link(game, '스팀에서 보기 ↗')}</span></p>`;
+    ${history.length ? steps(game, history, seasons, low) : game.free ? '' : `<p class="locked">${game.endText}</p>`}${history.length > 1 ? `<p class="foot">${date(toTime(history[0].day))}부터 기록 중</p>` : ''}
+    <div class="go"><a href="${page(game)}">자세히</a>${link(game, '스팀에서 보기', 'class="steam"')}</div>`;
 }
 
 // 순위에는 있지만 살 수 없어서 가격 정보가 없는 게임
 export function showLocked(box, game, [cover, maker] = []) {
   box.dataset.id = game.appid;
-  box.innerHTML = `<div class="who">${image({ image: cover })}<div><h3>${esc(game.name)}</h3>${maker ? `<p>${esc(maker)}</p>` : ''}<p>최고 ${num(game.peak)}명 동시접속</p></div></div>
+  box.innerHTML = `<div class="who">${image({ image: game.image || cover })}<div><h3>${esc(game.name)}</h3>${maker ? `<p>${esc(maker)}</p>` : ''}<p>최고 ${num(game.peak)}명 동시접속</p></div></div>
     <p class="locked">가격 정보 없음</p>
-    <p class="foot"><span></span><span>${link(game, '스팀에서 보기 ↗')}</span></p>`;
+    <div class="go">${link(game, '스팀에서 보기', 'class="steam"')}</div>`;
 }
 
 function steps(game, history, seasons, low) {
