@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="9314b49890e7ad411914fae12119834f2bf3047d">
 <meta name="msvalidate.01" content="B2F25855AEDBBD96FF76D2ADCC6F8C12">
-<title>스팀 레이더: 스팀 게임 정보를 한눈에</title>
-<meta name="description" content="스팀 게임의 가격, 세일 기간, 인기 순위, 평점을 장르별로 한눈에 보세요.">
+<title>스팀 레이더 | 스팀 할인, 게임 가격, 인기 순위</title>
+<meta name="description" content="스팀 게임의 할인 가격과 할인 기간, 인기 순위, 평점을 한눈에 보세요. 매일 새로 확인해요.">
+<!--미리:head-->
+<link rel="canonical" href="https://steam.code-note.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스팀 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스팀 레이더 | 스팀 할인, 게임 가격, 인기 순위">
+<meta property="og:description" content="스팀 게임의 할인 가격과 할인 기간, 인기 순위, 평점을 한눈에 보세요. 매일 새로 확인해요.">
+<meta property="og:url" content="https://steam.code-note.com/">
+<meta property="og:image" content="https://steam.code-note.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"스팀 레이더","alternateName":"STEAM RADAR","url":"https://steam.code-note.com/","inLanguage":"ko","description":"스팀 게임의 할인 가격과 할인 기간, 인기 순위, 평점을 한눈에 보세요. 매일 새로 확인해요."}</script>
+<!--/미리:head-->
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,11 +41,23 @@
 
 <main>
   <h1 class="hide">스팀 레이더, 스팀 게임 정보를 한눈에</h1>
-  <noscript><p>이 사이트는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+  <noscript><p>검색과 장르 선택은 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>
   <div class="split">
     <section id="season" class="box" hidden><h2 id="season-title"></h2><div class="banner"><img id="scene" class="scene" alt=""><div id="season-games"></div></div></section>
     <section id="new" class="box"><h2><img class="ico" src="images/icons/new.webp" alt="">요즘 주목받는 신작 &amp; 평점</h2><div id="fresh" class="cards"></div></section>
-    <section id="top" class="box"><h2><img class="ico" src="images/icons/fire.webp" alt="">스팀 인기 순위 (TOP 5) <small id="top-time"></small></h2><div id="top-sorts" class="chips" role="group" aria-label="순위 기준"></div><div class="price-row"><span id="top-price-name">가격</span><div id="top-prices" class="gauge" role="group" aria-labelledby="top-price-name"></div></div><ol id="top-list" class="list"></ol></section>
+    <section id="top" class="box"><h2><img class="ico" src="images/icons/fire.webp" alt="">스팀 인기 순위 (TOP 5) <small id="top-time"></small></h2><div id="top-sorts" class="chips" role="group" aria-label="순위 기준"></div><div class="price-row"><span id="top-price-name">가격</span><div id="top-prices" class="gauge" role="group" aria-labelledby="top-price-name"></div></div><ol id="top-list" class="list"><!--미리:top--><li><a class="game" href="game/730/" data-tip="730" data-id="730"><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556" alt="" loading="lazy"><span class="n">#1</span></span>
+    <div class="name"><h3>Counter-Strike 2</h3><p>최고 1,344,773명 동시접속</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="green">매우 긍정적 (85%)</span></div></a><div class="over"><button class="heart" type="button" data-fav="730" aria-pressed="false" aria-label="Counter-Strike 2 찜하기">♡</button></div></li><li><a class="game" href="game/578080/" data-tip="578080" data-id="578080"><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799" alt="" loading="lazy"><span class="n">#2</span></span>
+    <div class="name"><h3>PUBG: BATTLEGROUNDS</h3><p>최고 919,950명 동시접속</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="orange">복합적 (60%)</span></div></a><div class="over"><button class="heart" type="button" data-fav="578080" aria-pressed="false" aria-label="PUBG: BATTLEGROUNDS 찜하기">♡</button></div></li><li><a class="game" href="game/570/" data-tip="570" data-id="570"><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592" alt="" loading="lazy"><span class="n">#3</span></span>
+    <div class="name"><h3>Dota 2</h3><p>최고 856,713명 동시접속</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="green">매우 긍정적 (80%)</span></div></a><div class="over"><button class="heart" type="button" data-fav="570" aria-pressed="false" aria-label="Dota 2 찜하기">♡</button></div></li><li><a class="game" href="game/4262460/" data-tip="4262460" data-id="4262460"><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062" alt="" loading="lazy"><span class="n">#4</span></span>
+    <div class="name"><h3>ROB RUN</h3><p>최고 403,087명 동시접속</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="orange">복합적 (49%)</span></div></a><div class="over"><button class="heart" type="button" data-fav="4262460" aria-pressed="false" aria-label="ROB RUN 찜하기">♡</button></div></li><li><a class="game" data-id="1422450" href="https://store.steampowered.com/app/1422450/" target="_blank" rel="noopener"><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/43ca731f79816ad94bfcd45287c2e0a22080dab7/library_capsule.jpg?t=1790716179" alt="" loading="lazy"><span class="n">#5</span></span><div class="name"><h3>Deadlock</h3><p>최고 196,251명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div></a></li><!--/미리:top--></ol></section>
     <section id="panel" class="box"><h2><img class="ico" src="images/icons/price.webp" alt="">가격 추이</h2><div id="tracker" class="tracker"></div></section>
   </div>
 
@@ -47,13 +71,73 @@
       <fieldset><legend>가격</legend><div id="prices" class="gauge"></div></fieldset>
       <fieldset><legend>순서</legend><div id="sorts" class="chips"></div></fieldset>
     </div>
-    <div class="row"><p id="count" aria-live="polite">불러오는 중이에요</p><button id="reset" class="text" type="button">선택 초기화</button></div>
-    <ol id="list" class="list full"></ol>
+    <div class="row"><p id="count" aria-live="polite"><!--미리:count-->게임 27,552개 (할인 중 19,214개)<!--/미리:count--></p><button id="reset" class="text" type="button">선택 초기화</button></div>
+    <ol id="list" class="list full"><!--미리:list--><li><a class="game" href="game/578080/" data-tip="578080" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799" alt="" loading="lazy"><span class="n">#1</span></span>
+    <div class="name"><h3>PUBG: BATTLEGROUNDS</h3><p>긍정 60% · 리뷰 2,738,917개 · 인기 1위 · FPS, 전략, 시뮬레이션 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="orange">복합적 (60%)</span></div></a><button class="heart" type="button" data-fav="578080" aria-pressed="false" aria-label="PUBG: BATTLEGROUNDS 찜하기">♡</button></li><li><a class="game" href="game/1049590/" data-tip="1049590" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049590/cfcafba40ff95f0f2aebeb2095c6ba70b69116cb/header.jpg?t=1798015185" alt="" loading="lazy"><span class="n">#2</span></span>
+    <div class="name"><h3>이터널 리턴</h3><p>긍정 77% · 리뷰 68,511개 · 인기 2위 · RPG, 전략, 인디 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="green">대체로 긍정적 (77%)</span></div></a><button class="heart" type="button" data-fav="1049590" aria-pressed="false" aria-label="이터널 리턴 찜하기">♡</button></li><li><a class="game" href="game/960170/" data-tip="960170" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960170/header.jpg?t=1796274492" alt="" loading="lazy"><span class="n">#3</span></span>
+    <div class="name"><h3>DJMAX RESPECT V</h3><p>긍정 89% · 리뷰 30,433개 · 인기 3위 · 액션, 캐주얼 · 한국어</p></div>
+    <div class="cost"><span class="off">-90%</span><strong>₩4,980</strong><s>₩49,800</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="gold">지금 사기 좋아요</span></div></a><button class="heart" type="button" data-fav="960170" aria-pressed="false" aria-label="DJMAX RESPECT V 찜하기">♡</button></li><li><a class="game" href="game/4435490/" data-tip="4435490" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/1b43b29d30d31ec134f876d30ed1a13706875a25/header_koreana.jpg?t=1797360964" alt="" loading="lazy"><span class="n">#4</span></span>
+    <div class="name"><h3>Call of Duty®: Modern Warfare® 4</h3><p>긍정 66% · 리뷰 13,661개 · 인기 4위 · FPS, 액션 · 한국어</p></div>
+    <div class="cost"><span class="off">-30%</span><strong>₩56,000</strong><s>₩80,000</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="orange">복합적 (66%)</span></div></a><button class="heart" type="button" data-fav="4435490" aria-pressed="false" aria-label="Call of Duty®: Modern Warfare® 4 찜하기">♡</button></li><li><a class="game" href="game/3932890/" data-tip="3932890" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/388b9e19a2d0f6acda6a5c7b5b417682fab1abdf/header.jpg?t=1798454994" alt="" loading="lazy"><span class="n">#5</span></span>
+    <div class="name"><h3>Escape from Tarkov</h3><p>긍정 52% · 리뷰 64,585개 · 인기 5위 · FPS, 공포, 시뮬레이션 · 한국어</p></div>
+    <div class="cost"><span class="off">-25%</span><strong>₩52,120</strong><s>₩69,500</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="orange">복합적 (52%)</span></div></a><button class="heart" type="button" data-fav="3932890" aria-pressed="false" aria-label="Escape from Tarkov 찜하기">♡</button></li><li><a class="game" href="game/5099290/" data-tip="5099290" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099290/3e685d2a2a8486df03dd001edf581a792597ff5a/header.jpg?t=1798387871" alt="" loading="lazy"><span class="n">#6</span></span>
+    <div class="name"><h3>Dub Night Live</h3><p>긍정 95% · 리뷰 1,582개 · 인기 6위 · 인디, 캐주얼 · 한국어</p></div>
+    <div class="cost"><span class="off">-25%</span><strong>₩2,470</strong><s>₩3,300</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">압도적으로 긍정적 (95%)</span></div></a><button class="heart" type="button" data-fav="5099290" aria-pressed="false" aria-label="Dub Night Live 찜하기">♡</button></li><li><a class="game" href="game/4530370/" data-tip="4530370" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149" alt="" loading="lazy"><span class="n">#7</span></span>
+    <div class="name"><h3>Football Manager 27</h3><p>긍정 82% · 리뷰 4,514개 · 인기 7위 · RPG, 전략, 시뮬레이션 · 한국어</p></div>
+    <div class="cost"><span class="off">-20%</span><strong>₩55,840</strong><s>₩69,800</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">매우 긍정적 (82%)</span></div></a><button class="heart" type="button" data-fav="4530370" aria-pressed="false" aria-label="Football Manager 27 찜하기">♡</button></li><li><a class="game" href="game/1245620/" data-tip="1245620" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043" alt="" loading="lazy"><span class="n">#8</span></span>
+    <div class="name"><h3>ELDEN RING</h3><p>긍정 93% · 리뷰 844,858개 · 인기 8위 · RPG, 액션 · 한국어</p></div>
+    <div class="cost"><span class="off">-35%</span><strong>₩42,120</strong><s>₩64,800</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">매우 긍정적 (93%)</span></div></a><button class="heart" type="button" data-fav="1245620" aria-pressed="false" aria-label="ELDEN RING 찜하기">♡</button></li><li><a class="game" href="game/3564740/" data-tip="3564740" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3564740/6b4d1bbe0546e4cac42edab4633655ef249da534/header_alt_assets_11_koreana.jpg?t=1798207842" alt="" loading="lazy"><span class="n">#9</span></span>
+    <div class="name"><h3>연운</h3><p>긍정 86% · 리뷰 119,947개 · 인기 9위 · RPG, 액션, 어드벤처 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="green">매우 긍정적 (86%)</span></div></a><button class="heart" type="button" data-fav="3564740" aria-pressed="false" aria-label="연운 찜하기">♡</button></li><li><a class="game" href="game/1973530/" data-tip="1973530" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1973530/header.jpg?t=1797596506" alt="" loading="lazy"><span class="n">#10</span></span>
+    <div class="name"><h3>Limbus Company</h3><p>긍정 87% · 리뷰 135,846개 · 인기 10위 · RPG, 전략, 로그라이크 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="green">매우 긍정적 (87%)</span></div></a><button class="heart" type="button" data-fav="1973530" aria-pressed="false" aria-label="Limbus Company 찜하기">♡</button></li><li><a class="game" href="game/1091500/" data-tip="1091500" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/26b96fa9c8af43189cbecbbc329ade29d9c9cf3e/header_koreana.jpg?t=1794474878" alt="" loading="lazy"><span class="n">#11</span></span>
+    <div class="name"><h3>Cyberpunk 2077</h3><p>긍정 87% · 리뷰 920,463개 · 인기 11위 · FPS, RPG, 액션 · 한국어</p></div>
+    <div class="cost"><span class="off">-70%</span><strong>₩19,800</strong><s>₩66,000</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="gold">지금 사기 좋아요</span></div></a><button class="heart" type="button" data-fav="1091500" aria-pressed="false" aria-label="Cyberpunk 2077 찜하기">♡</button></li><li><a class="game" href="game/1086940/" data-tip="1086940" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384" alt="" loading="lazy"><span class="n">#12</span></span>
+    <div class="name"><h3>Baldur&#39;s Gate 3</h3><p>긍정 96% · 리뷰 773,194개 · 인기 12위 · RPG, 전략, 어드벤처 · 한국어</p></div>
+    <div class="cost"><span class="off">-35%</span><strong>₩42,900</strong><s>₩66,000</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">압도적으로 긍정적 (96%)</span></div></a><button class="heart" type="button" data-fav="1086940" aria-pressed="false" aria-label="Baldur&#39;s Gate 3 찜하기">♡</button></li><li><a class="game" href="game/3321460/" data-tip="3321460" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/4a895369007efe7cc9da27a999bbca2427d92bb3/header_koreana.jpg?t=1798107232" alt="" loading="lazy"><span class="n">#13</span></span>
+    <div class="name"><h3>붉은사막 Enhanced</h3><p>긍정 84% · 리뷰 129,785개 · 인기 13위 · RPG, 액션, 어드벤처 · 한국어</p></div>
+    <div class="cost"><span class="off">-20%</span><strong>₩63,840</strong><s>₩79,800</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">매우 긍정적 (84%)</span></div></a><button class="heart" type="button" data-fav="3321460" aria-pressed="false" aria-label="붉은사막 Enhanced 찜하기">♡</button></li><li><a class="game" href="game/1962663/" data-tip="1962663" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962663/c5be0e42beb9bc881855e5d8cbac003576c0ab4c/header.jpg?t=1797361118" alt="" loading="lazy"><span class="n">#14</span></span>
+    <div class="name"><h3>콜 오브 듀티®: 워존</h3><p>긍정 30% · 리뷰 52,172개 · 인기 14위 · FPS, 액션, 어드벤처 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="red">대체로 부정적 (30%)</span></div></a><button class="heart" type="button" data-fav="1962663" aria-pressed="false" aria-label="콜 오브 듀티®: 워존 찜하기">♡</button></li><li><a class="game" href="game/985810/" data-tip="985810" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/985810/2a5619ea67ae5e6e109a270bc6f174f32bd1cf94/header.jpg?t=1795582376" alt="" loading="lazy"><span class="n">#15</span></span>
+    <div class="name"><h3>GrandChase</h3><p>긍정 66% · 리뷰 26,511개 · 인기 15위 · RPG, 액션, 캐주얼 · 한국어</p></div>
+    <div class="cost"><strong>무료 플레이</strong></div>
+    <div class="side"><span class="orange">복합적 (66%)</span></div></a><button class="heart" type="button" data-fav="985810" aria-pressed="false" aria-label="GrandChase 찜하기">♡</button></li><li><a class="game" href="game/1621690/" data-tip="1621690" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1797928645" alt="" loading="lazy"><span class="n">#16</span></span>
+    <div class="name"><h3>Core Keeper</h3><p>긍정 92% · 리뷰 52,242개 · 인기 16위 · 인디, 액션, 어드벤처 · 한국어</p></div>
+    <div class="cost"><span class="off">-40%</span><strong>₩12,900</strong><s>₩21,500</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="green">매우 긍정적 (92%)</span></div></a><button class="heart" type="button" data-fav="1621690" aria-pressed="false" aria-label="Core Keeper 찜하기">♡</button></li><li><a class="game" href="game/1174180/" data-tip="1174180" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961" alt="" loading="lazy"><span class="n">#17</span></span>
+    <div class="name"><h3>Red Dead Redemption 2</h3><p>긍정 92% · 리뷰 900,428개 · 인기 17위 · FPS, 액션, 어드벤처 · 한국어</p></div>
+    <div class="cost"><span class="off">-75%</span><strong>₩18,250</strong><s>₩73,000</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="gold">지금 사기 좋아요</span></div></a><button class="heart" type="button" data-fav="1174180" aria-pressed="false" aria-label="Red Dead Redemption 2 찜하기">♡</button></li><li><a class="game" href="game/4150720/" data-tip="4150720" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596" alt="" loading="lazy"><span class="n">#18</span></span>
+    <div class="name"><h3>PUKEY GODDESS SHOT TRICK</h3><p>긍정 95% · 리뷰 60,141개 · 인기 18위 · 공포, 로그라이크, 인디 · 한국어</p></div>
+    <div class="cost"><strong>₩5,600</strong></div>
+    <div class="side"><span class="green">압도적으로 긍정적 (95%)</span></div></a><button class="heart" type="button" data-fav="4150720" aria-pressed="false" aria-label="PUKEY GODDESS SHOT TRICK 찜하기">♡</button></li><li><a class="game" href="game/4004820/" data-tip="4004820" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/575425a9ac423c5ed45be5018cbef6e937ec3aa7/header.jpg?t=1797905992" alt="" loading="lazy"><span class="n">#19</span></span>
+    <div class="name"><h3>프리스타일 풋볼 2</h3><p>긍정 71% · 리뷰 1,085개 · 인기 19위 · 액션 · 한국어</p></div>
+    <div class="cost"><strong>₩39,000</strong></div>
+    <div class="side"><span class="green">대체로 긍정적 (71%)</span></div></a><button class="heart" type="button" data-fav="4004820" aria-pressed="false" aria-label="프리스타일 풋볼 2 찜하기">♡</button></li><li><a class="game" href="game/2868840/" data-tip="2868840" ><span class="pic"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977" alt="" loading="lazy"><span class="n">#20</span></span>
+    <div class="name"><h3>Slay the Spire 2</h3><p>긍정 66% · 리뷰 220,172개 · 인기 20위 · 전략, 로그라이크, 인디 · 한국어</p></div>
+    <div class="cost"><span class="off">-20%</span><strong>₩21,600</strong><s>₩27,000</s></div>
+    <div class="side"><span class="left">1월 5일까지</span><span class="orange">복합적 (66%)</span></div></a><button class="heart" type="button" data-fav="2868840" aria-pressed="false" aria-label="Slay the Spire 2 찜하기">♡</button></li><!--/미리:list--></ol>
     <p id="empty" class="empty" hidden></p>
     <div id="pages" class="pages" role="navigation" aria-label="게임 목록 쪽 번호" hidden></div>
   </section>
 
-  <section id="calendar" class="box"><h2><img class="ico" src="images/icons/calendar.webp" alt="">스팀 세일 일정</h2><p id="next" class="sub"></p><ul id="seasons" class="seasons"></ul></section>
+  <section id="calendar" class="box"><h2><img class="ico" src="images/icons/calendar.webp" alt="">스팀 세일 일정</h2><p id="next" class="sub"></p><ul id="seasons" class="seasons"><!--미리:seasons--><li><div><h3>스팀 겨울 할인</h3><p class="sub">2026년 12월 18일부터 2027년 1월 5일까지</p></div></li><li><div><h3>스팀 봄 할인</h3><p class="sub">2027년 3월 19일부터 2027년 3월 26일까지</p></div></li><li><div><h3>스팀 여름 할인</h3><p class="sub">2027년 6월 25일부터 2027년 7월 9일까지</p></div></li><!--/미리:seasons--></ul></section>
 </main>
 <footer><div class="wrap">
   <p><a href="game/">스팀 인기 게임</a></p>

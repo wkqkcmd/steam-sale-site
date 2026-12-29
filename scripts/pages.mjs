@@ -3,7 +3,7 @@
 // 한 번 만든 페이지는 인기 순위에서 밀려나도 계속 새로 쓴다. 검색 결과에서 눌렀을 때 없는 페이지가 되지 않게 한다.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { decode, aboutFile, historyFile } from '../format.mjs';
-import { PAGES, cash, esc, fullDate, page, prepare, steam } from '../common.js';
+import { PAGES, cash, date, esc, fullDate, item, locked, num, page, prepare, steam } from '../common.js';
 import { answer, records, summary, toHistory } from '../detail.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -32,6 +32,7 @@ const book = async (name) => {
   if (!books.has(name)) books.set(name, await json(name, {}));
   return books.get(name);
 };
+const SHARE = `${SITE}images/share.jpg`; // 주소를 공유할 때 나오는 그림
 const address = (game) => `${SITE}game/${game.appid}/`;
 const data = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // <script> 안에 넣어도 안전하게
 const label = (g) => (g.free ? '무료' : `${g.sale ? `-${g.discount}% ` : ''}${cash(g.price)}`);
@@ -57,9 +58,9 @@ const shell = ({ title, description, url, picture, extra = '', body, script = 'g
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${url}">${picture ? `
-<meta property="og:image" content="${esc(picture)}">
-<meta name="twitter:card" content="summary_large_image">` : ''}
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${esc(picture || SHARE)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +131,37 @@ await save('game/index.html', shell({
   body: { base: '../', html: `  <section class="box others"><h1 class="title">스팀 인기 게임</h1><p class="sub">인기순 ${top.length}개 (${fullDate(updated)} 확인)</p>${rowsOf(top)}</section>` },
   script: 'theme.js',
 }));
+
+// 홈은 화면을 자바스크립트로 그린다. 자바스크립트를 돌리지 않는 로봇도 읽도록 index.html의 <!--미리:이름--> 자리에 같은 내용을 넣어 둔다
+const all = rows.map((row) => prepare(decode(row)));
+const known = new Map(all.map((g) => [g.appid, g]));
+const ranking = (await json('ranking', { games: [] })).games;
+let home = await read('index.html');
+const fill = (name, html) => {
+  const spot = new RegExp(`(<!--미리:${name}-->)[^]*?(<!--/미리:${name}-->)`);
+  if (!spot.test(home)) throw new Error(`index.html에 ${name} 자리가 없어요`);
+  home = home.replace(spot, (_, open, close) => open + html + close);
+};
+const homeTitle = home.match(/<title>(.*?)<\/title>/)[1];
+const homeText = home.match(/<meta name="description" content="(.*?)">/)[1];
+fill('head', `
+<link rel="canonical" href="${SITE}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스팀 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="${homeTitle}">
+<meta property="og:description" content="${homeText}">
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="${SHARE}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${data({ '@context': 'https://schema.org', '@type': 'WebSite', name: '스팀 레이더', alternateName: 'STEAM RADAR', url: SITE, inLanguage: 'ko', description: homeText })}</script>
+`);
+const cards = await json('cards', {});
+fill('top', ranking.slice(0, 5).map((g, i) => (known.has(g.appid) ? item({ ...known.get(g.appid), peak: g.peak }, i + 1, false, true) : locked(g, i, cards[g.appid]?.[0]))).join(''));
+fill('list', top.slice(0, 20).map((g, i) => item({ ...g, peak: peaks.get(g.appid) }, i + 1, true, true)).join(''));
+fill('count', `게임 ${num(all.length)}개 (할인 중 ${num(all.filter((g) => g.sale).length)}개)`);
+fill('seasons', seasons.filter((s) => Date.parse(s.end) > Date.now()).map((s) => `<li><div><h3>스팀 ${esc(s.name)}</h3><p class="sub">${fullDate(s.start)}부터 ${fullDate(s.end)}까지</p></div></li>`).join(''));
+await save('index.html', home);
 
 // 날짜는 가격이 실제로 바뀐 날만 적는다
 const day = updated && new Date(Date.parse(updated) + 9 * 3600e3).toISOString().slice(0, 10);
