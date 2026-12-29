@@ -1,5 +1,5 @@
-:root { --page: #E9EDF3; --bg: #F7F9FC; --box: #FFFFFF; --soft: #F3F6FB; --line: #E1E7EF; --text: #111827; --dim: #5B6779; --blue: #2563EB; --on-blue: #FFFFFF; --pick: #E1ECFE; --pick-text: #1D4FBF; --green: #0F7F4D; --off: #17834F; --off-text: #FFFFFF; --gold: #FFF0C2; --gold-text: #7A5200; --orange: #96590A; --red: #C62F26; --tile1: #EEF4FF; --tile2: #E8F8F0; color-scheme: light; }
-[data-theme=dark] { --page: #070C13; --bg: #0C131D; --box: #152130; --soft: #1C2B3D; --line: #2A3C52; --text: #EEF4FA; --dim: #A3B4C7; --blue: #45B9FF; --on-blue: #06131F; --pick: #1B4568; --pick-text: #BFE4FF; --green: #43DB9A; --off: #123B2F; --off-text: #5DE8AC; --gold: #46380F; --gold-text: #FFD675; --orange: #FFBC5E; --red: #FF8078; --tile1: #1A2E47; --tile2: #143A30; color-scheme: dark; }
+:root { --page: #E9EDF3; --bg: #F7F9FC; --box: #FFFFFF; --soft: #F3F6FB; --line: #E1E7EF; --text: #111827; --dim: #5B6779; --blue: #2563EB; --on-blue: #FFFFFF; --pick: #E1ECFE; --pick-text: #1D4FBF; --green: #0F7F4D; --off: #17834F; --off-text: #FFFFFF; --gold: #FFF0C2; --gold-text: #7A5200; --orange: #96590A; --red: #C62F26; --tile1: #EEF4FF; color-scheme: light; }
+[data-theme=dark] { --page: #070C13; --bg: #0C131D; --box: #152130; --soft: #1C2B3D; --line: #2A3C52; --text: #EEF4FA; --dim: #A3B4C7; --blue: #45B9FF; --on-blue: #06131F; --pick: #1B4568; --pick-text: #BFE4FF; --green: #43DB9A; --off: #123B2F; --off-text: #5DE8AC; --gold: #46380F; --gold-text: #FFD675; --orange: #FFBC5E; --red: #FF8078; --tile1: #1A2E47; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.5 'IBM Plex Sans KR', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
@@ -31,9 +31,8 @@ s { color: var(--dim); font-weight: 400; font-size: 12px; white-space: nowrap; }
 .found button { width: 100%; min-height: 38px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--blue); font-weight: 700; } .found :is(a, button):hover, .found [aria-selected=true] { background: var(--pick); } .found p { padding: 12px; color: var(--dim); }
 .online { margin-left: auto; padding: 4px 12px; border-radius: 14px; background: var(--pick); font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .online svg { width: 15px; margin-right: 6px; vertical-align: -1px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
-.money { padding: 5px 12px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; white-space: nowrap; }
 .icon { flex: none; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--box); font-size: 16px; }
-.online[hidden] + .money, .back { margin-left: auto; }
+.online[hidden] + .icon, .back { margin-left: auto; }
 nav { display: flex; align-items: stretch; gap: 24px; padding: 0 24px; background: var(--box); border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 nav button, nav a { flex: none; padding: 0; line-height: 36px; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 500; white-space: nowrap; }
 nav :is(button, a):hover, nav [aria-pressed=true] { color: var(--blue); } nav [aria-pressed=true] { border-color: var(--blue); }
@@ -41,10 +40,10 @@ nav p { margin-left: auto; align-self: center; font-size: 12px; color: var(--dim
 
 /* 첫 화면 두 칸 */
 main { padding: 17px; display: flex; flex-direction: column; gap: 17px; } main > *, #panel, #new { scroll-margin-top: 12px; }
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; } .stack { display: flex; flex-direction: column; gap: 17px; min-width: 0; } .stack > :last-child { flex: 1; }
-:is(#trend, #top) h2 small { font-size: 12px; font-weight: 400; color: var(--dim); }
+.split { display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); gap: 17px; } #season[hidden] + #new { grid-column: 1 / -1; }
+#top h2 small { font-size: 12px; font-weight: 400; color: var(--dim); }
 #season small { font-size: 14px; font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
-.banner { position: relative; margin-top: 10px; padding: 11px 16px 26px; border-radius: 10px; overflow: hidden; isolation: isolate; } .scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.banner { position: relative; margin-top: 10px; padding: 11px 32px 36px; border-radius: 10px; overflow: hidden; isolation: isolate; } .scene { position: absolute; inset: 0; z-index: -1; height: 100%; aspect-ratio: auto; object-position: bottom; border-radius: 0; }
 #season-note { display: inline-block; padding: 1px 10px; border-radius: 11px; background: #22384CD9; color: #fff; font-size: 12px; }
 #season-games { margin-top: 7px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 #season-games a { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px #0005; } #season-games a:first-child { box-shadow: 0 0 0 2px #FFE58A, 0 2px 8px #0006; } #season-games a:hover { box-shadow: 0 0 0 2px #fff; }
@@ -67,10 +66,7 @@ main { padding: 17px; display: flex; flex-direction: column; gap: 17px; } main >
 .full .game { grid-template-columns: 176px minmax(0, 1fr) 220px 200px; gap: 14px; padding-block: 10px; } .full .game h3 { font-size: 15px; } .full .side { font-size: 13px; } .full .cost strong { font-size: 16px; }
 .heart { flex: none; width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 19px; color: var(--dim); } .heart[aria-pressed=true] { color: var(--red); }
 
-/* 동향, 가격 추적, 신작 */
-.tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.tiles div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; padding: 9px 12px; border-radius: 9px; background: var(--tile1); } .tiles div:nth-child(3) { background: var(--tile2); }
-.tiles svg { width: 14px; fill: var(--blue); } .tiles div:nth-child(3) svg { fill: var(--green); } .tiles p { flex: 1 0 calc(100% - 20px); font-size: 12px; } .tiles strong { font-size: 20px; line-height: 1.4; white-space: nowrap; } .tiles span { font-size: 11px; font-weight: 700; }
+/* 가격 추적, 신작 */
 .tracker .who { margin-top: 10px; display: flex; align-items: flex-start; gap: 10px; } .who > img { flex: none; width: 45px; aspect-ratio: 45 / 60; } .who > div:nth-child(2) { flex: 1; min-width: 0; } .who h3 { font-size: 15px; } .who > div > p { font-size: 12px; color: var(--dim); }
 .tags { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; } .tags span { padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 12px; }
 .tracker .cells { flex: none; display: flex; gap: 16px; padding-left: 16px; border-left: 1px solid var(--line); } .cells p { font-size: 12px; } .tracker .cells strong { font-size: 18px; line-height: 1.35; white-space: nowrap; }
@@ -94,7 +90,7 @@ main { padding: 17px; display: flex; flex-direction: column; gap: 17px; } main >
 #board { display: flex; flex-direction: column; gap: 11px; } #board h2 + .sub { margin-top: -8px; } .filters { display: flex; flex-direction: column; gap: 9px; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: 54px 1fr; } legend { float: left; padding: 0; line-height: 30px; color: var(--dim); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; } #count { font-weight: 700; } .text { min-height: 36px; padding: 0; border: 0; background: none; color: var(--dim); text-decoration: underline; } .empty { padding: 28px 0; font-size: 16px; }
-.pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; } .pages button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-variant-numeric: tabular-nums; } .pages span { color: var(--dim); }
+.pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; } .pages button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-variant-numeric: tabular-nums; }
 .pages button:hover:enabled { border-color: var(--blue); } .pages [aria-current] { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 700; } .pages :disabled { opacity: .4; cursor: default; } #count { scroll-margin-top: 12px; }
 .seasons { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .seasons li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; align-content: center; }
 .seasons .dday { font-size: 20px; font-weight: 700; } .seasons .live { background: var(--tile1); } .seasons .live .dday { color: var(--blue); } .bar { width: 100%; margin-top: 6px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .bar div { height: 100%; background: var(--blue); }
@@ -109,6 +105,8 @@ footer { padding: 18px 17px; border-top: 1px solid var(--line); color: var(--dim
 .line .cursor { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--dim); } .line .point { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px var(--soft); }
 table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); overflow-wrap: normal; } thead th { color: var(--dim); } th:first-child { padding-left: 0; } th:last-child, td:last-child { padding-right: 0; font-weight: 700; } th:nth-child(n+3), td:nth-child(n+3) { text-align: right; white-space: nowrap; }
 
+/* 신작은 옆의 시즌 세일과 같은 높이로, 그림을 위에 두고 남는 자리를 채운다 */
+@media (min-width: 701px) { :is(#new, #panel, #tracker) { display: flex; flex-direction: column; } #new .cards, #tracker, .steps { flex: 1; } .steps { height: auto; min-height: 128px; } .cards a { flex-direction: column; align-items: stretch; gap: 0; } .cards img { flex: 1 1 0; width: 100%; height: 0; min-height: 56px; } .cards a > div { padding: 4px 8px 5px; } }
 /* TOP 5는 그림을 크게 두고 가격과 평가를 오른쪽에 위아래로 놓는다 */
 @media (min-width: 701px) { #top .game { grid-template-columns: 128px minmax(0, 1fr) auto; gap: 0 12px; } #top .game > :is(.pic, .name) { grid-row: span 2; } #top .game > :is(.cost, .side) { grid-column: 3; justify-content: flex-end; } }
 @media (max-width: 1230px) { .app { margin: 0 auto; border-radius: 0; } }
@@ -116,40 +114,37 @@ table { width: 100%; border-collapse: collapse; } th, td { padding: 8px 6px; tex
 /* 보통 크기 창: 첫 화면의 두 칸이 창 높이에 맞게 늘고 준다 */
 @media (min-width: 701px) and (max-height: 900px), (min-width: 701px) and (max-width: 1080px) {
   .app { margin-block: 0; border-radius: 0; } .top { height: 52px; padding-block: 0; } .find, .icon { height: 34px; } .icon { width: 34px; } nav :is(button, a) { line-height: 32px; }
-  main { padding: 10px; gap: 10px; } .stack, .split { gap: 10px; } .split .box { padding: 9px 12px; } .split h2 { font-size: 15px; }
+  main { padding: 10px; gap: 10px; } .split { gap: 10px; } .split .box { padding: 9px 12px; } .split h2 { font-size: 15px; }
   .split { min-height: min(calc(100vh - 108px), 760px); }
-  .banner { margin-top: 5px; padding: 7px 12px 14px; } #season-games { margin-top: 5px; gap: 9px; } #season-games img { aspect-ratio: auto; height: clamp(66px, 11vh, 92px); } #season-games p { height: 23px; }
-  #top, #top-list, #panel, #tracker { display: flex; flex-direction: column; } #top-list, #tracker, .stack > #panel { flex: 1; } .stack > #new { flex: none; }
+  .banner { margin-top: 5px; padding: 7px 32px 30px; } #season-games { margin-top: 5px; gap: 9px; } #season-games img { aspect-ratio: auto; height: clamp(66px, 11vh, 92px); } #season-games p { height: 23px; }
+  #top, #top-list, #panel, #tracker { display: flex; flex-direction: column; } #top-list, #tracker { flex: 1; }
   #top .chips { margin: 5px 0 2px; gap: 5px; } #top .chips button { min-height: 26px; padding: 0 10px; font-size: 12px; }
   #top-list li { flex: 1; } #top .game { min-height: 40px; padding-block: 2px; line-height: 1.35; }
-  .tiles, .cards { margin-top: 6px; gap: 9px; } .tiles div { padding: 5px 10px; } .tiles strong { font-size: 18px; line-height: 1.3; }
+  .cards { margin-top: 6px; gap: 9px; }
   .tracker .who { margin-top: 6px; } .split .tags { margin-top: 3px; height: 21px; overflow: hidden; }
   .steps { flex: 1; min-height: 58px; height: auto; margin-top: 12px; } .when { min-height: 23px; padding-top: 3px; } .foot { margin-top: 2px; padding-top: 5px; }
-  .cards img { min-height: 58px; } .cards a > div { padding-block: 2px; line-height: 1.4; }
+  .cards a > div { line-height: 1.4; }
 }
 @media (min-width: 701px) and (max-width: 1080px) {
-  nav { gap: 16px; padding-inline: 14px; } #season small { font-size: 12px; } #season-games { gap: 6px; } #season-games p { gap: 3px; font-size: 12px; } #season-games .off { padding: 0 3px; font-size: 11px; }
+  nav { gap: 16px; padding-inline: 14px; } #season small { font-size: 12px; } .banner { padding-inline: 12px; } #season-games { gap: 6px; } #season-games p { gap: 3px; font-size: 12px; } #season-games .off { padding: 0 3px; font-size: 11px; }
   #top .game { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 0 8px; padding-inline: 2px; } #top .game .cost s { display: none; }
-  .tracker .cells { gap: 10px; padding-left: 10px; } .tracker .cells strong { font-size: 15px; } .cards { gap: 6px; } .cards a { gap: 6px; } .cards img { width: 40px; } .tiles { gap: 6px; } .tiles div { padding: 5px 8px; } .tiles svg { display: none; } .tiles strong { font-size: 16px; }
+  .tracker .cells { gap: 10px; padding-left: 10px; } .tracker .cells strong { font-size: 15px; } .cards { gap: 6px; }
 }
 @media (min-width: 701px) and (max-width: 880px) { .app { zoom: .85; } .split { min-height: min(calc(100vh / .85 - 108px), 760px); } }
 @media (max-width: 700px) {
-  .split { grid-template-columns: minmax(0, 1fr); } .found { width: 100%; } .top { flex-wrap: wrap; } .logo { margin-right: auto; } .find { order: 5; flex: 1 0 100%; height: 42px; } .money { display: none; } .online { display: none; }
-  /* 스팀 동향을 맨 위로 올려 인기 순위 바로 밑에 가격 추적이 오게 한다 */
-  .stack { display: contents; } #trend { order: -1; }
+  .split { grid-template: none / minmax(0, 1fr); } .found { width: 100%; } .top { flex-wrap: wrap; } .logo { margin-right: auto; } .find { order: 5; flex: 1 0 100%; height: 42px; } .online { display: none; }
   main { padding: 12px; gap: 12px; } .split { gap: 12px; } .box { padding: 14px 12px; } nav { padding: 0 14px; } nav :is(button, a) { line-height: 42px; }
-  .chips label, .chips button { min-height: 36px; } .pages { gap: 3px; } .pages button { min-width: 32px; height: 40px; padding: 0 2px; font-size: 13px; }
+  .chips label, .chips button { min-height: 36px; } .pages { flex-wrap: nowrap; gap: 3px; } .pages button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 40px; padding: 0; font-size: 13px; } .pages .no { flex: 1 0 auto; white-space: nowrap; }
   .filters .chips { gap: 6px; } .filters .chips :is(label, button) { padding: 0 10px; }
   #top .chips { gap: 5px 4px; } #top .chips button { padding: 0 7px; font-size: 12px; }
   .find input { font-size: 16px; } /* 16px보다 작으면 아이폰이 화면을 확대한다 */
   .back { line-height: 40px; } .foot a { display: inline-block; margin: 0 14px 0 0; line-height: 36px; font-size: 13px; }
   fieldset { display: block; } legend { float: none; }
-  #season small { display: block; } #season-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } #season-games img { aspect-ratio: 460 / 215; } .banner { padding-inline: 12px; }
+  #season small { display: block; } #season-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } #season-games img { aspect-ratio: 460 / 215; } .banner { padding: 11px 12px 52px; }
   /* 게임 한 줄: 왼쪽에 그림(순위는 그림 위), 오른쪽에 이름, 가격, 평가를 차례로 */
   .game, .full .game { grid-template-columns: 36vw minmax(0, 1fr); gap: 3px 12px; align-items: start; padding: 11px 2px; } .game > .pic { grid-area: 1 / 1 / span 3; } .game > :is(.name, .cost, .side) { grid-column: 2; } .game .side, .full .side { justify-content: flex-start; font-size: 12px; text-align: left; } .game .side:empty { display: none; } .full .cost { gap: 0 4px; } .full .cost strong { font-size: 15px; }
   .full li { position: relative; } .full .heart { position: absolute; top: 2px; right: -8px; } .full .game h3 { padding-right: 30px; }
   #top .game h3 { white-space: normal; }
-  .tiles { gap: 8px; } .tiles div { padding: 8px; align-content: flex-start; } .tiles svg { display: none; } .tiles strong { font-size: 16px; }
   .tracker .who { flex-wrap: wrap; } .tracker .cells { flex: 1 0 100%; justify-content: space-between; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); } .cards, .seasons { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

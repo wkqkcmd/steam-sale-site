@@ -1,5 +1,5 @@
 import { GENRE_NAMES, decode } from './format.mjs';
-import { $, cash, date, dday, daysLeft, esc, favs, heart, hour, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
+import { $, NOT_FOUND, cash, date, dday, daysLeft, esc, favs, heart, hour, image, korea, link, load, mood, now, num, page, prepare, setupFavs, setupTheme, won } from './common.js';
 import { showLocked, showTracker } from './detail.js';
 import { setupHover } from './hover.js';
 import { setupSearch } from './search.js';
@@ -82,16 +82,16 @@ function drawTop() {
   for (const b of $('top-sorts').children) b.setAttribute('aria-pressed', b.value === topSort);
 }
 
-// 처음, 끝, 지금 쪽의 앞뒤만 보여 주고 사이는 …로 줄인다
+// « 처음, ‹ 이전, 지금 쪽 둘레의 번호, › 다음, » 끝
 function drawPages(last) {
-  const from = Math.max(2, Math.min(pageNo - 1, last - 3));
-  const to = Math.min(last - 1, Math.max(pageNo + 1, 5));
-  const button = (n, label = num(n), attrs = `aria-label="${num(n)}쪽"`) => `<button type="button" value="${n}" ${attrs}${n === pageNo ? ' aria-current="page"' : ''}>${label}</button>`;
-  const step = (n, label, name) => `<button type="button" value="${n}" aria-label="${name}"${n < 1 || n > last ? ' disabled' : ''}>${label}</button>`;
-  const middle = [];
-  for (let n = from; n <= to; n++) middle.push(button(n));
+  const size = pageNo > 990 ? 3 : 5; // 네 자리 번호는 휴대폰에서 한 줄에 들어가게 줄인다
+  const from = Math.max(1, Math.min(pageNo - (size - 1) / 2, last - size + 1));
+  const step = (n, sign, name, off) => `<button type="button" value="${n}" aria-label="${name}" title="${name}"${off ? ' disabled' : ''}>${sign}</button>`;
+  let numbers = '';
+  for (let n = from; n < from + size && n <= last; n++) numbers += `<button class="no" type="button" value="${n}" aria-label="${num(n)}쪽"${n === pageNo ? ' aria-current="page"' : ''}>${num(n)}</button>`;
+  const [start, end] = [pageNo === 1, pageNo === last];
   $('pages').hidden = last < 2;
-  $('pages').innerHTML = last < 2 ? '' : [step(pageNo - 1, '‹', '이전 쪽'), button(1), from > 2 ? '<span>…</span>' : '', ...middle, to < last - 1 ? '<span>…</span>' : '', button(last), step(pageNo + 1, '›', '다음 쪽')].join('');
+  $('pages').innerHTML = last < 2 ? '' : step(1, '«', '처음 쪽', start) + step(pageNo - 1, '‹', '이전 쪽', start) + numbers + step(pageNo + 1, '›', '다음 쪽', end) + step(last, '»', `마지막 쪽 (${num(last)}쪽)`, end);
 }
 
 function draw() {
@@ -115,7 +115,7 @@ function draw() {
   drawPages(last);
   $('empty').hidden = shown.length > 0;
   $('empty').textContent = state.fav && !favs.size ? '아직 찜한 게임이 없어요. 게임 옆의 ♡를 눌러 보세요.'
-    : state.text ? '찾는 게임이 없어요. 영어 이름으로도 검색해 보세요. 리뷰가 100개보다 적은 게임은 나오지 않아요.' : '조건에 맞는 게임이 없어요. 체크를 하나 풀어 보세요.';
+    : state.text ? NOT_FOUND : '조건에 맞는 게임이 없어요. 체크를 하나 풀어 보세요.';
   $('fav-count').textContent = favs.size || '';
 }
 
@@ -184,37 +184,34 @@ function setup() {
 /* ---------- 위쪽 요약, 신작, 순위, 일정 ---------- */
 const open = (game, inner, attrs = '') => (games.some((g) => g.appid === game.appid) ? `<a ${attrs} href="${page(game)}" data-id="${game.appid}" data-tip="${game.appid}">${inner}</a>` : link(game, inner, `${attrs} data-tip="${game.appid}"`));
 
-const ICONS = {
-  people: '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M7 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-7 7c0-7 14-7 14 0ZM14 8a3 3 0 1 0-1-5.8c1.300 1.500 1.300 3.700 0 5.500Zm1.500 7H20c0-4.500-3.500-5.800-6-5.300 1.200 1.300 1.500 3 1.500 5.300Z"/></svg>',
-  tag: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1h7a1 1 0 0 1 1 1v7l-8 8-8-8Zm4.500 5.500a1.700 1.700 0 1 0-2.400-2.400 1.700 1.700 0 0 0 2.400 2.400Z"/></svg>',
-};
-function drawHeadline(online, data) {
-  const tile = (icon, label, value, note = '') => `<div>${icon}<p>${label}</p><strong>${value}</strong>${note}</div>`;
-  const change = online?.change;
-  const trend = change == null ? '' : `<span title="어제 같은 시각과 비교" class="${change >= 0 ? 'green' : 'red'}">${change >= 0 ? '+' : ''}${change}% ${change >= 0 ? '상승' : '하락'}</span>`;
-  $('tiles').innerHTML = [
-    online && tile(ICONS.people, '스팀 동시접속자:', `${(online.now / 1e6).toFixed(1)}M명`, trend),
-    data.sale && tile(ICONS.tag, '할인 중인 게임:', `${num(data.sale)}개`),
-    data.free && tile(ICONS.tag, '무료 게임:', `${num(data.free)}개`),
-  ].filter(Boolean).join('');
-  if (online) {
-    $('online').innerHTML = `<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 8h4l3-6 4 11 3-7 1 2h3"/></svg>스팀 동접: ${num(online.now)}명`;
-    $('online').hidden = false;
-  }
+function drawOnline(online) {
+  if (!online) return;
+  $('online').innerHTML = `<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 8h4l3-6 4 11 3-7 1 2h3"/></svg>스팀 동접: ${num(online.now)}명`;
+  $('online').hidden = false;
 }
+
+// 할인이 시작하는 달로 계절을 고른다. 그림은 images/ 폴더에 있다
+const SEASONS = [['winter', '❄️'], ['spring', '🌸'], ['summer', '🏖️'], ['autumn', '🍁']];
+const seasonOf = (time) => SEASONS[Math.floor(((korea(time).getUTCMonth() + 1) % 12) / 3)];
 
 function drawSeason() {
   const live = seasons.find((s) => Date.parse(s.start) <= now && now < Date.parse(s.end));
   const next = seasons.filter((s) => Date.parse(s.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
   const season = live ?? next;
-  // 많이 하는 게임 중 할인 중인 것부터, 모자라면 인기순으로 채운다
-  const sales = games.filter((g) => g.sale && !g.bad && !g.few && (g.place || g.popular)).sort((a, b) => (a.place ?? 1e6 + a.popular) - (b.place ?? 1e6 + b.popular)).slice(0, 4);
-  if (sales.length) pick(sales[0]);
-  if (!season) return;
-  $('season-title').innerHTML = `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ❄️ <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`;
-  $('season-note').textContent = '지금 많이 하는 할인 게임';
-  $('season-games').innerHTML = sales.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p><b class="off">-${g.discount}%</b>${won(g)}</p>`)).join('');
+  // 많이 하는 게임 중 할인 중인 것부터. 할인하는 게임이 하나도 없으면 많이 하는 게임을 보여 준다
+  const hot = games.filter((g) => !g.bad && !g.few && (g.place || g.popular)).sort((a, b) => (a.place ?? 1e6 + a.popular) - (b.place ?? 1e6 + b.popular));
+  const sales = hot.filter((g) => g.sale);
+  const picks = (sales.length ? sales : hot).slice(0, 4);
+  if (picks.length) pick(picks[0]);
+  const [name, icon] = seasonOf(season ? season.start : now);
+  $('scene').src = `images/${name}.webp`;
+  $('season-title').innerHTML = season
+    ? `스팀 ${esc(season.name)} ${live ? '진행 중!' : '예정'} ${icon} <small>(${live ? '종료' : '시작'}까지 <span id="clock"></span>)</small>`
+    : `오늘의 스팀 ${sales.length ? '할인' : '인기 게임'} ${icon}`;
+  $('season-note').textContent = sales.length ? '인기 할인 게임' : '인기 게임';
+  $('season-games').innerHTML = picks.map((g) => open(g, `${image(g)}<span class="hide">${esc(g.name)}</span><p>${g.sale ? `<b class="off">-${g.discount}%</b>` : ''}${won(g)}</p>`)).join('');
   $('season').hidden = false;
+  if (!season) return;
   const goal = Date.parse(live ? season.end : season.start);
   const two = (n) => String(n).padStart(2, '0');
   const tick = () => {
@@ -266,8 +263,8 @@ async function main() {
   const two = (n) => String(n).padStart(2, '0');
   $('updated').textContent = `최근 업데이트: ${at.getUTCFullYear()}.${two(at.getUTCMonth() + 1)}.${two(at.getUTCDate())} ${two(at.getUTCHours())}:${two(at.getUTCMinutes())} • 하루 1번 자동 갱신`;
   document.querySelector('nav button').setAttribute('aria-pressed', true);
-  drawHeadline(ranks.online, data);
-  if (ranks.updated) $('trend-time').textContent = $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
+  drawOnline(ranks.online);
+  if (ranks.updated) $('top-time').textContent = `(${date(ranks.updated)} ${hour(ranks.updated)} 기준)`;
   drawSeason();
   drawTop();
   drawNew(latest);
