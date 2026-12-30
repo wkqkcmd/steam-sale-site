@@ -132,7 +132,7 @@ export async function showTracker(box, game, seasons, [cover, maker] = []) {
 // 순위에는 있지만 살 수 없어서 가격 정보가 없는 게임
 export function showLocked(box, game, [cover, maker] = []) {
   box.dataset.id = game.appid;
-  box.innerHTML = `<div class="who">${image({ image: game.image || cover })}<div><h3>${esc(game.name)}</h3>${maker ? `<p>${esc(maker)}</p>` : ''}<p>최고 ${num(game.peak)}명 동시접속</p></div></div>
+  box.innerHTML = `<div class="who">${image({ image: game.image || cover })}<div><h3>${esc(game.name)}</h3>${maker ? `<p>${esc(maker)}</p>` : ''}<p>최고 ${num(game.peak)}명 동시 접속</p></div></div>
     <p class="locked">가격 정보 없음</p>
     <div class="go">${link(game, '스팀에서 보기', 'class="steam"')}</div>`;
 }

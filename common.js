@@ -75,12 +75,38 @@ export async function load(name) {
   return res.json();
 }
 
+// 쪽 번호. « 처음, ‹ 이전, 지금 쪽 둘레의 번호, › 다음, » 끝
+export function pageButtons(now, last) {
+  const size = now > 990 ? 3 : 5; // 네 자리 번호는 휴대폰에서 한 줄에 들어가게 줄인다
+  const from = Math.max(1, Math.min(now - (size - 1) / 2, last - size + 1));
+  const step = (n, sign, name, off) => `<button type="button" value="${n}" aria-label="${name}" title="${name}"${off ? ' disabled' : ''}>${sign}</button>`;
+  let numbers = '';
+  for (let n = from; n < from + size && n <= last; n++) numbers += `<button class="no" type="button" value="${n}" aria-label="${num(n)}쪽"${n === now ? ' aria-current="page"' : ''}>${num(n)}</button>`;
+  const [start, end] = [now === 1, now === last];
+  return step(1, '«', '처음 쪽', start) + step(now - 1, '‹', '이전 쪽', start) + numbers + step(now + 1, '›', '다음 쪽', end) + step(last, '»', `마지막 쪽 (${num(last)}쪽)`, end);
+}
+
 /* ---------- 화면 밝기와 찜 목록: 이 기기에만 저장한다 ---------- */
-const store = {
+export const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* 저장이 막힌 브라우저 */ } },
 };
+// 화면을 내리면 오른쪽 아래에 맨 위로 가는 버튼이 나온다 (2026-12-30 사용자 요청)
+function setupUp() {
+  const up = document.createElement('button');
+  up.id = 'up';
+  up.type = 'button';
+  up.hidden = true;
+  up.setAttribute('aria-label', '맨 위로');
+  up.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg>';
+  up.addEventListener('click', () => { scrollTo(0, 0); document.querySelector('.logo')?.focus({ preventScroll: true }); });
+  document.body.append(up);
+  const show = () => { up.hidden = scrollY < 500; };
+  addEventListener('scroll', show, { passive: true });
+  show();
+}
 export function setupTheme() {
+  setupUp();
   const root = document.documentElement;
   const label = () => {
     const dark = root.dataset.theme === 'dark';
@@ -114,18 +140,19 @@ export function setupFavs(onChange = () => {}) {
 
 /* ---------- 게임 목록의 한 줄 ---------- */
 // 위쪽 TOP 5와 아래 전체 목록이 같은 줄 모양을 쓴다
+// n이 없으면 번호를 쓰지 않는다. note: 평가 앞에 더 넣을 뱃지
 // still: 미리 만들어 두는 홈 화면. 날마다 달라지는 D-day 대신 날짜를 쓴다
-export function item(game, n, full, still = false) {
-  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
+export function item(game, n, full, still = false, note = '') {
+  const crowd = game.peak ? `최고 ${num(game.peak)}명 동시 접속` : `긍정 ${game.positive}% · 리뷰 ${num(game.reviews)}개`;
   const about = full ? `<div class="badges">${facts(game)}${[...game.genres.slice(0, 3), game.korean ? '한국어' : '한국어 없음'].map((t) => badge('tag', t)).join('')}</div>` : `<p>${crowd}</p>`;
   // 전체 목록은 왼쪽 뱃지에 긍정 비율이 있어서 평가 이름만 쓴다
   const feel = full ? (game.few ? '' : badge(tone(game), mood(game))) : `<span class="${{ good: 'green', soso: 'orange', bad: 'red' }[tone(game)] || 'dim'}">${mood(game)}${game.few ? '' : ` (${game.positive}%)`}</span>`;
   const side = game.sale ? `<span class="left${game.urgent ? ' red' : ''}">${game.ends ? (still ? `${date(game.ends)}까지` : dday(game.ends)) : '마감 미정'}</span>${game.good ? '<span class="gold">지금 사기 좋아요</span>' : feel}` : feel;
-  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}<span class="n">#${n}</span></span>
+  return `<li><a class="game" href="${page(game)}" data-tip="${game.appid}" ${full ? '' : `data-id="${game.appid}"`}><span class="pic">${image(game)}${n ? `<span class="n">#${n}</span>` : ''}</span>
     <div class="name"><h3>${esc(game.name)}</h3>${about}</div>
     <div class="cost">${game.sale ? `<span class="off">-${game.discount}%</span>` : ''}<strong>${won(game)}</strong>${full && game.sale ? `<s>${cash(game.base)}</s>` : ''}</div>
-    <div class="side">${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
+    <div class="side">${note}${side}</div></a>${full ? heart(game) : `<div class="over">${heart(game)}</div>`}</li>`;
 }
 
 // 순위에는 있지만 아직 살 수 없는 게임(비공개 시험 중 등)도 자리를 비우지 않고 보여 준다
-export const locked = (g, i, cover) => `<li>${link(g, `<span class="pic">${image({ image: cover })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
+export const locked = (g, i, cover) => `<li>${link(g, `<span class="pic">${image({ image: cover })}<span class="n">#${i + 1}</span></span><div class="name"><h3>${esc(g.name)}</h3><p>최고 ${num(g.peak)}명 동시 접속</p></div><div class="cost"><strong>가격 정보 없음</strong></div><div class="side"></div>`, `class="game" data-id="${g.appid}"`)}</li>`;
