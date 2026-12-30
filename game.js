@@ -1,6 +1,7 @@
 import { decode } from './format.mjs';
 import { $, load, prepare, setupFavs, setupTheme, showFavCount, updatedText } from './common.js';
 import { showDetail } from './detail.js';
+import { setupHover } from './hover.js';
 
 setupTheme();
 setupFavs(showFavCount);
@@ -10,7 +11,9 @@ async function main() {
   // 미리 만든 페이지(game/번호/)에는 게임 정보가 들어 있어서 큰 목록을 받지 않는다
   const ready = $('game');
   if (ready) {
-    const { peak, names, row } = JSON.parse(ready.textContent);
+    const { peak, names, row, near = [] } = JSON.parse(ready.textContent);
+    const games = new Map(near.map((r) => [r[0], prepare(decode(r))]));
+    setupHover((id) => games.get(id)); // 비슷한 게임
     await showDetail($('detail'), { ...prepare(decode(row)), peak, names });
     return;
   }

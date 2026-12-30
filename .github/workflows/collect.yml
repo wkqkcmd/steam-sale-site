@@ -3,7 +3,8 @@ name: 스팀 데이터 수집
 on:
   schedule:
     # 시간은 UTC 기준. 한국 시간 = UTC + 9
-    - cron: '20 18 * * *' # 한국 03:20 (스팀 할인이 바뀐 직후)
+    - cron: '20 18 * * *' # 한국 03:20 (스팀 할인이 바뀐 직후). 모두 받는다
+    - cron: '20 0,6,12 * * *' # 한국 09:20, 15:20, 21:20. 접속자와 판매 순위만 받는다
   workflow_dispatch: # Actions 화면의 Run workflow 버튼
 
 permissions:
@@ -22,8 +23,26 @@ jobs:
 
       - name: 수집
         id: collect
+        if: github.event.schedule != '20 0,6,12 * * *'
         continue-on-error: true # 일부만 실패해도 받은 데이터는 저장한다
         run: node scripts/collect.mjs
+
+      - name: 올해 결산과 스팀 어워드
+        id: year
+        if: github.event.schedule != '20 0,6,12 * * *'
+        continue-on-error: true # 못 받으면 전에 받은 것을 쓴다
+        run: node scripts/year.mjs
+
+      - name: 세일과 신작 목록
+        id: lists
+        if: github.event.schedule != '20 0,6,12 * * *'
+        continue-on-error: true # 못 받으면 전에 받은 것을 쓴다
+        run: node scripts/lists.mjs
+
+      - name: 접속자와 판매 순위
+        id: rank
+        continue-on-error: true # 못 받으면 전에 받은 것을 쓴다
+        run: node scripts/rank.mjs
 
       - name: 게임 페이지와 사이트맵
         id: pages
@@ -35,7 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          if [ "${{ steps.pages.outcome }}" = success ]; then git add index.html game sitemap.xml robots.txt; else git restore index.html game sitemap.xml robots.txt || true; fi
+          if [ "${{ steps.pages.outcome }}" = success ]; then git add index.html game best rank sale genre new fav sitemap.xml robots.txt; else git restore index.html game best rank sale genre new fav sitemap.xml robots.txt || true; fi
           if git diff --cached --quiet; then
             echo "바뀐 데이터가 없어요"
             exit 0
@@ -45,7 +64,7 @@ jobs:
           git push
 
       - name: 실패 알리기
-        if: steps.collect.outcome == 'failure' || steps.pages.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.year.outcome == 'failure' || steps.rank.outcome == 'failure' || steps.lists.outcome == 'failure' || steps.pages.outcome == 'failure'
         run: |
           echo "::error::수집이나 페이지 만들기가 실패했어요. 위 단계의 기록을 확인하세요."
           exit 1
